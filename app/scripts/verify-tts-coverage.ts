@@ -8,6 +8,19 @@ const vols = i >= 0 && process.argv[i + 1] !== 'all' ? [parseInt(process.argv[i 
 const manifest = readManifest();
 const koManifest = readKoManifest();
 let bad = 0;
+// 일괄 받기는 현재 교재뿐 아니라 목록 전체를 내려받는다. 옛 목록의 깨진 참조도 검사한다.
+for (const [label, entries, hash] of [
+  ['중국어', manifest, hashOf], ['한글', koManifest, koHashOf],
+] as const) {
+  const missing = Object.entries(entries).filter(([text, file]) => {
+    if (file !== `${hash(text)}.mp3`) return true;
+    const path = join(TTS_DIR, file);
+    return !existsSync(path) || statSync(path).size < 500;
+  });
+  console.log(`${label} 다운로드 목록: ${Object.keys(entries).length - missing.length}/${Object.keys(entries).length} 유효`);
+  missing.slice(0, 10).forEach(([text, file]) => console.log(`   · ${file}: ${text}`));
+  bad += missing.length;
+}
 for (const v of vols) {
   const texts = [...new Set(collectTexts(loadLessons(v)))];
   const missing = texts.filter((t) => {
