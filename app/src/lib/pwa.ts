@@ -152,14 +152,17 @@ async function registerWorker(): Promise<void> {
   try {
     registration = await navigator.serviceWorker.register(`${B}sw.js`, { scope: B, updateViaCache: 'none' });
     const watch = (worker: ServiceWorker) => {
+      let activated = worker.state === 'activated';
       worker.addEventListener('statechange', () => {
         if (worker.state === 'installing' && registration?.active) useOfflineStore.setState({ updateState: 'downloading' });
         if (worker.state === 'installed' && registration?.active) updateAvailable();
         if (worker.state === 'activated') {
+          activated = true;
           if (!useOfflineStore.getState().updateReady) useOfflineStore.setState({ updateState: 'current' });
           void prepareOffline();
         }
-        if (worker.state === 'redundant') {
+        // 이미 사용한 워커가 새 버전으로 교체되어 종료되는 것은 설치 실패가 아니다.
+        if (worker.state === 'redundant' && !activated) {
           if (!registration?.active) useOfflineStore.setState({ core: 'error' });
           else useOfflineStore.setState({ updateState: 'error' });
         }

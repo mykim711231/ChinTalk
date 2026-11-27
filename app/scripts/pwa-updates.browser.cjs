@@ -84,6 +84,7 @@ async function main() {
     });
     await other.evaluate(() => { window.__session = 'other-active'; });
     const settings = await page.evaluate(() => localStorage.getItem('chintalk-settings'));
+    await page.evaluate(async () => { window.__previousWorker = (await navigator.serviceWorker.getRegistration()).active; });
     version = 1;
     await page.getByRole('button', { name: '업데이트 확인', exact: true }).click();
     await page.waitForFunction(async () => {
@@ -91,6 +92,14 @@ async function main() {
       return !registration.waiting && !registration.installing
         && (await (await fetch('/ChinTalk/data/word-dict.json')).json()).__pwa_update_test === 1;
     });
+    // 교체된 옛 워커의 종료 통지가 늦게 와도 성공한 업데이트를 실패로 바꾸면 안 된다.
+    await page.waitForFunction(() => window.__previousWorker.state === 'redundant', null, { timeout: 5000 });
+    await page.evaluate(() => {
+      if (window.__previousWorker.state !== 'redundant') throw new Error('이전 워커가 정상 교체되지 않았습니다.');
+      window.__previousWorker.dispatchEvent(new Event('statechange'));
+    });
+    await page.waitForTimeout(100);
+    assert.equal(await page.getByText('업데이트를 마치지 못했어요. 연결 후 다시 시도해 주세요.', { exact: true }).count(), 0, '옛 워커의 정상 종료는 업데이트 실패가 아니다.');
     assert.equal(await page.evaluate(() => window.__session), 'active');
     assert.equal(await other.evaluate(() => window.__session), 'other-active');
     // 다른 탭을 그대로 둔 채 새 창을 열어도 최신 버전을 사용한다.
