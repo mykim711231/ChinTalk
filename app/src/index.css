@@ -30,6 +30,11 @@ body { @apply bg-paper text-slate-900 antialiased; padding-bottom: calc(64px + e
   text-align: center;
   user-select: none;
 }
+
+/* 표 행의 box-shadow는 모바일에서 이전 재생 테두리가 남을 수 있어 셀 배경·선으로 표시한다. */
+.related-vocab tr > td { background-color: transparent; background-image: none; }
+.related-vocab tr[aria-current="true"] > td { background-color: #f0fdfa; }
+.related-vocab tr[aria-current="true"] > td:first-child { background-image: linear-gradient(to right, #0f766e 3px, transparent 3px); }
 @media (min-width: 640px) {
   .han-ruby rt { font-size: 1.125rem; line-height: 1.333334; }
 }

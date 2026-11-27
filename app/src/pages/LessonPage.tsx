@@ -208,10 +208,10 @@ export default function LessonPage() {
             return (
             <div key={i} className="mt-3">
               <h3 className="font-semibold text-sm mb-1">{g.title}</h3>
-              <table className="w-full table-fixed text-sm">
+              <table className="related-vocab w-full table-fixed text-sm">
                 <tbody>
                   {g.rows.map((r, j) => (
-                    <tr key={j} data-playback-line={start + j} aria-current={start + j === playing ? 'true' : undefined} className={`border-t border-slate-100 ${start + j === playing ? 'ring-2 ring-brand' : ''}`}>
+                    <tr key={j} data-playback-line={start + j} aria-current={start + j === playing ? 'true' : undefined} className="border-t border-slate-100">
                       <td className="py-1">
                         <button type="button" aria-label={`${r.zh} 듣기`} className="inline-flex min-h-10 w-full items-center gap-1.5 text-left" onClick={() => { stopAll(); void speak(r.zh); }}>
                           <Icon name="speaker" size={16} className="shrink-0 text-brand" />
