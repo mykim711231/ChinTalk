@@ -1,5 +1,6 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import Icon from './Icon';
+import { useResumeNav } from '../hooks/useResumeNav';
 
 const items = [
   { to: '/', label: '홈', icon: 'home' },
@@ -12,8 +13,10 @@ const STUDY = /^\/(study|daily|passive|review|lesson\/[^/]+\/mastery)/;
 
 export default function BottomNav() {
   const { pathname } = useLocation();
+  const { navRef, revision } = useResumeNav();
+
   return (
-    <nav data-app-bottom-nav className="fixed bottom-0 inset-x-0 z-30 [transform:translateZ(0)] bg-white border-t border-slate-200 pb-[env(safe-area-inset-bottom)]">
+    <nav key={revision} ref={navRef} data-app-bottom-nav className="fixed bottom-0 inset-x-0 z-30 [transform:translateZ(0)] bg-white border-t border-slate-200 pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto max-w-xl flex">
         {items.map((i) => (
           <NavLink
