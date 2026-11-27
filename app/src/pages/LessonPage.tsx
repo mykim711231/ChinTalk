@@ -3,6 +3,8 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { loadLesson, loadMeta } from '../lib/contentLoader';
 import { speak } from '../lib/tts';
 import ChunkCard from '../components/ChunkCard';
+import HanText from '../components/HanText';
+import { alignChars } from '../lib/pinyin';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { getMasteryResult, useProgressStore } from '../stores/useProgressStore';
 import Icon from '../components/Icon';
@@ -49,6 +51,7 @@ export default function LessonPage() {
   const learning = pass !== null;
   const wordDisplay = display ?? { showZh: true, showPinyin: true, showKo: true };
   const ordinary = playing >= 0 && !learning;
+  const readingAll = ordinary && (readOnly || koMode);
   const follow = usePlaybackFollow(playing, `${lesson?.id ?? ''}:${tab}:${pass ?? ''}`);
 
   useEffect(() => { void loadMeta().then(setMeta); }, []);
@@ -107,6 +110,7 @@ export default function LessonPage() {
   const chip = (on: boolean) =>
     `px-3 py-1 rounded-full text-sm border disabled:opacity-40 disabled:cursor-not-allowed ${on ? 'bg-brand text-white border-brand' : 'border-slate-300 text-slate-600'}`;
   const canDisplay = tab === 'text' || tab === 'dialog';
+  const canToggleCaptions = canDisplay || readOnly;
   const masterySource = 'all';
   const masteryResult = getMasteryResult(progress, lesson.id, masterySource);
 
@@ -135,15 +139,15 @@ export default function LessonPage() {
           <Icon name={ordinary ? 'stop' : 'play'} size={14} /> {ordinary ? (koMode ? '듣기 멈추기' : '멈추기') : tab === 'vocab' ? '단어 전체 듣기' : '전체 듣기'}
         </button>}
         {(readOnly || tab === 'text' || tab === 'dialog') && (
-          <button type="button" disabled={!playableVerses.length || (ordinary && !koMode)} aria-pressed={ordinary && koMode} onClick={() => { if (ordinary) stopAll(); else { setKoMode(true); void playback.play('once', { withKo: true }); } }} className="inline-flex items-center gap-1.5 rounded-full border border-brand text-brand text-sm font-semibold px-3 py-1 disabled:opacity-40 disabled:cursor-not-allowed">
-            <Icon name={ordinary && koMode ? 'stop' : 'play'} size={14} /> {ordinary && koMode ? '멈추기' : tab === 'grammar' ? '문법 전체 듣기' : tab === 'text' ? '본문 전체 듣기' : '회화 전체 듣기'}
+          <button type="button" disabled={!playableVerses.length || (!readOnly && ordinary && !koMode)} aria-pressed={readingAll} onClick={() => { if (ordinary) stopAll(); else { setKoMode(!readOnly); void playback.play('once', { withKo: !readOnly }); } }} className="inline-flex items-center gap-1.5 rounded-full border border-brand text-brand text-sm font-semibold px-3 py-1 disabled:opacity-40 disabled:cursor-not-allowed">
+            <Icon name={readingAll ? 'stop' : 'play'} size={14} /> {readingAll ? '멈추기' : tab === 'grammar' ? '문법 전체 듣기' : tab === 'text' ? '본문 전체 듣기' : '회화 전체 듣기'}
           </button>
         )}
         {playing >= 0 && <span role="status" className="text-xs text-slate-500">{learning ? `${pass + 1}/${passCount}회 · ${playback.passLabel} · ` : '재생 중 '}{(learning ? playback.step : playing) + 1}/{playableVerses.length}{tab === 'vocab' ? '단어' : '문장'}</span>}
       </div>
       {playback.completed && <p role="status" className="text-sm text-brand mb-2">{passCount}회 학습 듣기를 마쳤어요. 기존 표시 설정으로 돌아왔어요.</p>}
       {readOnly
-        ? <p className="text-xs text-slate-500 mb-3">문법의 중국어 예문과 한글 번역을 차례로 읽어요. 핵심·문형·주의 설명과 여러 항목이 섞인 일부 줄은 건너뛰어요.</p>
+        ? <p className="text-xs text-slate-500 mb-3">예문 옆 스피커를 누르면 중국어를 들어요. 문법 전체 듣기도 중국어 예문만 차례로 읽어요.</p>
         : <p id="learning-listening-guide" className="text-xs text-slate-500 mb-3">{tab === 'vocab' ? VOCAB_GUIDE : LISTENING_GUIDE} 매회 {tab === 'vocab' ? '단어' : '선택한 내용'} 전체를 듣고, 종료하면 기존 표시 설정으로 돌아와요.</p>}
       <div className="flex gap-1 overflow-x-auto mb-3 border-b border-slate-200">
         {TABS.map(([k, label]) => (
@@ -159,13 +163,13 @@ export default function LessonPage() {
         ))}
       </div>
       <div className="flex flex-wrap gap-2 mb-3">
-        <button type="button" disabled={!canDisplay || learning} aria-pressed={showZh} className={chip(showZh)} onClick={() => toggle('showZh')}>
+        <button type="button" disabled={!canToggleCaptions || learning} aria-pressed={showZh} className={chip(showZh)} onClick={() => toggle('showZh')}>
           한자
         </button>
-        <button type="button" disabled={!canDisplay || learning} aria-pressed={showPinyin} className={chip(showPinyin)} onClick={() => toggle('showPinyin')}>
+        <button type="button" disabled={!canToggleCaptions || learning} aria-pressed={showPinyin} className={chip(showPinyin)} onClick={() => toggle('showPinyin')}>
           병음
         </button>
-        <button type="button" disabled={!canDisplay || learning} aria-pressed={showKo} className={chip(showKo)} onClick={() => toggle('showKo')}>
+        <button type="button" disabled={!canToggleCaptions || learning} aria-pressed={showKo} className={chip(showKo)} onClick={() => toggle('showKo')}>
           한글
         </button>
         <button type="button" disabled={!canDisplay} aria-pressed={showMeaningUnits} className={chip(showMeaningUnits)} onClick={() => toggle('showMeaningUnits')} aria-label="의미단위 표시">
@@ -236,10 +240,22 @@ export default function LessonPage() {
             <h3 className="font-semibold leading-relaxed mb-3">{g.title}</h3>
             {g.lines.map((l, j) => {
               const k = readItems.findIndex((r) => r.group === i && r.line === j);
+              const example = k >= 0 ? readItems[k].verse : null;
               const note = l.match(/^(핵심|문형|주의):\s*(.*)$/);
               return (
                 <div key={j} data-grammar-note={note?.[1]} data-playback-line={k >= 0 ? k : undefined} aria-current={k >= 0 && k === playing ? 'true' : undefined} className={`text-sm sm:text-base leading-relaxed text-slate-700 mb-2 break-words ${j === 3 ? 'border-t border-slate-200 pt-3 mt-3' : ''} ${k >= 0 && k === playing ? 'ring-2 ring-brand rounded' : ''}`}>
-                  {note ? <><strong className="text-brand mr-1">{note[1]}</strong> {note[2]}</> : l}
+                  {note ? <><strong className="text-brand mr-1">{note[1]}</strong> {note[2]}</> : example ? (
+                    <div className="grammar-example grid grid-cols-[2.75rem_minmax(0,1fr)] gap-2 items-start">
+                      <button type="button" data-grammar-audio aria-label={`${example.zh} 듣기`} onClick={() => { stopAll(); void speak(example.zh); }} className="w-11 h-11 rounded-full bg-brand text-white flex items-center justify-center">
+                        <Icon name="speaker" size={18} />
+                      </button>
+                      <div className="min-w-0">
+                        {showPinyin && (!showZh || !alignChars(example.zh, example.pinyin)) && <div lang="zh-Latn-pinyin" className="reading-pinyin mb-1">{example.pinyin}</div>}
+                        {showZh && <div className="reading-zh"><HanText zh={example.zh} pinyin={example.pinyin} ruby={showPinyin} interactive={false} /></div>}
+                        {showKo && example.ko && <div lang="ko" className="mt-1">{example.ko}</div>}
+                      </div>
+                    </div>
+                  ) : l}
                 </div>
               );
             })}

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Lesson } from '../src/types/lesson';
 import { grammarItems, splitGrammarLine } from '../src/lib/readAloud';
+import { alignChars } from '../src/lib/pinyin';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const lessons: Lesson[] = Array.from({ length: 8 }, (_, i) =>
@@ -31,6 +32,7 @@ test('all 160 lessons publish their source teaching notes and retain examples', 
         assert.equal(splitGrammarLine(card.lines[line]), null, `${key}: notes are not spoken examples`);
       }
       assert.ok(card.lines.length > 3, `${key}: existing examples or supplementary lines`);
+      assert.ok(card.lines.some(line => splitGrammarLine(line)), `${key}: at least one playable example`);
       const sourceLines = blocks[index].split('\n').slice(1).filter(line => line.trim() !== '---')
         .map(line => line.replace(/^-\s*/, '').trim()).filter(Boolean);
       assert.deepEqual(card.lines, sourceLines, `${key}: generated data matches Markdown`);
@@ -40,6 +42,7 @@ test('all 160 lessons publish their source teaching notes and retain examples', 
       assert.ok(item.line >= 3, `${lesson.id}: listening skips teaching notes`);
       assert.ok(/[一-鿿]/.test(item.verse.zh), `${lesson.id}: Chinese example`);
       assert.ok(!/[가-힣]/.test(item.verse.zh), `${lesson.id}: no Korean in Chinese utterance`);
+      assert.ok(alignChars(item.verse.zh, item.verse.pinyin), `${lesson.id}: pinyin covers every Chinese character`);
     }
   }
   assert.equal(cards, 648);
@@ -51,5 +54,18 @@ test('Chinese terms embedded in a Korean explanation never become audio examples
     '문형: 주어 + 把 + 대상 + 동사 + 결과/장소.',
     '주의: 只要…就…와 只有…才…는 조건의 논리가 달라요.',
   ]) assert.equal(splitGrammarLine(line), null);
-  assert.deepEqual(splitGrammarLine('你好。 Nǐ hǎo. 안녕하세요.'), { zh: '你好。', ko: '안녕하세요.' });
+  assert.deepEqual(splitGrammarLine('你好。 Nǐ hǎo. 안녕하세요.'), { zh: '你好。', pinyin: 'Nǐ hǎo', ko: '안녕하세요.' });
+});
+
+test('pinyin is kept apart from quoted Chinese and translations starting with Chinese or parentheses', () => {
+  assert.deepEqual(splitGrammarLine('你多大了？ Nǐ duō dà le? (지금) 몇 살이 되었나요?'), {
+    zh: '你多大了？', pinyin: 'Nǐ duō dà le', ko: '(지금) 몇 살이 되었나요?',
+  });
+  assert.deepEqual(splitGrammarLine('北大就是北京大学的简称。Běidà jiù shì Běijīng dàxué de jiǎnchēng. 北大(베이징대)는 줄임말이다.'), {
+    zh: '北大就是北京大学的简称。', pinyin: 'Běidà jiù shì Běijīng dàxué de jiǎnchēng', ko: '北大(베이징대)는 줄임말이다.',
+  });
+  const quoted = splitGrammarLine('"哪儿"就是"哪里"的意思。 "Nǎr" jiù shì "nǎlǐ" de yìsi. "哪儿"은 바로 "哪里"라는 뜻이다.');
+  assert.equal(quoted?.zh, '"哪儿"就是"哪里"的意思。');
+  assert.ok(quoted && alignChars(quoted.zh, quoted.pinyin));
+  assert.equal(splitGrammarLine('虽然……但是……는 가장 기본적인 양보-전환 구조이다.'), null);
 });

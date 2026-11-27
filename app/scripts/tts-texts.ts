@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Lesson } from '../src/types/lesson';
+import { grammarItems } from '../src/lib/readAloud';
 
 export const APP = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA = join(APP, 'public', 'data');
@@ -31,6 +32,7 @@ export function collectTexts(lessons: Lesson[]): string[] {
     for (const w of l.vocab) { add(w.zh); add(w.exZh); }
     for (const g of l.related) g.rows.forEach((r) => add(r.zh));
     for (const d of l.dialogs) d.turns.forEach((t) => add(t.verse.zh));
+    for (const item of grammarItems(l)) add(item.verse.zh);
   }
   return [...set];
 }
