@@ -15,9 +15,9 @@ import { DIALOG_PASSES, LISTENING_GUIDE, LISTENING_PASSES, VOCAB_GUIDE, VOCAB_PA
 
 type Tab = 'text' | 'vocab' | 'grammar' | 'dialog';
 const TABS: [Tab, string][] = [
-  ['vocab', '단어'],
   ['text', '본문'],
   ['dialog', '회화'],
+  ['vocab', '단어'],
   ['grammar', '문법'],
 ];
 
@@ -25,7 +25,7 @@ export default function LessonPage() {
   const basic = isBasicMode();
   const { id = '' } = useParams();
   const [lesson, setLesson] = useState<Lesson | null | undefined>(undefined);
-  const [tab, setTab] = useState<Tab>('vocab');
+  const [tab, setTab] = useState<Tab>('text');
   const settings = useSettingsStore();
   const { showMeaningUnits, toggle } = settings;
   const progress = useProgressStore();
@@ -38,7 +38,8 @@ export default function LessonPage() {
   const [koMode, setKoMode] = useState(false);
   const playableVerses = tab === 'text' ? lesson?.text ?? []
     : tab === 'dialog' ? lesson?.dialogs.flatMap((d) => d.turns.map((t) => t.verse)) ?? []
-    : tab === 'vocab' ? (lesson?.vocab ?? []).map((w): Verse => ({ zh: w.zh, pinyin: w.pinyin, ko: w.ko, chunks: [] }))
+    : tab === 'vocab' ? [...(lesson?.vocab ?? []), ...(lesson?.related.flatMap((g) => g.rows) ?? [])]
+      .map((w): Verse => ({ zh: w.zh, pinyin: w.pinyin, ko: w.ko, chunks: [] }))
     : readItems.map((r) => r.verse);
   const passList = tab === 'vocab' ? VOCAB_PASSES : tab === 'dialog' ? DIALOG_PASSES : LISTENING_PASSES;
   const passCount = passList.length;
@@ -46,6 +47,7 @@ export default function LessonPage() {
   const { playing, pass, display, stop: stopAll } = playback;
   const { showZh, showPinyin, showKo } = display ?? settings;
   const learning = pass !== null;
+  const wordDisplay = display ?? { showZh: true, showPinyin: true, showKo: true };
   const ordinary = playing >= 0 && !learning;
   const follow = usePlaybackFollow(playing, `${lesson?.id ?? ''}:${tab}:${pass ?? ''}`);
 
@@ -192,7 +194,7 @@ export default function LessonPage() {
               {full && w.hanjaNote && <div className="text-xs text-slate-500 mt-1">{w.hanjaNote}</div>}
               {full && w.exZh && (
                 <div className="text-sm mt-1">
-                  <button aria-label="예문 듣기" onClick={() => speak(w.exZh!)} className="align-middle text-brand"><Icon name="speaker" size={14} /></button> <span lang="zh-Hans" className="font-hanzi text-xl leading-relaxed">{w.exZh}</span>
+                  <button aria-label="예문 듣기" onClick={() => { stopAll(); void speak(w.exZh!); }} className="align-middle text-brand"><Icon name="speaker" size={14} /></button> <span lang="zh-Hans" className="font-hanzi text-xl leading-relaxed">{w.exZh}</span>
                   <div className="text-xs text-slate-500">
                     <span lang="zh-Latn-pinyin" className="reading-pinyin">{w.exPinyin}</span> · {w.exKo}
                   </div>
@@ -201,24 +203,30 @@ export default function LessonPage() {
             </div>
             );
           })}
-          {lesson.related.map((g, i) => (
+          {lesson.related.map((g, i) => {
+            const start = lesson.vocab.length + lesson.related.slice(0, i).reduce((n, section) => n + section.rows.length, 0);
+            return (
             <div key={i} className="mt-3">
               <h3 className="font-semibold text-sm mb-1">{g.title}</h3>
               <table className="w-full table-fixed text-sm">
                 <tbody>
                   {g.rows.map((r, j) => (
-                    <tr key={j} className="border-t border-slate-100">
+                    <tr key={j} data-playback-line={start + j} aria-current={start + j === playing ? 'true' : undefined} className={`border-t border-slate-100 ${start + j === playing ? 'ring-2 ring-brand' : ''}`}>
                       <td className="py-1">
-                        <button lang="zh-Hans" className="font-hanzi text-xl break-words" onClick={() => speak(r.zh)}>{r.zh}</button>
+                        <button type="button" aria-label={`${r.zh} 듣기`} className="inline-flex min-h-10 w-full items-center gap-1.5 text-left" onClick={() => { stopAll(); void speak(r.zh); }}>
+                          <Icon name="speaker" size={16} className="shrink-0 text-brand" />
+                          {wordDisplay.showZh && <span lang="zh-Hans" className="font-hanzi text-xl break-words">{r.zh}</span>}
+                        </button>
                       </td>
-                      <td lang="zh-Latn-pinyin" className="reading-pinyin">{r.pinyin}</td>
-                      <td className="break-words">{r.ko}</td>
+                      <td lang="zh-Latn-pinyin" className="reading-pinyin">{wordDisplay.showPinyin && r.pinyin}</td>
+                      <td className="break-words">{wordDisplay.showKo && r.ko}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          ))}
+            );
+          })}
         </>
       )}
 
