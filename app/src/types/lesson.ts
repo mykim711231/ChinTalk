@@ -8,7 +8,11 @@ export type Vocab = {
 };
 export type RelatedGroup = { title: string; rows: { zh: string; pinyin: string; ko: string }[] };
 export type Trap = { target: string; pinyin: string; mistake: string; correct: string };
-export type GrammarPoint = { title: string; lines: string[] };
+export type GrammarReading = { start: number; text: string; pinyin: string[] };
+export type GrammarPoint = {
+  title: string; lines: string[];
+  readings?: { title: GrammarReading[]; lines: GrammarReading[][] };
+};
 export type DialogSection = { title: string; turns: { speaker: string; verse: Verse }[] };
 export type Lesson = {
   id: string; vol: number; no: number; level: 1 | 2 | 3 | 4;

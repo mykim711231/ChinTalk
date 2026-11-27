@@ -8,6 +8,7 @@ import { splitSyllables } from '../src/lib/pinyin';
 import { Jieba } from '@node-rs/jieba';
 import { dict as jiebaDict } from '@node-rs/jieba/dict';
 import { meaningUnitEnds } from './meaning-units';
+import { createGrammarAnnotator } from './grammar-pinyin';
 const jieba = Jieba.withDict(jiebaDict);
 // 사용자 사전: jieba가 쪼개는 인사말·인명·지명·합성어를 한 단어로 고정
 const USER_WORDS = [
@@ -219,10 +220,19 @@ const dict: Record<string, DictEntry> = {};
 const koMeanings: Record<string, string> = JSON.parse(readFileSync(join(ROOT, 'Doc', 'Dictionary', 'ko-meanings.json'), 'utf8'));
 // 흔한 다의어의 다중 뜻 (Doc/Dictionary/senses.json)
 const sensesData: Record<string, string[]> = JSON.parse(readFileSync(join(ROOT, 'Doc', 'Dictionary', 'senses.json'), 'utf8'));
-for (let vol = 1; vol <= 8; vol++) {
+const volumes = Array.from({ length: 8 }, (_, index) => {
+  const vol = index + 1;
   const dir = join(SRC, `vol${vol}`);
   const files = readdirSync(dir).filter(f => f.endsWith('.md')).sort();
-  const lessons = files.map(f => parseLesson(vol, f, readFileSync(join(dir, f), 'utf8')));
+  return files.map(f => parseLesson(vol, f, readFileSync(join(dir, f), 'utf8')));
+});
+const annotateGrammar = createGrammarAnnotator(volumes.flat());
+for (const [index, lessons] of volumes.entries()) {
+  const vol = index + 1;
+  for (const lesson of lessons) for (const point of lesson.grammar) point.readings = {
+    title: annotateGrammar(point.title, point.title),
+    lines: point.lines.map(line => annotateGrammar(line, point.title)),
+  };
   writeFileSync(join(OUT, `lessons-vol${vol}.json`), JSON.stringify(lessons));
   for (const l of lessons) {
     for (const w of l.vocab) {

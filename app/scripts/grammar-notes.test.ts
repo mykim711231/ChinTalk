@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import type { Lesson } from '../src/types/lesson';
 import { grammarItems, splitGrammarLine } from '../src/lib/readAloud';
 import { alignChars } from '../src/lib/pinyin';
+import { createGrammarAnnotator } from './grammar-pinyin';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const lessons: Lesson[] = Array.from({ length: 8 }, (_, i) =>
@@ -33,6 +34,17 @@ test('all 160 lessons publish their source teaching notes and retain examples', 
       }
       assert.ok(card.lines.length > 3, `${key}: existing examples or supplementary lines`);
       assert.ok(card.lines.some(line => splitGrammarLine(line)), `${key}: at least one playable example`);
+      assert.ok(card.readings, `${key}: inline pinyin generated`);
+      for (const [text, readings] of [[card.title, card.readings.title], ...card.lines.map((line, j) => [line, card.readings!.lines[j]] as const)] as const) {
+        const han = [...text.matchAll(/[一-鿿㐀-䶿〇]+/g)];
+        assert.equal(readings.length, han.length, `${key}: all Chinese spans annotated`);
+        readings.forEach((reading, j) => {
+          assert.equal(reading.start, han[j].index, `${key}: exact annotation position`);
+          assert.equal(reading.text, han[j][0]);
+          assert.equal(reading.pinyin.length, [...reading.text].length);
+          assert.ok(reading.pinyin.every(py => /^[A-Za-zÀ-ɏü]+$/.test(py)), `${key}: valid pinyin syllables`);
+        });
+      }
       const sourceLines = blocks[index].split('\n').slice(1).filter(line => line.trim() !== '---')
         .map(line => line.replace(/^-\s*/, '').trim()).filter(Boolean);
       assert.deepEqual(card.lines, sourceLines, `${key}: generated data matches Markdown`);
@@ -46,6 +58,17 @@ test('all 160 lessons publish their source teaching notes and retain examples', 
     }
   }
   assert.equal(cards, 648);
+});
+
+test('inline grammar pinyin preserves particles, lexical polyphones and explicit contrasting readings', () => {
+  const annotate = createGrammarAnnotator(lessons);
+  const read = (text: string, topic = '') => annotate(text, topic).map(r => [r.text, r.pinyin.join(' ')]);
+  assert.deepEqual(read('请给我 + 특징/동사구 + 的 + 명사.'), [['请给我', 'qǐng gěi wǒ'], ['的', 'de']]);
+  assert.deepEqual(read('靠窗的座位에서 중심 명사는 座位, 靠窗的는 이를 꾸미는 말이에요.'), [['靠窗的座位', 'kào chuāng de zuò wèi'], ['座位', 'zuò wèi'], ['靠窗的', 'kào chuāng de']]);
+  assert.deepEqual(read('得(děi)와 得(de), 地, 了, 了解, 为时, 看哪'), [['得', 'děi'], ['得', 'de'], ['地', 'de'], ['了', 'le'], ['了解', 'liǎo jiě'], ['为时', 'wéi shí'], ['看哪', 'kàn na']]);
+  assert.deepEqual(read('得', '"得" (děi) — 필요'), [['得', 'děi']]);
+  assert.deepEqual(read('东西(dōngxi)와 东西(dōngxī)'), [['东西', 'dōng xi'], ['东西', 'dōng xī']]);
+  assert.deepEqual(read('我得开夜车，拍得怎么样，跑得快'), [['我得开夜车', 'wǒ děi kāi yè chē'], ['拍得怎么样', 'pāi de zěn me yàng'], ['跑得快', 'pǎo de kuài']]);
 });
 
 test('Chinese terms embedded in a Korean explanation never become audio examples', () => {

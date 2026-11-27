@@ -5,7 +5,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '../dist');
 const base = 'http://chintalk.test/ChinTalk/';
 const mime = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.html': 'text/html', '.svg': 'image/svg+xml' };
-const samples = ['v1-01', 'v1-03', 'v1-06', 'v2-09', 'v3-05', 'v4-15', 'v5-08', 'v6-07', 'v6-08', 'v7-16', 'v8-11', 'v8-18'];
+const samples = ['v1-01', 'v1-03', 'v1-06', 'v2-09', 'v3-01', 'v3-05', 'v4-15', 'v5-08', 'v6-07', 'v6-08', 'v7-16', 'v8-11', 'v8-18'];
 const lessonData = Array.from({ length: 8 }, (_, i) => JSON.parse(fs.readFileSync(path.join(root, `data/lessons-vol${i + 1}.json`), 'utf8'))).flat();
 const ttsManifest = JSON.parse(fs.readFileSync(path.join(root, 'data/zh-tts-manifest.json'), 'utf8'));
 
@@ -56,6 +56,21 @@ async function main() {
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, `${config.name}/${id}: no horizontal overflow`);
         const hiddenNotes = await page.locator('[data-grammar-note]').evaluateAll(nodes => nodes.some(n => n.scrollHeight > n.clientHeight + 1 || getComputedStyle(n).display === 'none'));
         assert.equal(hiddenNotes, false, `${id}: explanatory text is not clipped`);
+        const crowdedPinyin = await page.locator('.grammar-annotated ruby').evaluateAll(nodes => nodes.some(node => {
+          const ruby = node.getBoundingClientRect(), rt = node.querySelector('rt').getBoundingClientRect();
+          return rt.left < ruby.left - 1 || rt.right > ruby.right + 1;
+        }));
+        assert.equal(crowdedPinyin, false, `${id}: inline pinyin has space above its character`);
+        for (const [index, point] of lesson.grammar.entries()) {
+          const card = page.locator('.grammar-card').nth(index);
+          assert.equal(await card.locator('h3 [data-grammar-han] ruby').count(), (point.title.match(/[一-鿿㐀-䶿〇]/g) || []).length, `${id}: title pinyin`);
+          for (const [line, label] of ['핵심', '문형', '주의'].entries()) {
+            assert.equal(await card.locator(`[data-grammar-note="${label}"] [data-grammar-han] ruby`).count(), (point.lines[line].match(/[一-鿿㐀-䶿〇]/g) || []).length, `${id}/${index}/${label}: explanatory Chinese pinyin`);
+          }
+        }
+        if (id === 'v3-01' && process.env.GRAMMAR_NOTES_SCREENSHOT && config.name === 'mobile') {
+          await page.locator('.grammar-card').nth(3).screenshot({ path: process.env.GRAMMAR_NOTES_SCREENSHOT });
+        }
         const examples = page.locator('.grammar-example');
         assert.ok(await examples.count() >= lesson.grammar.length, `${id}: every card has examples`);
         for (let index = 0; index < await examples.count(); index++) {
@@ -99,8 +114,10 @@ async function main() {
           await context.setOffline(false);
           await page.getByRole('button', { name: '병음', exact: true }).click();
           assert.equal(await page.locator('.grammar-example [lang="zh-Latn-pinyin"]').count(), 0);
+          assert.equal(await page.locator('.grammar-annotated').count(), 0, 'hiding pinyin also hides explanatory ruby');
           await page.getByRole('button', { name: '병음', exact: true }).click();
           assert.ok(await page.locator('.grammar-example [lang="zh-Latn-pinyin"]').count() > 0);
+          assert.ok(await page.locator('.grammar-annotated rt').count() > 0);
           if (process.env.GRAMMAR_SCREENSHOT && config.name === 'mobile') {
             await page.evaluate(() => window.scrollTo(0, 0));
             await page.screenshot({ path: process.env.GRAMMAR_SCREENSHOT, fullPage: true });
@@ -109,7 +126,7 @@ async function main() {
       }
       assert.deepEqual(errors, []);
       await context.close();
-      console.log(`PASS ${config.name}: 12 lessons across all 8 volumes, pinyin and individual Chinese audio on every example; offline Chinese-only full listening, stop and caption toggles work`);
+      console.log(`PASS ${config.name}: 13 lessons across all 8 volumes, pinyin on titles/notes/examples; individual Chinese audio, full listening, stop and caption toggles work`);
     }
   } finally { await browser.close(); }
 }

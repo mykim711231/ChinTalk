@@ -4,6 +4,7 @@ import { loadLesson, loadMeta } from '../lib/contentLoader';
 import { speak } from '../lib/tts';
 import ChunkCard from '../components/ChunkCard';
 import HanText from '../components/HanText';
+import GrammarText from '../components/GrammarText';
 import { alignChars } from '../lib/pinyin';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { getMasteryResult, useProgressStore } from '../stores/useProgressStore';
@@ -237,14 +238,15 @@ export default function LessonPage() {
       {tab === 'grammar' &&
         lesson.grammar.map((g, i) => (
           <article key={i} className="grammar-card border border-slate-200 rounded-xl p-3 sm:p-4 mb-3">
-            <h3 className="font-semibold leading-relaxed mb-3">{g.title}</h3>
+            <h3 className="font-semibold leading-relaxed mb-3"><GrammarText text={g.title} readings={g.readings?.title} showPinyin={showPinyin} /></h3>
             {g.lines.map((l, j) => {
               const k = readItems.findIndex((r) => r.group === i && r.line === j);
               const example = k >= 0 ? readItems[k].verse : null;
+              const koStart = example?.ko ? l.lastIndexOf(example.ko) : -1;
               const note = l.match(/^(핵심|문형|주의):\s*(.*)$/);
               return (
                 <div key={j} data-grammar-note={note?.[1]} data-playback-line={k >= 0 ? k : undefined} aria-current={k >= 0 && k === playing ? 'true' : undefined} className={`text-sm sm:text-base leading-relaxed text-slate-700 mb-2 break-words ${j === 3 ? 'border-t border-slate-200 pt-3 mt-3' : ''} ${k >= 0 && k === playing ? 'ring-2 ring-brand rounded' : ''}`}>
-                  {note ? <><strong className="text-brand mr-1">{note[1]}</strong> {note[2]}</> : example ? (
+                  {note ? <GrammarText text={l} readings={g.readings?.lines[j]} showPinyin={showPinyin} /> : example ? (
                     <div className="grammar-example grid grid-cols-[2.75rem_minmax(0,1fr)] gap-2 items-start">
                       <button type="button" data-grammar-audio aria-label={`${example.zh} 듣기`} onClick={() => { stopAll(); void speak(example.zh); }} className="w-11 h-11 rounded-full bg-brand text-white flex items-center justify-center">
                         <Icon name="speaker" size={18} />
@@ -252,10 +254,10 @@ export default function LessonPage() {
                       <div className="min-w-0">
                         {showPinyin && (!showZh || !alignChars(example.zh, example.pinyin)) && <div lang="zh-Latn-pinyin" className="reading-pinyin mb-1">{example.pinyin}</div>}
                         {showZh && <div className="reading-zh"><HanText zh={example.zh} pinyin={example.pinyin} ruby={showPinyin} interactive={false} /></div>}
-                        {showKo && example.ko && <div lang="ko" className="mt-1">{example.ko}</div>}
+                        {showKo && example.ko && <div lang="ko" className="mt-1"><GrammarText text={example.ko} readings={g.readings?.lines[j].filter(r => r.start >= koStart).map(r => ({ ...r, start: r.start - koStart }))} showPinyin={showPinyin} /></div>}
                       </div>
                     </div>
-                  ) : l}
+                  ) : <GrammarText text={l} readings={g.readings?.lines[j]} showPinyin={showPinyin} />}
                 </div>
               );
             })}
