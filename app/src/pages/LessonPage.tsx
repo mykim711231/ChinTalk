@@ -143,7 +143,7 @@ export default function LessonPage() {
       </div>
       {playback.completed && <p role="status" className="text-sm text-brand mb-2">{passCount}회 학습 듣기를 마쳤어요. 기존 표시 설정으로 돌아왔어요.</p>}
       {readOnly
-        ? <p className="text-xs text-slate-500 mb-3">문법의 예문을 중국어로 읽어요. 제목과 여러 항목이 섞인 일부 줄은 건너뛰어요. <b>한글 해설</b>은 음원이 없으면 한국어 기기 음성으로 읽어요.</p>
+        ? <p className="text-xs text-slate-500 mb-3">문법의 중국어 예문과 한글 번역을 차례로 읽어요. 핵심·문형·주의 설명과 여러 항목이 섞인 일부 줄은 건너뛰어요.</p>
         : <p id="learning-listening-guide" className="text-xs text-slate-500 mb-3">{tab === 'vocab' ? VOCAB_GUIDE : LISTENING_GUIDE} 매회 {tab === 'vocab' ? '단어' : '선택한 내용'} 전체를 듣고, 종료하면 기존 표시 설정으로 돌아와요.</p>}
       <div className="flex gap-1 overflow-x-auto mb-3 border-b border-slate-200">
         {TABS.map(([k, label]) => (
@@ -232,17 +232,18 @@ export default function LessonPage() {
 
       {tab === 'grammar' &&
         lesson.grammar.map((g, i) => (
-          <div key={i} className="border border-slate-200 rounded-xl p-3 mb-2">
-            <div className="font-semibold mb-1">{g.title}</div>
+          <article key={i} className="grammar-card border border-slate-200 rounded-xl p-3 sm:p-4 mb-3">
+            <h3 className="font-semibold leading-relaxed mb-3">{g.title}</h3>
             {g.lines.map((l, j) => {
               const k = readItems.findIndex((r) => r.group === i && r.line === j);
+              const note = l.match(/^(핵심|문형|주의):\s*(.*)$/);
               return (
-                <div key={j} data-playback-line={k >= 0 ? k : undefined} aria-current={k >= 0 && k === playing ? 'true' : undefined} className={`text-sm text-slate-700 ${k >= 0 && k === playing ? 'ring-2 ring-brand rounded' : ''}`}>
-                  {l}
+                <div key={j} data-grammar-note={note?.[1]} data-playback-line={k >= 0 ? k : undefined} aria-current={k >= 0 && k === playing ? 'true' : undefined} className={`text-sm sm:text-base leading-relaxed text-slate-700 mb-2 break-words ${j === 3 ? 'border-t border-slate-200 pt-3 mt-3' : ''} ${k >= 0 && k === playing ? 'ring-2 ring-brand rounded' : ''}`}>
+                  {note ? <><strong className="text-brand mr-1">{note[1]}</strong> {note[2]}</> : l}
                 </div>
               );
             })}
-          </div>
+          </article>
         ))}
 
       {tab === 'dialog' &&

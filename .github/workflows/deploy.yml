@@ -30,6 +30,8 @@ jobs:
       - run: npm ci
       - name: Build PWA (content + typecheck + vite)
         run: npm run build
+      - name: Verify grammar teaching notes and listening boundaries
+        run: npm run test:grammar
       - name: Verify all downloadable audio files
         run: npm run verify:tts
       - name: SPA 404 fallback
