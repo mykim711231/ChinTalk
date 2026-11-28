@@ -16,6 +16,7 @@ export default function InstallModal() {
   const chromeFirst = isAndroid() && !isChrome();
   const appUrl = `${window.location.origin}${import.meta.env.BASE_URL}`;
   const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const h = (e: Event) => { e.preventDefault(); setEvt(e as BIPEvent); };
@@ -42,12 +43,21 @@ export default function InstallModal() {
 
   if (!open) return null;
   const close = () => { dismissInstall(); setOpen(false); };
-  const install = async () => {
-    if (chromeFirst) {
-      close();
-      window.location.href = openInChromeUrl(appUrl);
-      return;
+  const copyUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(appUrl);
+    } catch {
+      const t = document.createElement('textarea');
+      t.value = appUrl;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand('copy');
+      t.remove();
     }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  };
+  const install = async () => {
     if (!evt) return;
     // 설정·학습 상세에서 설치하더라도 시작 화면은 홈으로 통일한다.
     navigate('/', { replace: true });
@@ -64,9 +74,16 @@ export default function InstallModal() {
           <h3 id="inst-title" className="text-lg font-bold">앱으로 설치하기</h3>
         </div>
         <p className="text-sm text-slate-700">교재·단어장은 자동으로 저장하고 새 버전도 자동으로 받아 둬요. 기기 음성을 오프라인에서 쓰려면 스마트폰에 중국어 음성팩이 필요해요.</p>
-        {chromeFirst ? <p className="mt-2 text-xs text-slate-600">Chrome으로 이동한 뒤 설치를 눌러 주세요. Samsung Internet에 설치된 앱은 삭제해 주세요.</p> : evt && <p className="mt-2 text-xs text-slate-500">설치는 홈 화면 주소로 진행해요.</p>}
-        {evt || chromeFirst ? (
-          <button type="button" onClick={() => void install()} className="w-full mt-4 rounded-full bg-brand text-white font-semibold py-3">{chromeFirst ? 'Chrome에서 설치' : '설치'}</button>
+        {chromeFirst ? <p className="mt-2 text-xs text-slate-600">Samsung Internet에서는 Chrome 직행이 제한될 수 있어요. 열리지 않으면 아래 주소를 복사해 Chrome에서 여세요.</p> : evt && <p className="mt-2 text-xs text-slate-500">설치는 홈 화면 주소로 진행해요.</p>}
+        {chromeFirst ? (
+          <>
+            <a href={openInChromeUrl(appUrl)} className="block w-full mt-4 rounded-full bg-brand text-center text-white font-semibold py-3">Chrome으로 열기</a>
+            <button type="button" onClick={() => void copyUrl()} className="w-full mt-2 rounded-full border border-slate-300 bg-white font-semibold py-2.5">{copied ? '주소 복사됨' : '주소 복사'}</button>
+            <p className="mt-2 text-xs text-slate-500">자동으로 열리지 않으면 Chrome 앱을 직접 열고 아래 주소를 붙여넣으세요.</p>
+            <code className="mt-1 block break-all rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-600">{appUrl}</code>
+          </>
+        ) : evt ? (
+          <button type="button" onClick={() => void install()} className="w-full mt-4 rounded-full bg-brand text-white font-semibold py-3">설치</button>
         ) : isIOS() ? (
           <ol className="mt-3 space-y-1 text-sm list-decimal pl-5">
             <li>Safari 하단의 <b>공유(↑)</b> 버튼을 누르세요.</li>
