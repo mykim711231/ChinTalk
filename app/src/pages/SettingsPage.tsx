@@ -17,7 +17,7 @@ import { THEMES } from '../stores/useSettingsStore';
 import Icon from '../components/Icon';
 import { isBasicMode } from '../lib/compatibility';
 import { isIOS } from '../lib/inapp';
-import { cleanVoices } from '../lib/voiceList';
+import { cleanVoices, watchVoices } from '../lib/voiceList';
 
 const pill = 'inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white text-sm font-semibold px-3 py-2';
 
@@ -80,9 +80,8 @@ export default function SettingsPage() {
       setVoices(cleanVoices(all, 'zh-CN'));
       setKoVoices(cleanVoices(all, 'ko-KR'));
     };
-    update();
-    window.speechSynthesis.addEventListener('voiceschanged', update);
-    return () => window.speechSynthesis.removeEventListener('voiceschanged', update);
+    const stopVoices = watchVoices(update);
+    return () => stopVoices();
   }, []);
 
   const showToast = (t: string) => {
@@ -254,7 +253,7 @@ export default function SettingsPage() {
               onChange={(event) => { stopSpeak(); s.setKoVoiceUri(event.target.value || null); }}
               className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-64">
               <option value="">자동</option>
-              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.lang} · {voice.localService !== false ? '기기' : '온라인'}</option>)}
+              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.lang}{voice.localService === false ? ' · 온라인' : ''}</option>)}
             </select>
           </Row>
           <Row label="음성 미리 듣기">
