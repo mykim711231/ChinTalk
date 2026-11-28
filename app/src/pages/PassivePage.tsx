@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { onPlaybackExit, playbackDelay } from '../lib/playbackLifecycle';
 import { Link } from 'react-router-dom';
 import { loadLesson, loadMeta } from '../lib/contentLoader';
 import { playPassive, stopPassive } from '../lib/tts';
@@ -28,13 +29,14 @@ export default function PassivePage() {
   const [meta, setMeta] = useState<LessonMeta[]>([]);
   const prog = useProgressStore();
   const rate = useSettingsStore((s) => s.ttsRate);
-  const voiceMode = useSettingsStore((s) => s.voiceMode);
   const [mode, setMode] = useState<Mode>('all');
   const [cur, setCur] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [vol, setVol] = useState<number | null>(null);
-  const token = useRef(0);
+  const session = useRef<AbortController | null>(null);
+  const checkpoint = useRef<{ id: string; selection: string; index: number } | null>(null);
+  const [paused, setPaused] = useState(false);
   const modeRef = useRef(mode);
   modeRef.current = mode;
 
@@ -56,46 +58,64 @@ export default function PassivePage() {
   }, [cur, vol]);
 
   const stop = useCallback(() => {
-    token.current++;
+    session.current?.abort(); session.current = null;
     stopPassive();
     setPlaying(false);
     if (!basic && 'mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
   }, [basic]);
 
-  const playFrom = useCallback(async (startId: string) => {
-    const my = ++token.current;
+  useEffect(() => onPlaybackExit(() => {
+    if (!session.current) return;
+    stop();
+    setPaused(true);
+  }), [stop]);
+
+  const playFrom = useCallback(async (startId: string, resume = false) => {
+    if (document.hidden || !startId) return;
+    session.current?.abort();
+    const controller = new AbortController();
+    session.current = controller;
+    const { signal } = controller;
     stopPassive();
+    setPaused(false);
+    if (!resume) checkpoint.current = null;
     let id: string | null = startId;
     setPlaying(true);
     setNote(null);
     let emptyLessons = 0;
-    while (id && token.current === my) {
+    while (id && !signal.aborted) {
       const m = listRef.current.find((x) => x.id === id);
       const lesson = await loadLesson(id);
-      if (!lesson || !m || token.current !== my) break;
+      if (!lesson || !m || signal.aborted) break;
       setCur(id);
       if (!basic && 'mediaSession' in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({ title: `${lesson.no}. ${lesson.titleZh} · ${studySourceLabel(source)}`, artist: 'ChinTalk', album: `Vol.${lesson.vol}` });
         navigator.mediaSession.playbackState = 'playing';
       }
-      let played = 0;
-      for (const { verse: v } of studyLines(lesson, source)) {
-        if (token.current !== my) return;
+      const lines = studyLines(lesson, source);
+      const position = checkpoint.current;
+      const offset = position?.id === id && position.selection === source ? position.index : 0;
+      let played = offset;
+      for (let index = offset; index < lines.length; index++) {
+        const { verse: v } = lines[index];
+        checkpoint.current = { id, selection: source, index };
+        if (signal.aborted) return;
         if (await playPassive(v.zh, rate)) played++;
-        if (token.current !== my) return;
+        if (signal.aborted) return;
         if (useOfflineStore.getState().playbackError) { stop(); return; }
         if (useSettingsStore.getState().koVoice) {
-          await new Promise((r) => setTimeout(r, 300));
-          if (token.current !== my) return;
+          await playbackDelay(300, signal);
+          if (signal.aborted) return;
           await playPassive(v.ko, 1, 'ko');
-          if (token.current !== my) return;
+          if (signal.aborted) return;
         }
-        await new Promise((r) => setTimeout(r, 700));
+        await playbackDelay(700, signal);
       }
-      if (token.current !== my) return;
+      if (signal.aborted) return;
       if (!played) setNote('이 과에서 선택한 대상을 재생하지 못했어요. 다른 과나 대상을 선택해 주세요.');
       emptyLessons = played ? 0 : emptyLessons + 1;
       const list = listRef.current;
+      checkpoint.current = null;
       const mo = modeRef.current;
       if (mo === 'one' && played) id = id;
       else if (!list.length) id = null;
@@ -103,7 +123,8 @@ export default function PassivePage() {
       else id = list[(list.findIndex((x) => x.id === id) + 1) % list.length].id;
       if (emptyLessons >= list.length) break; // 선택한 대상이 없는 과만 있을 때 무한 반복하지 않는다.
     }
-    if (token.current === my) {
+    if (!signal.aborted) {
+      session.current = null;
       setPlaying(false);
       if (!basic && 'mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
     }
@@ -120,13 +141,13 @@ export default function PassivePage() {
       void playFrom(list[(i + d + list.length) % list.length].id);
     };
     ms.setActionHandler('pause', stop);
-    ms.setActionHandler('play', () => { if (cur) void playFrom(cur); });
+    ms.setActionHandler('play', () => { if (cur) void playFrom(cur, true); });
     ms.setActionHandler('nexttrack', () => step(1));
     ms.setActionHandler('previoustrack', () => step(-1));
     return () => { (['pause', 'play', 'nexttrack', 'previoustrack'] as const).forEach((a) => ms.setActionHandler(a, null)); };
   }, [cur, playFrom, stop, basic]);
 
-  useEffect(() => () => { token.current++; stopPassive(); }, []);
+  useEffect(() => () => { session.current?.abort(); session.current = null; stopPassive(); }, []);
 
   const total = meta.length;
   return (
@@ -134,7 +155,7 @@ export default function PassivePage() {
       <h1 className="text-xl font-bold inline-flex items-center gap-2"><Icon name="headphones" size={22} className="text-brand" /> 편하게 듣기</h1>
       <StudySourceSelector value={source} onChange={(value) => { stop(); setNote(null); setSource(value); }} />
       <p className="text-sm text-brand">재생 대상: {studyTargetText(source)}</p>
-      <p className="text-sm text-slate-600">{basic ? '모든 과의 본문·회화를 바로 듣고 반복할 수 있어요. 화면을 켜 둔 상태에서 사용해 주세요.' : <>심화 학습이나 데일리로 <b>익숙해진 과</b>를 반복해서 들어요. {voiceMode === 'device' ? '기기 음성은 화면을 켜 둔 상태에서 사용해 주세요.' : '녹음 음성은 화면을 꺼도 재생할 수 있어요(기기·브라우저에 따라 제한될 수 있어요).'}</>}</p>
+      <p className="text-sm text-slate-600">{basic ? '모든 과의 본문·회화를 바로 듣고 반복할 수 있어요. 화면을 켜 둔 상태에서 사용해 주세요.' : <>심화 학습이나 데일리로 <b>익숙해진 과</b>를 반복해서 들어요. 화면을 켜 둔 상태에서 사용해 주세요.</>}</p>
       {!basic && <p className="text-xs text-slate-500">해금 방법: <b>학습</b> 메뉴에서 한 과의 <b>심화 학습</b>을 마치거나 <b>10분 데일리</b> 6단계를 끝내면 그 과가 자동으로 추가돼요.</p>}
 
       {unlocked.length === 0 ? (
@@ -160,8 +181,8 @@ export default function PassivePage() {
             {playing ? (
               <button type="button" className={btnBrand} onClick={stop}><Icon name="pause" size={16} /> 멈춤</button>
             ) : (
-              <button type="button" className={btnBrand} onClick={() => void playFrom(cur && unlocked.some((u) => u.id === cur) ? cur : unlocked[0].id)}>
-                <Icon name="play" size={16} /> 재생
+              <button type="button" className={btnBrand} onClick={() => void playFrom(cur && unlocked.some((u) => u.id === cur) ? cur : unlocked[0].id, true)}>
+                <Icon name="play" size={16} /> {paused ? '이어서 듣기' : '재생'}
               </button>
             )}
             <span className="text-xs text-slate-500">{basic ? '바로 듣기' : '해금'} {unlocked.length}/{total}과</span>

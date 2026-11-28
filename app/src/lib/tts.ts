@@ -136,17 +136,20 @@ export async function speak(text: string, rate: number = useSettingsStore.getSta
   void speakAsync(text, rate);
 }
 
-// ── 편하게 듣기 전용: mp3 만 재생(Web Speech 폴백 금지, §6.8), 백그라운드 재생 가능 ──
+// ── 편하게 듣기 전용: mp3 만 재생(Web Speech 폴백 금지, §6.8) ──
 let passive: HTMLAudioElement | null = null;
 export const getPassiveAudio = () => (passive ??= new Audio());
 /** mp3 가 있으면 재생 후 true, 없으면 false (건너뛴다). 중단되면 true. */
+let passiveRequest = 0;
 export async function playPassive(text: string, rate: number, lang: 'zh' | 'ko' = 'zh'): Promise<boolean> {
+  if (document.hidden) return false;
+  const request = ++passiveRequest;
   if (useSettingsStore.getState().voiceMode === 'device') {
     await speakAsync(text, rate, lang);
     return !useOfflineStore.getState().playbackError;
   }
   const url = await (lang === 'ko' ? koMp3Url(text) : mp3Url(text));
-  if (!url) return false;
+  if (request !== passiveRequest || document.hidden || !url) return false;
   const a = getPassiveAudio();
   return new Promise<boolean>((resolve) => {
     a.onended = () => resolve(true);
@@ -160,6 +163,7 @@ export async function playPassive(text: string, rate: number, lang: 'zh' | 'ko' 
 }
 let stopCurrent: (() => void) | null = null;
 export function stopPassive() {
+  passiveRequest++;
   stopSpeak();
   const a = passive;
   if (a) { a.onended = null; a.onerror = null; a.pause(); }

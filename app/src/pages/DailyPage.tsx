@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { onPlaybackExit, playbackDelay } from '../lib/playbackLifecycle';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadLesson, loadMeta } from '../lib/contentLoader';
 import { recommendLesson } from '../lib/recommend';
@@ -59,9 +60,21 @@ export default function DailyPage() {
   }, [curId]);
 
   // 타이머
+  const timerRef = useRef<number>();
+  const playbackRef = useRef<AbortController>();
+  const pauseSession = useCallback(() => {
+    playbackRef.current?.abort();
+    window.clearInterval(timerRef.current);
+    stopSpeak();
+    setState((current) => current === 'running' ? 'paused' : current);
+  }, []);
+
+  useEffect(() => onPlaybackExit(pauseSession), [pauseSession]);
+
   useEffect(() => {
-    if (state !== 'running') return;
+    if (state !== 'running' || document.hidden) return;
     const t = window.setInterval(() => setLeft((l) => l - 0.25 * speed), 250);
+    timerRef.current = t;
     return () => window.clearInterval(t);
   }, [state, speed]);
 
@@ -77,46 +90,33 @@ export default function DailyPage() {
 
   // 재생 루프: 음원이 짧으면 순환 반복, 단계가 바뀌거나 멈추면 중단
   useEffect(() => {
-    if (state !== 'running' || !lines.length) return;
-    let alive = true;
+    if (state !== 'running' || document.hidden || !lines.length) return;
+    const session = new AbortController();
+    playbackRef.current = session;
+    const { signal } = session;
     (async () => {
-      while (alive) {
+      while (!signal.aborted) {
         const i = cursor.current % lines.length;
         setVIdx(i);
         const verse = lines[i].verse;
         const startedAt = Date.now();
         await speakAsync(verse.zh);
         const spent = Date.now() - startedAt; // 재생에 걸린 시간 = 문장 길이·재생 속도 반영
-        if (!alive) break;
+        if (signal.aborted) break;
         if (useOfflineStore.getState().playbackError) { setState('paused'); break; }
-        if (stepRef.current !== 4) { await new Promise((r) => setTimeout(r, 250)); if (alive) await speakKoIfOn(verse.ko); }
-        if (!alive) break;
-        await new Promise((r) => setTimeout(r, stepRef.current === 4 ? Math.min(8000, Math.max(1500, spent + 500)) / Math.min(speed, 4) : 600)); // 쉐도잉: 방금 들은 만큼 쉬며 따라 말하기
-        if (!alive) break;
+        if (stepRef.current !== 4) { await playbackDelay(250, signal); if (!signal.aborted) await speakKoIfOn(verse.ko); }
+        if (signal.aborted) break;
+        await playbackDelay(stepRef.current === 4 ? Math.min(8000, Math.max(1500, spent + 500)) / Math.min(speed, 4) : 600, signal); // 쉐도잉: 방금 들은 만큼 쉬며 따라 말하기
+        if (signal.aborted) break;
         cursor.current = (i + 1) % lines.length;
       }
     })();
-    return () => { alive = false; stopSpeak(); };
+    return () => { session.abort(); stopSpeak(); };
   }, [state, step, lines, speed]);
 
   useEffect(() => {
     stopSpeak();
     return () => stopSpeak();
-  }, []);
-
-  useEffect(() => {
-    const pauseOnHidden = () => {
-      if (document.visibilityState !== 'hidden') return;
-      stopSpeak();
-      setState((s) => (s === 'running' ? 'paused' : s));
-    };
-    const stopOnPageHide = () => stopSpeak();
-    document.addEventListener('visibilitychange', pauseOnHidden);
-    window.addEventListener('pagehide', stopOnPageHide);
-    return () => {
-      document.removeEventListener('visibilitychange', pauseOnHidden);
-      window.removeEventListener('pagehide', stopOnPageHide);
-    };
   }, []);
 
   const finish = () => {
@@ -227,9 +227,9 @@ export default function DailyPage() {
 
           <div className="flex gap-2">
             {state === 'running' ? (
-              <button type="button" className={btn} onClick={() => { stopSpeak(); setState('paused'); }}><Icon name="pause" size={14} /> 일시정지</button>
+              <button type="button" className={btn} onClick={pauseSession}><Icon name="pause" size={14} /> 일시정지</button>
             ) : (
-              <button type="button" className={btnBrand} onClick={() => setState('running')}><Icon name="play" size={14} /> 계속</button>
+              <button type="button" className={btnBrand} onClick={() => setState('running')}><Icon name="play" size={14} /> 이어서 듣기</button>
             )}
             <button type="button" className={btn} onClick={skip}><Icon name="skip" size={14} /> 건너뛰기</button>
             <button type="button" className={`${btn} ml-auto`} onClick={finish}>끝내기</button>

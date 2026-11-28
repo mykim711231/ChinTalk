@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { onPlaybackExit } from '../lib/playbackLifecycle';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { loadLesson, loadMeta } from '../lib/contentLoader';
 import { speakAsync, speakKoIfOn, stopSpeak } from '../lib/tts';
@@ -48,6 +49,7 @@ function usePlayAll(lines: StudyLine[]) {
     if (token.current === my) setPlaying(-1);
   }, [lines]);
   useEffect(() => () => { token.current++; stopSpeak(); }, []);
+  useEffect(() => onPlaybackExit(stop), [stop]);
   return { playing, play, stop };
 }
 
