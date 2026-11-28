@@ -25,6 +25,11 @@ export default function InstallModal() {
 
   const eligible = !isBasicMode() && onboarded && !isStandalone() && !isInAppBrowser().kind && Date.now() - installDismissedAt > WEEK;
   useEffect(() => {
+    const manual = () => setOpen(true);
+    window.addEventListener('open-install-guide', manual);
+    return () => window.removeEventListener('open-install-guide', manual);
+  }, []);
+  useEffect(() => {
     const installed = () => { setOpen(false); setEvt(null); };
     window.addEventListener('appinstalled', installed);
     return () => window.removeEventListener('appinstalled', installed);
@@ -62,10 +67,16 @@ export default function InstallModal() {
         {chromeFirst ? <p className="mt-2 text-xs text-slate-600">Chrome으로 이동한 뒤 설치를 눌러 주세요. Samsung Internet에 설치된 앱은 삭제해 주세요.</p> : evt && <p className="mt-2 text-xs text-slate-500">설치는 홈 화면 주소로 진행해요.</p>}
         {evt || chromeFirst ? (
           <button type="button" onClick={() => void install()} className="w-full mt-4 rounded-full bg-brand text-white font-semibold py-3">{chromeFirst ? 'Chrome에서 설치' : '설치'}</button>
-        ) : (
+        ) : isIOS() ? (
           <ol className="mt-3 space-y-1 text-sm list-decimal pl-5">
             <li>Safari 하단의 <b>공유(↑)</b> 버튼을 누르세요.</li>
             <li><b>홈 화면에 추가</b>를 선택하세요.</li>
+          </ol>
+        ) : (
+          <ol className="mt-3 space-y-1 text-sm list-decimal pl-5">
+            <li>Chrome 오른쪽 위 <b>⋮</b> 메뉴를 누르세요.</li>
+            <li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.</li>
+            <li>Samsung Internet에 설치된 기존 앱은 삭제한 뒤 Chrome에서 다시 설치하세요.</li>
           </ol>
         )}
         {evt && /SamsungBrowser/i.test(navigator.userAgent) && (
