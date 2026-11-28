@@ -99,7 +99,25 @@ export default function DailyPage() {
     return () => { alive = false; stopSpeak(); };
   }, [state, step, lines, speed]);
 
-  useEffect(() => () => stopSpeak(), []);
+  useEffect(() => {
+    stopSpeak();
+    return () => stopSpeak();
+  }, []);
+
+  useEffect(() => {
+    const pauseOnHidden = () => {
+      if (document.visibilityState !== 'hidden') return;
+      stopSpeak();
+      setState((s) => (s === 'running' ? 'paused' : s));
+    };
+    const stopOnPageHide = () => stopSpeak();
+    document.addEventListener('visibilitychange', pauseOnHidden);
+    window.addEventListener('pagehide', stopOnPageHide);
+    return () => {
+      document.removeEventListener('visibilitychange', pauseOnHidden);
+      window.removeEventListener('pagehide', stopOnPageHide);
+    };
+  }, []);
 
   const finish = () => {
     stopSpeak();
