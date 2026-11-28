@@ -64,6 +64,7 @@ function speakFallback(text: string, rate: number, done?: () => void, lang = 'zh
   u.lang = lang;
   if (voice) u.voice = voice;
   u.rate = rate;
+  u.volume = useSettingsStore.getState().ttsVolume;
   if (done) { u.onend = done; u.onerror = done; }
   window.speechSynthesis.speak(u);
 }
@@ -93,6 +94,7 @@ export async function speakAsync(text: string, rate: number = useSettingsStore.g
     if (!url) return fallback();
     const a = new Audio(url);
     a.playbackRate = rate;
+    a.volume = useSettingsStore.getState().ttsVolume;
     audio = a;
     a.onended = () => { if (audio === a) audio = null; finish(); };
     a.onerror = () => { if (audio === a) { audio = null; fallback(); } };
@@ -138,6 +140,7 @@ export async function playPassive(text: string, rate: number, lang: 'zh' | 'ko' 
     a.onerror = () => resolve(false);
     a.src = url;
     a.playbackRate = rate;
+    a.volume = useSettingsStore.getState().ttsVolume;
     a.play().catch(() => resolve(false));
     stopCurrent = () => resolve(true);
   });

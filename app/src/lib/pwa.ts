@@ -19,8 +19,9 @@ function updateAvailable(): void {
 }
 
 function shouldDownloadAudio(): boolean {
-  const { voiceMode, autoDownload } = useSettingsStore.getState();
-  return voiceMode === 'recorded' && autoDownload;
+  const { voiceMode, autoDownload, wifiOnlyDownloads } = useSettingsStore.getState();
+  const connection = (navigator as Navigator & { connection?: { type?: string } }).connection;
+  return voiceMode === 'recorded' && autoDownload && !(wifiOnlyDownloads && connection?.type === 'cellular');
 }
 
 export function resumeOfflineDownload(): Promise<void> {
