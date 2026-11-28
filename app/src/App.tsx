@@ -12,7 +12,6 @@ import MasteryPage from './pages/MasteryPage';
 import ReviewPage from './pages/ReviewPage';
 import DailyPage from './pages/DailyPage';
 import PassivePage from './pages/PassivePage';
-import OnboardingPage from './pages/OnboardingPage';
 import SettingsPage from './pages/SettingsPage';
 import AboutPage from './pages/AboutPage';
 import HelpPage from './pages/HelpPage';
@@ -27,9 +26,7 @@ export default function App() {
   const blueLight = useSettingsStore((s) => s.blueLight);
   const theme = useSettingsStore((s) => s.theme);
   const keepAwake = useSettingsStore((s) => s.keepAwake);
-  const onboarded = useSettingsStore((s) => s.onboarded);
   const { pathname } = useLocation();
-  const bare = pathname === '/onboarding';
   const basic = isBasicMode();
   useEffect(() => {
     const el = document.documentElement;
@@ -60,15 +57,14 @@ export default function App() {
     return () => { active = false; document.removeEventListener('visibilitychange', onVisibility); void lock?.release().catch(() => undefined); };
   }, [keepAwake]);
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
-  const home = onboarded ? <HomePage /> : <Navigate to="/onboarding" replace />;
   return (
     <div className="mx-auto max-w-xl min-h-screen min-h-[100dvh]">
-      {!bare && <TopBar />}
+      <TopBar />
       <OfflineStatus compact />
-      {!bare && basic && <BasicModeNotice />}
+      {basic && <BasicModeNotice />}
       <Routes>
-        <Route path="/" element={home} />
-        <Route path="/onboarding" element={<OnboardingPage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/onboarding" element={<Navigate to="/" replace />} />
         <Route path="/path" element={<PathPage />} />
         <Route path="/lesson/:id" element={<LessonPage />} />
         <Route path="/lesson/:id/mastery" element={basic ? <BasicModeUnavailable feature="심화 학습" /> : <MasteryPage />} />
@@ -79,10 +75,10 @@ export default function App() {
         <Route path="/help" element={<HelpPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/settings/about" element={<AboutPage />} />
-        <Route path="*" element={home} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      {!bare && <Footer />}
-      {!bare && <BottomNav />}
+      <Footer />
+      <BottomNav />
       <WordSheet />
       <InstallModal />
     </div>

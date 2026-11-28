@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { cachedCount, cancelAudioDownloads, deleteVol, downloadVol, volUrls } from '../lib/offline';
 import { LEVEL_NAMES } from '../lib/contentLoader';
 import { useSettingsStore, type FontSize, type BlueLight } from '../stores/useSettingsStore';
@@ -67,7 +67,6 @@ function VolDownload({ vol }: { vol: number }) {
 export default function SettingsPage() {
   const basic = isBasicMode();
   const s = useSettingsStore();
-  const nav = useNavigate();
   const [storage, setStorage] = useState<StorageInfo | null>(null);
   const [msg, setMsg] = useState<{ text: string; error?: boolean } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -358,10 +357,6 @@ export default function SettingsPage() {
             <span className="inline-flex items-center gap-2"><Icon name="info" size={16} className="text-brand" /> 앱 정보 · 라이선스</span>
             <Icon name="chevronRight" size={16} className="text-slate-400" />
           </Link>
-          <button type="button" onClick={() => { s.setOnboarded(false); nav('/onboarding'); }} className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left">
-            <span className="inline-flex items-center gap-2"><Icon name="refresh" size={16} className="text-brand" /> 온보딩 다시 보기</span>
-            <Icon name="chevronRight" size={16} className="text-slate-400" />
-          </button>
           <Link to="/help" className="flex items-center justify-between gap-3 px-4 py-3">
             <span className="inline-flex items-center gap-2"><Icon name="help" size={16} className="text-brand" /> 도움말</span>
             <Icon name="chevronRight" size={16} className="text-slate-400" />

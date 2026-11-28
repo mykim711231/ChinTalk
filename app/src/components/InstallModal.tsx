@@ -8,10 +8,10 @@ import { isBasicMode } from '../lib/compatibility';
 type BIPEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 const WEEK = 7 * 24 * 3600 * 1000;
 
-/** S-010 설치 안내: Android 는 beforeinstallprompt, iOS 는 공유→홈 화면에 추가 가이드. 온보딩 이후 / 7일 후 재표시 */
+/** S-010 설치 안내: Android 는 beforeinstallprompt, iOS 는 공유→홈 화면에 추가 가이드. 7일 후 재표시 */
 export default function InstallModal() {
   const navigate = useNavigate();
-  const { onboarded, installDismissedAt, dismissInstall } = useSettingsStore();
+  const { installDismissedAt, dismissInstall } = useSettingsStore();
   const [evt, setEvt] = useState<BIPEvent | null>(null);
   const chromeFirst = isAndroid() && !isChrome();
   const appUrl = `${window.location.origin}${import.meta.env.BASE_URL}`;
@@ -23,7 +23,7 @@ export default function InstallModal() {
     return () => window.removeEventListener('beforeinstallprompt', h);
   }, []);
 
-  const eligible = !isBasicMode() && onboarded && !isStandalone() && !isInAppBrowser().kind && Date.now() - installDismissedAt > WEEK;
+  const eligible = !isBasicMode() && !isStandalone() && !isInAppBrowser().kind && Date.now() - installDismissedAt > WEEK;
   useEffect(() => {
     const manual = () => setOpen(true);
     window.addEventListener('open-install-guide', manual);
