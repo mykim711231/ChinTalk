@@ -64,14 +64,14 @@ export default function HomePage() {
       )}
 
       {!isStandalone() && !inApp.kind && (
-        <Link to="/help" className={`${card} flex items-center gap-3 p-3 text-sm`}>
+        <button type="button" aria-haspopup="dialog" onClick={() => window.dispatchEvent(new Event('open-install-guide'))} className={`${card} flex w-full items-center gap-3 p-3 text-left text-sm`}>
           <Icon name="download" size={20} className="text-brand flex-none" />
           <span className="flex-1">
             <b>앱으로 설치하세요.</b>{' '}
             <span className="text-slate-500">{isIOS() ? 'Safari 공유 → 홈 화면에 추가' : '브라우저 메뉴 → 홈 화면에 추가'}</span>
           </span>
           <Icon name="chevronRight" size={16} className="text-slate-400" />
-        </Link>
+        </button>
       )}
 
       <div className="flex items-center gap-2">
