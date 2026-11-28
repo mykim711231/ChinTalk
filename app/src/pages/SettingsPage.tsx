@@ -16,6 +16,8 @@ import { Card, Row, Toggle, Segmented, SectionHeader } from '../components/ui';
 import { THEMES } from '../stores/useSettingsStore';
 import Icon from '../components/Icon';
 import { isBasicMode } from '../lib/compatibility';
+import { isIOS } from '../lib/inapp';
+import { cleanVoices } from '../lib/voiceList';
 
 const pill = 'inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white text-sm font-semibold px-3 py-2';
 
@@ -75,8 +77,8 @@ export default function SettingsPage() {
     if (!ttsSupported()) return;
     const update = () => {
       const all = window.speechSynthesis.getVoices();
-      setVoices(all.filter((v) => /^zh/i.test(v.lang)));
-      setKoVoices(all.filter((v) => /^ko/i.test(v.lang)));
+      setVoices(cleanVoices(all, 'zh'));
+      setKoVoices(cleanVoices(all, 'ko'));
     };
     update();
     window.speechSynthesis.addEventListener('voiceschanged', update);
@@ -226,12 +228,12 @@ export default function SettingsPage() {
               <Icon name="speaker" size={16} /> 미리 듣기
             </button>
           </Row>
-          <Row label="중국어 음성 선택" stack description={voices.length ? '기기 음성은 오프라인 사용 가능 여부가 음성팩에 따라 달라요. Google 온라인 음성은 인터넷 연결이 필요해요.' : '중국어 음성이 보이지 않으면 스마트폰의 음성 설정에서 중국어 음성팩을 설치해 주세요.'}>
+          <Row label="중국어 음성 선택" stack description={voices.length ? `기기 음성은 오프라인 사용 가능 여부가 음성팩에 따라 달라요. Google 온라인 음성은 인터넷 연결이 필요해요.${isIOS() ? ' iPhone/Safari에서는 Google 온라인 음성이 제공되지 않아요.' : ''}` : '중국어 음성이 보이지 않으면 스마트폰의 음성 설정에서 중국어 음성팩을 설치해 주세요.'}>
             <select aria-label="중국어 음성 선택" value={s.ttsVoiceUri ?? ''} disabled={s.voiceMode !== 'device'}
               onChange={(e) => { stopSpeak(); s.setTtsVoiceUri(e.target.value || null); }}
               className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm disabled:opacity-40 sm:max-w-64">
               <option value="">자동</option>
-              {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} · {v.lang} · {v.localService ? '기기' : '온라인'}</option>)}
+              {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} · {v.lang} · {v.localService !== false ? '기기' : '온라인'}</option>)}
             </select>
           </Row>
         </Card>
@@ -247,12 +249,12 @@ export default function SettingsPage() {
             <input type="range" min={0.6} max={1.4} step={0.05} value={s.koRate} className="w-40" aria-label="한국어 속도"
               onChange={(event) => s.setKoRate(Number(event.target.value))} />
           </Row>
-          <Row label="한국어 음성" stack description={koVoices.length ? 'Google 한국어·온라인 음성도 선택할 수 있어요. 온라인 음성은 인터넷 연결이 필요해요.' : '한국어 음성이 보이지 않으면 스마트폰의 음성 설정에서 한국어 음성팩을 설치해 주세요.'}>
+          <Row label="한국어 음성" stack description={koVoices.length ? `Google 한국어·온라인 음성도 선택할 수 있어요. 온라인 음성은 인터넷 연결이 필요해요.${isIOS() ? ' iPhone/Safari에서는 Google 온라인 음성이 제공되지 않아요.' : ''}` : '한국어 음성이 보이지 않으면 스마트폰의 음성 설정에서 한국어 음성팩을 설치해 주세요.'}>
             <select aria-label="한국어 음성 선택" value={s.koVoiceUri ?? ''}
               onChange={(event) => { stopSpeak(); s.setKoVoiceUri(event.target.value || null); }}
               className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-64">
               <option value="">자동</option>
-              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.localService ? '기기' : '온라인'}</option>)}
+              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.localService !== false ? '기기' : '온라인'}</option>)}
             </select>
           </Row>
           <Row label="음성 미리 듣기">
