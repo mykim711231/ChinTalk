@@ -45,13 +45,13 @@ export function stopSpeak() {
   const s = settle; settle = null; s?.();
 }
 
-function speakFallback(text: string, rate: number, done?: () => void, lang = 'zh-CN') {
+function speakFallback(text: string, rate: number, done?: () => void, lang = 'zh-CN', voiceUri: string | null = null) {
   if (!ttsSupported()) {
     useOfflineStore.setState({ playbackError: '이 브라우저는 기기 음성을 지원하지 않아요. 녹음 음성을 선택해 주세요.' });
     return done?.();
   }
   const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang.slice(0, 2)));
-  const selected = voices.find((v) => v.voiceURI === useSettingsStore.getState().ttsVoiceUri);
+  const selected = voices.find((v) => v.voiceURI === voiceUri);
   const available = navigator.onLine ? voices : voices.filter((v) => v.localService);
   const voice = selected && (navigator.onLine || selected.localService) ? selected
     : available.find((v) => v.lang.toLowerCase().replace('_', '-') === lang.toLowerCase() && v.localService)
@@ -79,6 +79,7 @@ export async function speakAsync(text: string, rate: number = useSettingsStore.g
   if (request !== speechRequest) return;
   const fb = lang === 'ko' ? koSpeech(text) : text;
   const fl = lang === 'ko' ? 'ko-KR' : 'zh-CN';
+  const voiceUri = lang === 'ko' ? useSettingsStore.getState().koVoiceUri : useSettingsStore.getState().ttsVoiceUri;
   return new Promise<void>((resolve) => {
     let finished = false;
     const finish = () => { if (!finished) { finished = true; if (settle === finish) settle = null; resolve(); } };
@@ -87,7 +88,7 @@ export async function speakAsync(text: string, rate: number = useSettingsStore.g
       if (!device && !navigator.onLine) {
         useOfflineStore.setState({ playbackError: '저장된 녹음 음원을 재생하지 못했어요. 연결 후 음원 저장 상태를 확인해 주세요.' });
         finish();
-      } else speakFallback(fb, rate, finish, fl);
+      } else speakFallback(fb, rate, finish, fl, voiceUri);
     };
     if (!url) return fallback();
     const a = new Audio(url);
@@ -106,8 +107,14 @@ export async function speakAsync(text: string, rate: number = useSettingsStore.g
 
 /** 설정에서 한글 음성이 켜져 있으면 번역을 읽는다. 꺼져 있으면 즉시 반환 */
 export async function speakKoIfOn(ko: string, rate?: number): Promise<void> {
-  if (!useSettingsStore.getState().koVoice || !koSpeech(ko)) return;
-  await speakAsync(ko, rate ?? 1, 'ko');
+  const settings = useSettingsStore.getState();
+  if (!settings.koVoice || !koSpeech(ko)) return;
+  await speakAsync(ko, rate ?? settings.koRate, 'ko');
+}
+
+/** 설정 화면 미리 듣기 — 한국어 뜻 읽기와 같은 음성 설정을 쓴다. */
+export async function speakKorean(text: string, rate = useSettingsStore.getState().koRate): Promise<void> {
+  await speakAsync(text, rate, 'ko');
 }
 
 export async function speak(text: string, rate: number = useSettingsStore.getState().ttsRate) {

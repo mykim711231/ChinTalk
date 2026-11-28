@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { cachedCount, cancelAudioDownloads, deleteVol, downloadVol, volUrls } from '../lib/offline';
 import { LEVEL_NAMES } from '../lib/contentLoader';
 import { useSettingsStore, type FontSize, type BlueLight } from '../stores/useSettingsStore';
-import { speak, stopSpeak, ttsSupported } from '../lib/tts';
+import { speak, speakKorean, stopSpeak, ttsSupported } from '../lib/tts';
 import { pauseOfflineDownload } from '../lib/pwa';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import OfflineStatus from '../components/OfflineStatus';
@@ -69,9 +69,14 @@ export default function SettingsPage() {
   const timer = useRef<number | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [koVoices, setKoVoices] = useState<SpeechSynthesisVoice[]>([]);
   useEffect(() => {
     if (!ttsSupported()) return;
-    const update = () => setVoices(window.speechSynthesis.getVoices().filter((v) => /^zh/i.test(v.lang)));
+    const update = () => {
+      const all = window.speechSynthesis.getVoices();
+      setVoices(all.filter((v) => /^zh/i.test(v.lang)));
+      setKoVoices(all.filter((v) => /^ko/i.test(v.lang)));
+    };
     update();
     window.speechSynthesis.addEventListener('voiceschanged', update);
     return () => window.speechSynthesis.removeEventListener('voiceschanged', update);
@@ -193,7 +198,7 @@ export default function SettingsPage() {
       </section>
 
       <section>
-        <SectionHeader title="음성 (TTS)" subtitle={s.voiceMode === 'device' ? '선택한 중국어 기기 음성으로 읽어 줘요.' : '녹음된 mp3를 우선 재생해요.'} />
+        <SectionHeader title="음성 (TTS)" subtitle={s.voiceMode === 'device' ? '기기·Google 온라인 음성 중 선택한 음성으로 읽어 줘요.' : '녹음된 mp3를 우선 재생해요.'} />
         <Card className="divide-y divide-slate-200">
           <Row label={`속도: ${s.ttsRate.toFixed(2)}×`} description="처음 배울 때는 0.80× 정도를 권해요.">
             <input
@@ -201,21 +206,44 @@ export default function SettingsPage() {
               onChange={(e) => s.setTtsRate(Number(e.target.value))}
             />
           </Row>
-          <Row label="한글 음성" description="10분 데일리·편하게 듣기·심화 학습에서 중국어 다음에 한글 번역을 읽어 줘요.">
-            <Toggle label="한글 음성" on={s.koVoice} onClick={() => { s.setKoVoice(!s.koVoice); showToast(s.koVoice ? '한글 음성을 껐어요.' : '한글 음성을 켰어요.'); }} />
-          </Row>
-          <Row label="속도 확인">
+          <Row label="음성 미리 듣기" description="선택한 음성으로 짧은 중국어 문장을 읽어요. Google 온라인 음성은 인터넷 연결이 필요해요.">
             <button type="button" className={pill} onClick={() => void speak('你好，欢迎学习中文。', s.ttsRate)}>
-              <Icon name="speaker" size={16} /> 들어보기
+              <Icon name="speaker" size={16} /> 미리 듣기
             </button>
           </Row>
-          <Row label="중국어 음성 선택" stack description={voices.length ? '기기 음성은 오프라인 사용 가능 여부가 음성팩에 따라 달라요.' : '중국어 음성이 보이지 않으면 스마트폰의 음성 설정에서 중국어 음성팩을 설치해 주세요.'}>
+          <Row label="중국어 음성 선택" stack description={voices.length ? '기기 음성은 오프라인 사용 가능 여부가 음성팩에 따라 달라요. Google 온라인 음성은 인터넷 연결이 필요해요.' : '중국어 음성이 보이지 않으면 스마트폰의 음성 설정에서 중국어 음성팩을 설치해 주세요.'}>
             <select aria-label="중국어 음성 선택" value={s.ttsVoiceUri ?? ''} disabled={s.voiceMode !== 'device'}
               onChange={(e) => { stopSpeak(); s.setTtsVoiceUri(e.target.value || null); }}
               className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm disabled:opacity-40 sm:max-w-64">
               <option value="">자동</option>
-              {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} · {v.lang}{v.localService ? ' (기기)' : ' (온라인)'}</option>)}
+              {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} · {v.lang} · {v.localService ? '기기' : '온라인'}</option>)}
             </select>
+          </Row>
+        </Card>
+      </section>
+
+      <section>
+        <SectionHeader title="한국어 뜻 읽기" subtitle="중국어를 읽은 뒤 한국어 뜻을 이어서 읽어요." />
+        <Card className="divide-y divide-slate-200">
+          <Row label="10분 데일리·편하게 듣기" description="중국어 다음에 한국어 번역을 읽어 줘요.">
+            <Toggle label="한국어 뜻 읽기" on={s.koVoice} onClick={() => { s.setKoVoice(!s.koVoice); showToast(s.koVoice ? '한국어 뜻 읽기를 껐어요.' : '한국어 뜻 읽기를 켰어요.'); }} />
+          </Row>
+          <Row label={`한국어 속도: ${s.koRate.toFixed(2)}×`} description="처음 배울 때는 0.80× 정도를 권해요.">
+            <input type="range" min={0.6} max={1.4} step={0.05} value={s.koRate} className="w-40" aria-label="한국어 속도"
+              onChange={(event) => s.setKoRate(Number(event.target.value))} />
+          </Row>
+          <Row label="한국어 음성" stack description={koVoices.length ? 'Google 한국어·온라인 음성도 선택할 수 있어요. 온라인 음성은 인터넷 연결이 필요해요.' : '한국어 음성이 보이지 않으면 스마트폰의 음성 설정에서 한국어 음성팩을 설치해 주세요.'}>
+            <select aria-label="한국어 음성 선택" value={s.koVoiceUri ?? ''}
+              onChange={(event) => { stopSpeak(); s.setKoVoiceUri(event.target.value || null); }}
+              className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-64">
+              <option value="">자동</option>
+              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} · {voice.localService ? '기기' : '온라인'}</option>)}
+            </select>
+          </Row>
+          <Row label="음성 미리 듣기">
+            <button type="button" className={pill} onClick={() => void speakKorean('안녕하세요. 오늘도 중국어를 배워 봅시다.', s.koRate)}>
+              <Icon name="speaker" size={16} /> 미리 듣기
+            </button>
           </Row>
         </Card>
       </section>

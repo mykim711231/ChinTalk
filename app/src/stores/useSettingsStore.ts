@@ -29,7 +29,11 @@ type S = {
   setAutoDownload: (v: boolean) => void;
   /** 데일리·편하게 듣기·마스터리에서 중국어 뒤에 한글 번역을 읽어 줌 */
   koVoice: boolean;
+  koRate: number;
+  koVoiceUri: string | null;
   setKoVoice: (v: boolean) => void;
+  setKoRate: (v: number) => void;
+  setKoVoiceUri: (v: string | null) => void;
   /** 설치 안내 "다시 보지 않기"/닫은 시각(ms), 7일 후 재표시 */
   installDismissedAt: number;
   setOnboarded: (v: boolean) => void;
@@ -62,7 +66,11 @@ export const useSettingsStore = create<S>()(
       autoDownload: true,
       setAutoDownload: (autoDownload) => set({ autoDownload }),
       koVoice: false,
+      koRate: 1,
+      koVoiceUri: null,
       setKoVoice: (koVoice) => set({ koVoice }),
+      setKoRate: (koRate) => set({ koRate }),
+      setKoVoiceUri: (koVoiceUri) => set({ koVoiceUri }),
       installDismissedAt: 0,
       setOnboarded: (onboarded) => set({ onboarded }),
       dismissInstall: () => set({ installDismissedAt: Date.now() }),
