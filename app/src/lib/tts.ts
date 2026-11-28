@@ -55,8 +55,8 @@ function speakFallback(text: string, rate: number, done?: () => void, lang = 'zh
   const selected = voices.find((v) => v.voiceURI === voiceUri);
   const available = navigator.onLine ? voices : voices.filter((v) => v.localService !== false);
   const voice = selected && (navigator.onLine || selected.localService !== false) ? selected
-    : available.find((v) => v.lang.toLowerCase().replace('_', '-') === lang.toLowerCase() && v.localService)
-      ?? available.find((v) => v.localService) ?? available[0];
+    : available.find((v) => v.lang.toLowerCase().replace('_', '-') === lang.toLowerCase() && v.localService !== false)
+      ?? available.find((v) => v.localService !== false) ?? available[0];
   if (!navigator.onLine && !voice) {
     useOfflineStore.setState({ playbackError: '오프라인 기기 음성이 없어요. 스마트폰에 해당 언어의 음성팩을 설치하거나 저장한 녹음 음성을 선택해 주세요.' });
     return done?.();
