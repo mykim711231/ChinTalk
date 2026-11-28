@@ -165,3 +165,13 @@ export function stopPassive() {
   if (a) { a.onended = null; a.onerror = null; a.pause(); }
   const s = stopCurrent; stopCurrent = null; s?.();
 }
+
+// 앱이 백그라운드로 가거나 닫히면 TTS와 편하게 듣기 오디오를 즉시 멈춘다.
+// 모바일 PWA는 백그라운드에서도 페이지가 살아 있어 재생이 남을 수 있다.
+if (typeof document !== 'undefined') {
+  const stopOnHide = () => {
+    if (document.visibilityState === 'hidden') stopPassive();
+  };
+  document.addEventListener('visibilitychange', stopOnHide);
+  window.addEventListener('pagehide', stopPassive);
+}

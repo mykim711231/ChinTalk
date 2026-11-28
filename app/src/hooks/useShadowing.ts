@@ -79,6 +79,22 @@ export function useShadowing(lines: StudyLine[], beforeAction: () => void) {
     };
   }, [releaseMic, stopPlayback]);
   useEffect(() => {
+    const stopAll = () => {
+      stopPlayback();
+      if (recorder.current && recorder.current.state !== 'inactive') recorder.current.stop();
+      releaseMic();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') stopAll();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', stopAll);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', stopAll);
+    };
+  }, [releaseMic, stopPlayback]);
+  useEffect(() => {
     if (capture?.phase !== 'recording') return;
     const timer = window.setInterval(() => setSeconds((Date.now() - started.current) / 1000), 250);
     return () => window.clearInterval(timer);
