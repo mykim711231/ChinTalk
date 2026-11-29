@@ -192,10 +192,18 @@ export default function LessonPage() {
               {full && w.hanjaNote && <div className="text-xs text-slate-500 mt-1">{w.hanjaNote}</div>}
               {full && w.exZh && (
                 <div className="text-sm mt-1">
-                  <button aria-label="예문 듣기" onClick={() => { stopAll(); void speak(w.exZh!); }} className="align-middle text-brand"><Icon name="speaker" size={14} /></button> <span lang="zh-Hans" className="font-hanzi text-xl leading-relaxed">{w.exZh}</span>
-                  <div className="text-xs text-slate-500">
-                    <span lang="zh-Latn-pinyin" className="reading-pinyin">{w.exPinyin}</span> · {w.exKo}
-                  </div>
+                  <button aria-label="예문 듣기" onClick={() => { stopAll(); void speak(w.exZh!); }} className="align-middle text-brand"><Icon name="speaker" size={14} /></button>{' '}
+                  <span className="text-xl leading-relaxed">
+                    {alignChars(w.exZh, w.exPinyin ?? '') ? (
+                      <HanText zh={w.exZh} pinyin={w.exPinyin ?? ''} ruby={vp} interactive={false} />
+                    ) : (
+                      <>
+                        <span lang="zh-Hans" className="font-hanzi">{w.exZh}</span>
+                        {vp && w.exPinyin && <span lang="zh-Latn-pinyin" className="reading-pinyin ml-1 text-sm">{w.exPinyin}</span>}
+                      </>
+                    )}
+                  </span>
+                  <div className="text-xs text-slate-500">{w.exKo}</div>
                 </div>
               )}
             </div>
