@@ -1,5 +1,5 @@
 // Doc/Markdown/vol*/*.md → public/data/lessons-vol{n}.json + lessons-meta.json
-import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -256,6 +256,40 @@ for (const [index, lessons] of volumes.entries()) {
 // 다의어 senses 병합
 for (const [w, senses] of Object.entries(sensesData)) {
   if (dict[w]) dict[w].senses = senses;
+}
+// 승인된 예문 병합 (Doc/Dictionary/approved-examples.json)
+// 단어 단위 예문만 반영한다. 기존 예문은 보존하고, 값이 다르면 충돌로 보고 건너뛴다.
+const approvedExamplesPath = join(ROOT, 'Doc', 'Dictionary', 'approved-examples.json');
+if (existsSync(approvedExamplesPath)) {
+  const approvedData = JSON.parse(readFileSync(approvedExamplesPath, 'utf8')) as {
+    entries?: Record<string, { ex?: unknown }>;
+  };
+  const stats = { applied: 0, preserved: 0, conflict: 0, missing: 0, invalid: 0 };
+  for (const [word, record] of Object.entries(approvedData.entries ?? {})) {
+    const ex = record.ex;
+    if (!Array.isArray(ex) || ex.length !== 3 || typeof ex[0] !== 'string' || !ex[0].trim()) {
+      stats.invalid++;
+      continue;
+    }
+    const entry = dict[word];
+    if (!entry) {
+      stats.missing++;
+      continue;
+    }
+    const next: [string, string, string] = [
+      ex[0],
+      typeof ex[1] === 'string' ? ex[1] : '',
+      typeof ex[2] === 'string' ? ex[2] : '',
+    ];
+    if (entry.ex) {
+      if (entry.ex[0] === next[0] && entry.ex[1] === next[1] && entry.ex[2] === next[2]) stats.preserved++;
+      else stats.conflict++;
+      continue;
+    }
+    entry.ex = next;
+    stats.applied++;
+  }
+  console.log(`approved examples: applied ${stats.applied}, preserved ${stats.preserved}, conflict ${stats.conflict}, missing ${stats.missing}, invalid ${stats.invalid}`);
 }
 writeFileSync(join(OUT, 'word-dict.json'), JSON.stringify(dict));
 console.log(`dict: ${Object.keys(dict).length}`);
