@@ -19,12 +19,12 @@
     "audio": "No audio was generated and no audio status was changed."
   },
   "counts": {
-    "approvedTasks": 1789,
-    "applied": 1789,
+    "approvedTasks": 1650,
+    "applied": 1650,
     "issues": 0,
     "selection": {
-      "source-ref-match": 1461,
-      "first-accepted": 328
+      "source-ref-match": 1356,
+      "first-accepted": 294
     }
   },
   "issues": [],
@@ -46,46 +46,6 @@
         "lessonId": "v5-18",
         "field": "text",
         "index": 6
-      },
-      "match": "exact"
-    },
-    "加": {
-      "taskId": "chintalk:加:example",
-      "headword": "加",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=加]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "儿化不只是加个\"儿\"，还会改变发音。",
-        "Érhuà bù zhǐ shì jiā ge \"ér\", hái huì gǎibiàn fāyīn.",
-        "儿化는 단지 \"儿\"을 붙이는 것만이 아니라 발음도 바꿉니다."
-      ],
-      "source": {
-        "lessonId": "v6-06",
-        "field": "text",
-        "index": 1
-      },
-      "match": "exact"
-    },
-    "可": {
-      "taskId": "chintalk:可:example",
-      "headword": "可",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=可]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "这件事可不能走后门。",
-        "Zhè jiàn shì kě bù néng zǒu hòumén.",
-        "이 일은 절대 뒷구멍으로 해서는 안 돼요."
-      ],
-      "source": {
-        "lessonId": "v6-02",
-        "field": "text",
-        "index": 8
       },
       "match": "exact"
     },
@@ -526,26 +486,6 @@
         "lessonId": "v4-01",
         "field": "text",
         "index": 9
-      },
-      "match": "exact"
-    },
-    "各位来宾": {
-      "taskId": "chintalk:各位来宾:example",
-      "headword": "各位来宾",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=各位来宾]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "各位来宾，大家好！",
-        "Gèwèi láibīn, dàjiā hǎo!",
-        "여러분 내빈 여러분, 안녕하십니까!"
-      ],
-      "source": {
-        "lessonId": "v6-14",
-        "field": "text",
-        "index": 0
       },
       "match": "exact"
     },
@@ -1069,26 +1009,6 @@
       },
       "match": "exact"
     },
-    "改正": {
-      "taskId": "chintalk:改正:example",
-      "headword": "改正",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=改正]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "而\"亡羊补牢\"告诉我们犯了错要及时改正。",
-        "Ér \"wáng yáng bǔ láo\" gàosu wǒmen fàn le cuò yào jíshí gǎizhèng.",
-        "\"망양보뢰\"는 잘못을 저질렀을 때 제때 고쳐야 한다고 알려줘요."
-      ],
-      "source": {
-        "lessonId": "v6-01",
-        "field": "text",
-        "index": 4
-      },
-      "match": "exact"
-    },
     "改天": {
       "taskId": "chintalk:改天:example",
       "headword": "改天",
@@ -1149,26 +1069,6 @@
       },
       "match": "exact"
     },
-    "客套": {
-      "taskId": "chintalk:客套:example",
-      "headword": "客套",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=客套]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "咱们之间别客套。",
-        "Zánmen zhījiān bié kètào.",
-        "우리 사이에 겸사는 하지 맙시다."
-      ],
-      "source": {
-        "lessonId": "v7-19",
-        "field": "basic",
-        "index": 1
-      },
-      "match": "exact"
-    },
     "客气": {
       "taskId": "chintalk:客气:example",
       "headword": "客气",
@@ -1206,26 +1106,6 @@
         "lessonId": "v8-08",
         "field": "text",
         "index": 7
-      },
-      "match": "exact"
-    },
-    "改变": {
-      "taskId": "chintalk:改变:example",
-      "headword": "改变",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=改变]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "儿化不只是加个\"儿\"，还会改变发音。",
-        "Érhuà bù zhǐ shì jiā ge \"ér\", hái huì gǎibiàn fāyīn.",
-        "儿化는 단지 \"儿\"을 붙이는 것만이 아니라 발음도 바꿉니다."
-      ],
-      "source": {
-        "lessonId": "v6-06",
-        "field": "text",
-        "index": 1
       },
       "match": "exact"
     },
@@ -1609,26 +1489,6 @@
       },
       "match": "exact"
     },
-    "靠": {
-      "taskId": "chintalk:靠:example",
-      "headword": "靠",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=靠]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "这事靠谱吗？",
-        "Zhè shì kàopǔ ma?",
-        "이 일 믿을 만해?"
-      ],
-      "source": {
-        "lessonId": "v6-17",
-        "field": "text",
-        "index": 0
-      },
-      "match": "exact"
-    },
     "高峰": {
       "taskId": "chintalk:高峰:example",
       "headword": "高峰",
@@ -1646,26 +1506,6 @@
         "lessonId": "v8-06",
         "field": "basic",
         "index": 4
-      },
-      "match": "exact"
-    },
-    "高峰期": {
-      "taskId": "chintalk:高峰期:example",
-      "headword": "高峰期",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=高峰期]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "上下班高峰期，路上经常堵得水泄不通。",
-        "Shàngxiàbān gāofēng qī, lùshang jīngcháng dǔ de shuǐxièbùtōng.",
-        "출퇴근 러시아워에는 길이 자주 물이 새지 못할 정도로 꽉 막힌다."
-      ],
-      "source": {
-        "lessonId": "v8-06",
-        "field": "text",
-        "index": 6
       },
       "match": "exact"
     },
@@ -1946,26 +1786,6 @@
         "lessonId": "v8-16",
         "field": "text",
         "index": 8
-      },
-      "match": "exact"
-    },
-    "功夫": {
-      "taskId": "chintalk:功夫:example",
-      "headword": "功夫",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=功夫]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "只要功夫深，铁杵也能磨成针。",
-        "Zhǐyào gōngfu shēn, tiěchǔ yě néng mó chéng zhēn.",
-        "공이 깊으면 쇠절구도 갈아 바늘을 만들 수 있어요."
-      ],
-      "source": {
-        "lessonId": "v6-03",
-        "field": "text",
-        "index": 9
       },
       "match": "exact"
     },
@@ -2486,26 +2306,6 @@
         "lessonId": "v8-16",
         "field": "dialogue",
         "index": 0
-      },
-      "match": "exact"
-    },
-    "夸奖": {
-      "taskId": "chintalk:夸奖:example",
-      "headword": "夸奖",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=夸奖]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "夸奖别人时，对方会谦虚地说\"哪里哪里\"。",
-        "Kuājiǎng biérén shí, duìfāng huì qiānxū de shuō \"nǎlǐ nǎlǐ\".",
-        "칭찬을 받으면 상대는 겸손하게 \"哪里哪里\"라고 말합니다."
-      ],
-      "source": {
-        "lessonId": "v6-10",
-        "field": "text",
-        "index": 8
       },
       "match": "exact"
     },
@@ -3089,26 +2889,6 @@
       },
       "match": "exact"
     },
-    "根据": {
-      "taskId": "chintalk:根据:example",
-      "headword": "根据",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=根据]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"啊\"会根据前一个音变成\"呀\"\"哇\"\"哪\"。",
-        "\"a\" huì gēnjù qián yí ge yīn biàn chéng \"ya\" \"wa\" \"na\".",
-        "\"啊\"는 앞 음에 따라 \"呀\"\"哇\"\"哪\"로 변합니다."
-      ],
-      "source": {
-        "lessonId": "v6-09",
-        "field": "text",
-        "index": 8
-      },
-      "match": "exact"
-    },
     "根本": {
       "taskId": "chintalk:根本:example",
       "headword": "根本",
@@ -3266,26 +3046,6 @@
         "lessonId": "v2-15",
         "field": "text",
         "index": 3
-      },
-      "match": "exact"
-    },
-    "今晚我请客。": {
-      "taskId": "chintalk:今晚我请客。:example",
-      "headword": "今晚我请客。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=今晚我请客。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "别客气，今晚我请客。",
-        "Bié kèqi, jīnwǎn wǒ qǐngkè.",
-        "사양 마세요, 오늘 저녁은 제가 대접합니다."
-      ],
-      "source": {
-        "lessonId": "v4-13",
-        "field": "dialogue",
-        "index": 2
       },
       "match": "exact"
     },
@@ -4289,26 +4049,6 @@
       },
       "match": "exact"
     },
-    "糖": {
-      "taskId": "chintalk:糖:example",
-      "headword": "糖",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=糖]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "少糖",
-        "shǎo táng",
-        "설탕 적게"
-      ],
-      "source": {
-        "lessonId": "v2-16",
-        "field": "related",
-        "index": 12
-      },
-      "match": "exact"
-    },
     "待": {
       "taskId": "chintalk:待:example",
       "headword": "待",
@@ -4469,26 +4209,6 @@
       },
       "match": "exact"
     },
-    "代表": {
-      "taskId": "chintalk:代表:example",
-      "headword": "代表",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=代表]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"四\"不吉利，\"八\"代表发财。",
-        "\"Sì\" bù jílì, \"bā\" dàibiǎo fācái.",
-        "4는 불길하고, 8은 재물을 모음(부자가 됨)을 상징합니다."
-      ],
-      "source": {
-        "lessonId": "v5-17",
-        "field": "text",
-        "index": 9
-      },
-      "match": "exact"
-    },
     "大学": {
       "taskId": "chintalk:大学:example",
       "headword": "大学",
@@ -4604,26 +4324,6 @@
       ],
       "source": {
         "lessonId": "v5-17",
-        "field": "text",
-        "index": 6
-      },
-      "match": "exact"
-    },
-    "堵": {
-      "taskId": "chintalk:堵:example",
-      "headword": "堵",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=堵]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "上下班高峰期，路上经常堵得水泄不通。",
-        "Shàngxiàbān gāofēng qī, lùshang jīngcháng dǔ de shuǐxièbùtōng.",
-        "출퇴근 러시아워에는 길이 자주 물이 새지 못할 정도로 꽉 막힌다."
-      ],
-      "source": {
-        "lessonId": "v8-06",
         "field": "text",
         "index": 6
       },
@@ -5129,26 +4829,6 @@
       },
       "match": "exact"
     },
-    "等": {
-      "taskId": "chintalk:等:example",
-      "headword": "等",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=等]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "稍等",
-        "shāo děng",
-        "잠시만 기다리다"
-      ],
-      "source": {
-        "lessonId": "v1-12",
-        "field": "related",
-        "index": 7
-      },
-      "match": "exact"
-    },
     "登门": {
       "taskId": "chintalk:登门:example",
       "headword": "登门",
@@ -5306,46 +4986,6 @@
         "lessonId": "v8-05",
         "field": "text",
         "index": 1
-      },
-      "match": "exact"
-    },
-    "力": {
-      "taskId": "chintalk:力:example",
-      "headword": "力",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=力]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "给力",
-        "gěilì",
-        "힘을 주다, 최고다"
-      ],
-      "source": {
-        "lessonId": "v6-17",
-        "field": "related",
-        "index": 3
-      },
-      "match": "exact"
-    },
-    "零": {
-      "taskId": "chintalk:零:example",
-      "headword": "零",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=零]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "二零二六年",
-        "èr líng èr liù nián",
-        "연도: 2026년"
-      ],
-      "source": {
-        "lessonId": "v1-03",
-        "field": "related",
-        "index": 18
       },
       "match": "exact"
     },
@@ -5706,26 +5346,6 @@
         "lessonId": "v6-11",
         "field": "text",
         "index": 3
-      },
-      "match": "exact"
-    },
-    "流行": {
-      "taskId": "chintalk:流行:example",
-      "headword": "流行",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=流行]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "以前握手，现在也流行点头。",
-        "Yǐqián wòshǒu, xiànzài yě liúxíng diǎntóu.",
-        "예전에는 악수를 했고, 지금은 고개 숙임도 유행합니다."
-      ],
-      "source": {
-        "lessonId": "v5-17",
-        "field": "text",
-        "index": 1
       },
       "match": "exact"
     },
@@ -6166,46 +5786,6 @@
         "lessonId": "v8-07",
         "field": "text",
         "index": 9
-      },
-      "match": "exact"
-    },
-    "麻烦": {
-      "taskId": "chintalk:麻烦:example",
-      "headword": "麻烦",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=麻烦]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "麻烦您了。",
-        "Máfan nín le.",
-        "수고 많으셨습니다."
-      ],
-      "source": {
-        "lessonId": "v7-04",
-        "field": "text",
-        "index": 4
-      },
-      "match": "exact"
-    },
-    "麻烦您": {
-      "taskId": "chintalk:麻烦您:example",
-      "headword": "麻烦您",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=麻烦您]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "请求别人时加\"不好意思\"\"麻烦您\"。",
-        "Qǐngqiú biérén shí jiā \"bù hǎoyìsi\" \"máfan nín\".",
-        "남에게 부탁할 때 \"죄송하지만\"\"번거롭게 해서\"를 덧붙입니다."
-      ],
-      "source": {
-        "lessonId": "v6-10",
-        "field": "text",
-        "index": 7
       },
       "match": "exact"
     },
@@ -6729,26 +6309,6 @@
       },
       "match": "exact"
     },
-    "物": {
-      "taskId": "chintalk:物:example",
-      "headword": "物",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=物]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "物联网",
-        "wùliánwǎng",
-        "사물인터넷"
-      ],
-      "source": {
-        "lessonId": "v5-12",
-        "field": "related",
-        "index": 1
-      },
-      "match": "exact"
-    },
     "物价上涨": {
       "taskId": "chintalk:物价上涨:example",
       "headword": "物价上涨",
@@ -6766,26 +6326,6 @@
         "lessonId": "v5-10",
         "field": "basic",
         "index": 5
-      },
-      "match": "exact"
-    },
-    "物品": {
-      "taskId": "chintalk:物品:example",
-      "headword": "物品",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=物品]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"东西\"读轻声是\"物品\"，不读轻声是\"方向\"。",
-        "\"Dōngxi\" dú qīngshēng shì \"wùpǐn\", bù dú qīngshēng shì \"fāngxiàng\".",
-        "\"东西\"를 경성으로 읽으면 \"물건\"이고, 경성 없이 읽으면 \"방향\"입니다."
-      ],
-      "source": {
-        "lessonId": "v6-07",
-        "field": "text",
-        "index": 9
       },
       "match": "exact"
     },
@@ -7049,26 +6589,6 @@
       },
       "match": "exact"
     },
-    "博物馆在哪儿？": {
-      "taskId": "chintalk:博物馆在哪儿？:example",
-      "headword": "博物馆在哪儿？",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=博物馆在哪儿？]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "请问，博物馆在哪儿？",
-        "Qǐngwèn, bówùguǎn zài nǎr?",
-        "실례지만, 박물관이 어디예요?"
-      ],
-      "source": {
-        "lessonId": "v3-12",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
     "半": {
       "taskId": "chintalk:半:example",
       "headword": "半",
@@ -7169,26 +6689,6 @@
       },
       "match": "exact"
     },
-    "反而": {
-      "taskId": "chintalk:反而:example",
-      "headword": "反而",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=反而]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "指多此一举，反而坏了事。",
-        "Zhǐ duōcǐ yìjǔ, fǎn'ér huài le shì.",
-        "쓸데없는 짓을 해서 도리어 일을 그르친다는 뜻이야."
-      ],
-      "source": {
-        "lessonId": "v6-18",
-        "field": "dialogue",
-        "index": 5
-      },
-      "match": "exact"
-    },
     "反复": {
       "taskId": "chintalk:反复:example",
       "headword": "反复",
@@ -7206,26 +6706,6 @@
         "lessonId": "v8-20",
         "field": "text",
         "index": 8
-      },
-      "match": "exact"
-    },
-    "反对": {
-      "taskId": "chintalk:反对:example",
-      "headword": "反对",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=反对]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "我反对",
-        "wǒ fǎnduì",
-        "반대합니다"
-      ],
-      "source": {
-        "lessonId": "v8-08",
-        "field": "related",
-        "index": 6
       },
       "match": "exact"
     },
@@ -7249,26 +6729,6 @@
       },
       "match": "exact"
     },
-    "反问": {
-      "taskId": "chintalk:反问:example",
-      "headword": "反问",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=反问]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "\"呢\"可以反问，也可以表示正在进行。",
-        "\"Ne\" kěyǐ fǎnwèn, yě kěyǐ biǎoshì zhèngzài jìnxíng.",
-        "\"呢\"은 되묻거나 진행 중임을 나타낼 수 있습니다."
-      ],
-      "source": {
-        "lessonId": "v6-09",
-        "field": "text",
-        "index": 4
-      },
-      "match": "exact"
-    },
     "房": {
       "taskId": "chintalk:房:example",
       "headword": "房",
@@ -7285,26 +6745,6 @@
       "source": {
         "lessonId": "v3-03",
         "field": "text",
-        "index": 1
-      },
-      "match": "exact"
-    },
-    "芳": {
-      "taskId": "chintalk:芳:example",
-      "headword": "芳",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=芳]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "您好，我叫王芳，毕业于清华大学。",
-        "Nín hǎo, wǒ jiào Wáng Fāng, bìyè yú Qīnghuá Dàxué.",
-        "안녕하세요, 저는 왕팡이고 칭화대학을 졸업했습니다."
-      ],
-      "source": {
-        "lessonId": "v5-01",
-        "field": "dialogue",
         "index": 1
       },
       "match": "exact"
@@ -7469,26 +6909,6 @@
       },
       "match": "exact"
     },
-    "方向词": {
-      "taskId": "chintalk:方向词:example",
-      "headword": "方向词",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=方向词]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "方向词\"上\"\"下\"\"里\"常常读轻声。",
-        "Fāngxiàngcí \"shang\" \"xia\" \"li\" chángcháng dú qīngshēng.",
-        "방향을 나타내는 \"上\"\"下\"\"里\"는 자주 경성으로 읽힙니다."
-      ],
-      "source": {
-        "lessonId": "v6-07",
-        "field": "text",
-        "index": 7
-      },
-      "match": "exact"
-    },
     "放学": {
       "taskId": "chintalk:放学:example",
       "headword": "放学",
@@ -7504,26 +6924,6 @@
       ],
       "source": {
         "lessonId": "v8-05",
-        "field": "dialogue",
-        "index": 1
-      },
-      "match": "exact"
-    },
-    "排比": {
-      "taskId": "chintalk:排比:example",
-      "headword": "排比",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=排比]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "差不多了，我用了排比和引用。",
-        "Chàbuduō le, wǒ yòng le páibǐ hé yǐnyòng.",
-        "거의 다 됐어, 대구법과 인용을 썼어."
-      ],
-      "source": {
-        "lessonId": "v6-14",
         "field": "dialogue",
         "index": 1
       },
@@ -8029,26 +7429,6 @@
       },
       "match": "exact"
     },
-    "付": {
-      "taskId": "chintalk:付:example",
-      "headword": "付",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=付]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "到付",
-        "dàofù",
-        "착불"
-      ],
-      "source": {
-        "lessonId": "v4-17",
-        "field": "related",
-        "index": 8
-      },
-      "match": "exact"
-    },
     "不可": {
       "taskId": "chintalk:不可:example",
       "headword": "不可",
@@ -8186,26 +7566,6 @@
         "lessonId": "v2-10",
         "field": "text",
         "index": 0
-      },
-      "match": "exact"
-    },
-    "不是": {
-      "taskId": "chintalk:不是:example",
-      "headword": "不是",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=不是]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "比如\"不是\"的\"不\"读二声。",
-        "Bǐrú \"bú shì\" de \"bù\" dú èrshēng.",
-        "예를 들어 \"不是\"의 \"不\"는 2성으로 읽습니다."
-      ],
-      "source": {
-        "lessonId": "v6-08",
-        "field": "text",
-        "index": 7
       },
       "match": "exact"
     },
@@ -8386,46 +7746,6 @@
         "lessonId": "v1-09",
         "field": "dialogue",
         "index": 4
-      },
-      "match": "exact"
-    },
-    "北京人": {
-      "taskId": "chintalk:北京人:example",
-      "headword": "北京人",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=北京人]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "北京人常说\"没事儿\"。",
-        "Běijīngrén cháng shuō \"méi shìr\".",
-        "베이징 사람들은 \"没事儿(괜찮아)\"을 자주 말합니다."
-      ],
-      "source": {
-        "lessonId": "v6-06",
-        "field": "text",
-        "index": 5
-      },
-      "match": "exact"
-    },
-    "北京话": {
-      "taskId": "chintalk:北京话:example",
-      "headword": "北京话",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=北京话]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "北京话里儿化音特别多。",
-        "Běijīnghuà li érhuàyīn tèbié duō.",
-        "베이징 말에는 儿化音이 특히 많습니다."
-      ],
-      "source": {
-        "lessonId": "v6-06",
-        "field": "text",
-        "index": 0
       },
       "match": "exact"
     },
@@ -8966,26 +8286,6 @@
         "lessonId": "v1-03",
         "field": "text",
         "index": 0
-      },
-      "match": "exact"
-    },
-    "死": {
-      "taskId": "chintalk:死:example",
-      "headword": "死",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=死]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "社死",
-        "shèsǐ",
-        "사회적으로 망신당하다"
-      ],
-      "source": {
-        "lessonId": "v6-04",
-        "field": "related",
-        "index": 8
       },
       "match": "exact"
     },
@@ -9689,26 +8989,6 @@
       },
       "match": "exact"
     },
-    "上下班": {
-      "taskId": "chintalk:上下班:example",
-      "headword": "上下班",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=上下班]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "上下班高峰期，路上经常堵得水泄不通。",
-        "Shàngxiàbān gāofēng qī, lùshang jīngcháng dǔ de shuǐxièbùtōng.",
-        "출퇴근 러시아워에는 길이 자주 물이 새지 못할 정도로 꽉 막힌다."
-      ],
-      "source": {
-        "lessonId": "v8-06",
-        "field": "text",
-        "index": 6
-      },
-      "match": "exact"
-    },
     "上海": {
       "taskId": "chintalk:上海:example",
       "headword": "上海",
@@ -9769,26 +9049,6 @@
       },
       "match": "exact"
     },
-    "商场在哪儿？": {
-      "taskId": "chintalk:商场在哪儿？:example",
-      "headword": "商场在哪儿？",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=商场在哪儿？]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "好啊，商场在哪儿？",
-        "Hǎo a, shāngchǎng zài nǎr?",
-        "좋아요, 쇼핑몰이 어디예요?"
-      ],
-      "source": {
-        "lessonId": "v3-14",
-        "field": "dialogue",
-        "index": 1
-      },
-      "match": "exact"
-    },
     "相对": {
       "taskId": "chintalk:相对:example",
       "headword": "相对",
@@ -9806,26 +9066,6 @@
         "lessonId": "v5-10",
         "field": "dialogue",
         "index": 7
-      },
-      "match": "exact"
-    },
-    "想开": {
-      "taskId": "chintalk:想开:example",
-      "headword": "想开",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=想开]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "你别钻牛角尖了，想开点儿。",
-        "Nǐ bié zuān niújiǎojiān le, xiǎngkāi diǎnr.",
-        "너 괜히 한쪽으로만 파고들지 말고, 마음을 좀 열어."
-      ],
-      "source": {
-        "lessonId": "v6-02",
-        "field": "text",
-        "index": 9
       },
       "match": "exact"
     },
@@ -9926,26 +9166,6 @@
         "lessonId": "v7-07",
         "field": "dialogue",
         "index": 0
-      },
-      "match": "exact"
-    },
-    "四声": {
-      "taskId": "chintalk:四声:example",
-      "headword": "四声",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=四声]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"一\"在四声前读二声。",
-        "\"Yī\" zài sìshēng qián dú èrshēng.",
-        "\"一\"은 4성 앞에서 2성으로 읽습니다."
-      ],
-      "source": {
-        "lessonId": "v6-08",
-        "field": "text",
-        "index": 4
       },
       "match": "exact"
     },
@@ -10869,26 +10089,6 @@
       },
       "match": "exact"
     },
-    "送终": {
-      "taskId": "chintalk:送终:example",
-      "headword": "送终",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=送终]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "送钟表不合适，因为谐音是\"送终\"。",
-        "Sòng zhōngbiǎo bù héshì, yīnwèi xiéyīn shì \"sòngzhōng\".",
-        "시계를 선물하는 것은 적절하지 않습니다, 발음이 \"送终(장례를 지키다)\"과 같기 때문입니다."
-      ],
-      "source": {
-        "lessonId": "v5-17",
-        "field": "text",
-        "index": 3
-      },
-      "match": "exact"
-    },
     "送货单": {
       "taskId": "chintalk:送货单:example",
       "headword": "送货单",
@@ -11166,26 +10366,6 @@
         "lessonId": "v4-08",
         "field": "text",
         "index": 2
-      },
-      "match": "exact"
-    },
-    "水泄不通": {
-      "taskId": "chintalk:水泄不通:example",
-      "headword": "水泄不通",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=水泄不通]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "上下班高峰期，路上经常堵得水泄不通。",
-        "Shàngxiàbān gāofēng qī, lùshang jīngcháng dǔ de shuǐxièbùtōng.",
-        "출퇴근 러시아워에는 길이 자주 물이 새지 못할 정도로 꽉 막힌다."
-      ],
-      "source": {
-        "lessonId": "v8-06",
-        "field": "text",
-        "index": 6
       },
       "match": "exact"
     },
@@ -11609,26 +10789,6 @@
       },
       "match": "exact"
     },
-    "是的，我叫小王。": {
-      "taskId": "chintalk:是的，我叫小王。:example",
-      "headword": "是的，我叫小王。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=是的，我叫小王。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "是的，我叫小王。欢迎你们！",
-        "Shì de, wǒ jiào Xiǎo Wáng. Huānyíng nǐmen!",
-        "네, 저는 샤오왕이라고 해요. 환영합니다!"
-      ],
-      "source": {
-        "lessonId": "v3-19",
-        "field": "dialogue",
-        "index": 1
-      },
-      "match": "exact"
-    },
     "市中心": {
       "taskId": "chintalk:市中心:example",
       "headword": "市中心",
@@ -11889,26 +11049,6 @@
       },
       "match": "exact"
     },
-    "新闻节目": {
-      "taskId": "chintalk:新闻节目:example",
-      "headword": "新闻节目",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=新闻节目]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "各位观众，晚上好，欢迎收看今天的新闻节目。",
-        "Gèwèi guānzhòng, wǎnshang hǎo, huānyíng shōukàn jīntiān de xīnwén jiémù.",
-        "여러분, 안녕하십니까. 오늘 뉴스를 시청해 주셔서 감사합니다."
-      ],
-      "source": {
-        "lessonId": "v6-15",
-        "field": "text",
-        "index": 0
-      },
-      "match": "exact"
-    },
     "新鲜": {
       "taskId": "chintalk:新鲜:example",
       "headword": "新鲜",
@@ -12004,26 +11144,6 @@
       ],
       "source": {
         "lessonId": "v6-04",
-        "field": "text",
-        "index": 9
-      },
-      "match": "exact"
-    },
-    "深": {
-      "taskId": "chintalk:深:example",
-      "headword": "深",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=深]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "只要功夫深，铁杵也能磨成针。",
-        "Zhǐyào gōngfu shēn, tiěchǔ yě néng mó chéng zhēn.",
-        "공이 깊으면 쇠절구도 갈아 바늘을 만들 수 있어요."
-      ],
-      "source": {
-        "lessonId": "v6-03",
         "field": "text",
         "index": 9
       },
@@ -12249,26 +11369,6 @@
       },
       "match": "exact"
     },
-    "我迷路了。": {
-      "taskId": "chintalk:我迷路了。:example",
-      "headword": "我迷路了。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我迷路了。]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "你好，我迷路了。请问这条路怎么走？",
-        "Nǐ hǎo, wǒ mílù le. Qǐngwèn zhè tiáo lù zěnme zǒu?",
-        "안녕하세요, 길을 잃었어요. 이 길 어떻게 가나요?"
-      ],
-      "source": {
-        "lessonId": "v3-08",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
     "我不同意": {
       "taskId": "chintalk:我不同意:example",
       "headword": "我不同意",
@@ -12285,226 +11385,6 @@
       "source": {
         "lessonId": "v6-13",
         "field": "text",
-        "index": 0
-      },
-      "match": "exact"
-    },
-    "我想理发。": {
-      "taskId": "chintalk:我想理发。:example",
-      "headword": "我想理发。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我想理发。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "您好，我想理发。",
-        "Nín hǎo, wǒ xiǎng lǐfà.",
-        "안녕하세요, 이발하고 싶어요."
-      ],
-      "source": {
-        "lessonId": "v2-12",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
-    "我想租一辆车。": {
-      "taskId": "chintalk:我想租一辆车。:example",
-      "headword": "我想租一辆车。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我想租一辆车。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "你好，我想租一辆车。",
-        "Nǐ hǎo, wǒ xiǎng zū yí liàng chē.",
-        "안녕하세요, 차 한 대를 빌리고 싶어요."
-      ],
-      "source": {
-        "lessonId": "v3-09",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
-    "我想换钱。": {
-      "taskId": "chintalk:我想换钱。:example",
-      "headword": "我想换钱。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我想换钱。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "你好，我想换钱。",
-        "Nǐ hǎo, wǒ xiǎng huàn qián.",
-        "안녕하세요, 환전하고 싶어요."
-      ],
-      "source": {
-        "lessonId": "v3-10",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
-    "我想订位。": {
-      "taskId": "chintalk:我想订位。:example",
-      "headword": "我想订位。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我想订位。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "您好，我想订位。",
-        "Nín hǎo, wǒ xiǎng dìngwèi.",
-        "안녕하세요, 자리를 예약하고 싶어요."
-      ],
-      "source": {
-        "lessonId": "v2-15",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
-    "我想订一个房间。": {
-      "taskId": "chintalk:我想订一个房间。:example",
-      "headword": "我想订一个房间。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我想订一个房间。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "你好，我想订一个房间。",
-        "Nǐ hǎo, wǒ xiǎng dìng yí ge fángjiān.",
-        "안녕하세요, 방 하나를 예약하고 싶어요."
-      ],
-      "source": {
-        "lessonId": "v3-03",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
-    "我想询价。": {
-      "taskId": "chintalk:我想询价。:example",
-      "headword": "我想询价。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我想询价。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "您好，我想询价。",
-        "Nín hǎo, wǒ xiǎng xúnjià.",
-        "안녕하세요, 가격을 문의하고 싶습니다."
-      ],
-      "source": {
-        "lessonId": "v4-16",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
-    "我身体不舒服。": {
-      "taskId": "chintalk:我身体不舒服。:example",
-      "headword": "我身体不舒服。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我身体不舒服。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "医生，我身体不舒服。",
-        "Yīshēng, wǒ shēntǐ bù shūfu.",
-        "의사 선생님, 몸이 불편해요."
-      ],
-      "source": {
-        "lessonId": "v2-10",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
-    "我要洗衣服。": {
-      "taskId": "chintalk:我要洗衣服。:example",
-      "headword": "我要洗衣服。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我要洗衣服。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "你好，我要洗衣服。",
-        "Nǐ hǎo, wǒ yào xǐ yīfu.",
-        "안녕하세요, 옷을 세탁하려고 해요."
-      ],
-      "source": {
-        "lessonId": "v2-19",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
-    "我要投诉。": {
-      "taskId": "chintalk:我要投诉。:example",
-      "headword": "我要投诉。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我要投诉。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "您好，我要投诉。",
-        "Nín hǎo, wǒ yào tóusù.",
-        "안녕하세요, 불만을 제기하려고 합니다."
-      ],
-      "source": {
-        "lessonId": "v4-19",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
-    "我要买感冒药。": {
-      "taskId": "chintalk:我要买感冒药。:example",
-      "headword": "我要买感冒药。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我要买感冒药。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "你好，我要买感冒药。",
-        "Nǐ hǎo, wǒ yào mǎi gǎnmàoyào.",
-        "안녕하세요, 감기약을 사려고 해요."
-      ],
-      "source": {
-        "lessonId": "v2-11",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
-    "我要办理入住。": {
-      "taskId": "chintalk:我要办理入住。:example",
-      "headword": "我要办理入住。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我要办理入住。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "您好，我要办理入住。",
-        "Nín hǎo, wǒ yào bànlǐ rùzhù.",
-        "안녕하세요, 체크인하려고 해요."
-      ],
-      "source": {
-        "lessonId": "v2-07",
-        "field": "dialogue",
         "index": 0
       },
       "match": "exact"
@@ -12526,66 +11406,6 @@
         "lessonId": "v8-09",
         "field": "dialogue",
         "index": 0
-      },
-      "match": "exact"
-    },
-    "我很开心。": {
-      "taskId": "chintalk:我很开心。:example",
-      "headword": "我很开心。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我很开心。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "我很开心。你呢？",
-        "Wǒ hěn kāixīn. Nǐ ne?",
-        "저는 아주 기뻐요. 당신은요?"
-      ],
-      "source": {
-        "lessonId": "v1-18",
-        "field": "dialogue",
-        "index": 1
-      },
-      "match": "exact"
-    },
-    "我喜欢听音乐。": {
-      "taskId": "chintalk:我喜欢听音乐。:example",
-      "headword": "我喜欢听音乐。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我喜欢听音乐。]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "我是学生，我喜欢听音乐。",
-        "Wǒ shì xuésheng, wǒ xǐhuan tīng yīnyuè.",
-        "저는 학생이고 음악 듣기를 좋아합니다."
-      ],
-      "source": {
-        "lessonId": "v1-20",
-        "field": "text",
-        "index": 2
-      },
-      "match": "exact"
-    },
-    "握手": {
-      "taskId": "chintalk:握手:example",
-      "headword": "握手",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=握手]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "以前握手，现在也流行点头。",
-        "Yǐqián wòshǒu, xiànzài yě liúxíng diǎntóu.",
-        "예전에는 악수를 했고, 지금은 고개 숙임도 유행합니다."
-      ],
-      "source": {
-        "lessonId": "v5-17",
-        "field": "text",
-        "index": 1
       },
       "match": "exact"
     },
@@ -12849,26 +11669,6 @@
       },
       "match": "exact"
     },
-    "我们决定下单了。": {
-      "taskId": "chintalk:我们决定下单了。:example",
-      "headword": "我们决定下单了。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我们决定下单了。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "您好，我们决定下单了。",
-        "Nín hǎo, wǒmen juédìng xiàdān le.",
-        "안녕하세요, 주문하기로 결정했습니다."
-      ],
-      "source": {
-        "lessonId": "v4-17",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
     "我坚持": {
       "taskId": "chintalk:我坚持:example",
       "headword": "我坚持",
@@ -12886,26 +11686,6 @@
         "lessonId": "v8-08",
         "field": "basic",
         "index": 3
-      },
-      "match": "exact"
-    },
-    "我觉得": {
-      "taskId": "chintalk:我觉得:example",
-      "headword": "我觉得",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我觉得]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "提意见时先说\"我觉得\"，不说\"你错了\"。",
-        "Tí yìjiàn shí xiān shuō \"Wǒ juéde\", bù shuō \"Nǐ cuò le\".",
-        "의견을 낼 때 \"당신이 틀렸다\"가 아니라 \"제 생각에는\"이라고 먼저 말합니다."
-      ],
-      "source": {
-        "lessonId": "v6-10",
-        "field": "text",
-        "index": 5
       },
       "match": "exact"
     },
@@ -12946,26 +11726,6 @@
         "lessonId": "v8-08",
         "field": "dialogue",
         "index": 6
-      },
-      "match": "exact"
-    },
-    "我预订了房间。": {
-      "taskId": "chintalk:我预订了房间。:example",
-      "headword": "我预订了房间。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=我预订了房间。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "给您。我预订了房间。",
-        "Gěi nín. Wǒ yùdìng le fángjiān.",
-        "여기요. 방을 예약했어요."
-      ],
-      "source": {
-        "lessonId": "v2-07",
-        "field": "dialogue",
-        "index": 2
       },
       "match": "exact"
     },
@@ -13346,26 +12106,6 @@
         "lessonId": "v1-04",
         "field": "text",
         "index": 6
-      },
-      "match": "exact"
-    },
-    "哇": {
-      "taskId": "chintalk:哇:example",
-      "headword": "哇",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=哇]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"啊\"会根据前一个音变成\"呀\"\"哇\"\"哪\"。",
-        "\"a\" huì gēnjù qián yí ge yīn biàn chéng \"ya\" \"wa\" \"na\".",
-        "\"啊\"는 앞 음에 따라 \"呀\"\"哇\"\"哪\"로 변합니다."
-      ],
-      "source": {
-        "lessonId": "v6-09",
-        "field": "text",
-        "index": 8
       },
       "match": "exact"
     },
@@ -14189,26 +12929,6 @@
       },
       "match": "exact"
     },
-    "位": {
-      "taskId": "chintalk:位:example",
-      "headword": "位",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=位]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "留位",
-        "liúwèi",
-        "자리를 남기다"
-      ],
-      "source": {
-        "lessonId": "v2-15",
-        "field": "related",
-        "index": 4
-      },
-      "match": "exact"
-    },
     "有": {
       "taskId": "chintalk:有:example",
       "headword": "有",
@@ -14306,26 +13026,6 @@
         "lessonId": "v3-19",
         "field": "text",
         "index": 4
-      },
-      "match": "exact"
-    },
-    "有待": {
-      "taskId": "chintalk:有待:example",
-      "headword": "有待",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=有待]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "有待研究",
-        "yǒudài yánjiū",
-        "연구가 더 필요하다"
-      ],
-      "source": {
-        "lessonId": "v8-13",
-        "field": "related",
-        "index": 14
       },
       "match": "exact"
     },
@@ -14549,26 +13249,6 @@
       },
       "match": "exact"
     },
-    "有趣": {
-      "taskId": "chintalk:有趣:example",
-      "headword": "有趣",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=有趣]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "\"好玩儿\"就是有趣的意思。",
-        "\"Hǎowánr\" jiù shì yǒuqù de yìsi.",
-        "\"好玩儿\"은 바로 재미있다는 뜻입니다."
-      ],
-      "source": {
-        "lessonId": "v6-06",
-        "field": "text",
-        "index": 7
-      },
-      "match": "exact"
-    },
     "有限": {
       "taskId": "chintalk:有限:example",
       "headword": "有限",
@@ -14704,26 +13384,6 @@
       ],
       "source": {
         "lessonId": "v7-02",
-        "field": "text",
-        "index": 4
-      },
-      "match": "exact"
-    },
-    "有话好好说": {
-      "taskId": "chintalk:有话好好说:example",
-      "headword": "有话好好说",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=有话好好说]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "有话好好说，别吵架。",
-        "Yǒu huà hǎohǎo shuō, bié chǎojià.",
-        "말이 있으면 좋게 하세요, 싸우지 말고요."
-      ],
-      "source": {
-        "lessonId": "v7-18",
         "field": "text",
         "index": 4
       },
@@ -14886,46 +13546,6 @@
         "lessonId": "v4-12",
         "field": "dialogue",
         "index": 0
-      },
-      "match": "exact"
-    },
-    "音": {
-      "taskId": "chintalk:音:example",
-      "headword": "音",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=音]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "北京话里儿化音特别多。",
-        "Běijīnghuà li érhuàyīn tèbié duō.",
-        "베이징 말에는 儿化音이 특히 많습니다."
-      ],
-      "source": {
-        "lessonId": "v6-06",
-        "field": "text",
-        "index": 0
-      },
-      "match": "exact"
-    },
-    "音节": {
-      "taskId": "chintalk:音节:example",
-      "headword": "音节",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=音节]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "比如\"花儿\"，听起来像一个音节。",
-        "Bǐrú \"huār\", tīng qǐlái xiàng yí ge yīnjié.",
-        "예를 들어 \"花儿\"은 한 음절처럼 들립니다."
-      ],
-      "source": {
-        "lessonId": "v6-06",
-        "field": "text",
-        "index": 2
       },
       "match": "exact"
     },
@@ -15126,46 +13746,6 @@
         "lessonId": "v1-05",
         "field": "text",
         "index": 8
-      },
-      "match": "exact"
-    },
-    "以前": {
-      "taskId": "chintalk:以前:example",
-      "headword": "以前",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=以前]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "以前握手，现在也流行点头。",
-        "Yǐqián wòshǒu, xiànzài yě liúxíng diǎntóu.",
-        "예전에는 악수를 했고, 지금은 고개 숙임도 유행합니다."
-      ],
-      "source": {
-        "lessonId": "v5-17",
-        "field": "text",
-        "index": 1
-      },
-      "match": "exact"
-    },
-    "二点五": {
-      "taskId": "chintalk:二点五:example",
-      "headword": "二点五",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=二点五]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "百分之十二点五",
-        "bǎi fēn zhī shí'èr diǎn wǔ",
-        "백분율: 12.5%"
-      ],
-      "source": {
-        "lessonId": "v1-03",
-        "field": "related",
-        "index": 27
       },
       "match": "exact"
     },
@@ -15769,26 +14349,6 @@
       },
       "match": "exact"
     },
-    "一致": {
-      "taskId": "chintalk:一致:example",
-      "headword": "一致",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=一致]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "达成一致",
-        "dáchéng yízhì",
-        "합의에 이르다"
-      ],
-      "source": {
-        "lessonId": "v5-19",
-        "field": "related",
-        "index": 16
-      },
-      "match": "exact"
-    },
     "一下": {
       "taskId": "chintalk:一下:example",
       "headword": "一下",
@@ -15806,26 +14366,6 @@
         "lessonId": "v1-12",
         "field": "dialogue",
         "index": 3
-      },
-      "match": "exact"
-    },
-    "一个": {
-      "taskId": "chintalk:一个:example",
-      "headword": "一个",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=一个]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "比如\"花儿\"，听起来像一个音节。",
-        "Bǐrú \"huār\", tīng qǐlái xiàng yí ge yīnjié.",
-        "예를 들어 \"花儿\"은 한 음절처럼 들립니다."
-      ],
-      "source": {
-        "lessonId": "v6-06",
-        "field": "text",
-        "index": 2
       },
       "match": "exact"
     },
@@ -16089,26 +14629,6 @@
       },
       "match": "exact"
     },
-    "二声": {
-      "taskId": "chintalk:二声:example",
-      "headword": "二声",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=二声]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"一\"在四声前读二声。",
-        "\"Yī\" zài sìshēng qián dú èrshēng.",
-        "\"一\"은 4성 앞에서 2성으로 읽습니다."
-      ],
-      "source": {
-        "lessonId": "v6-08",
-        "field": "text",
-        "index": 4
-      },
-      "match": "exact"
-    },
     "耳朵": {
       "taskId": "chintalk:耳朵:example",
       "headword": "耳朵",
@@ -16146,26 +14666,6 @@
         "lessonId": "v6-01",
         "field": "text",
         "index": 1
-      },
-      "match": "exact"
-    },
-    "自": {
-      "taskId": "chintalk:自:example",
-      "headword": "自",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=自]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "自拍杆",
-        "zìpāi gān",
-        "셀카봉"
-      ],
-      "source": {
-        "lessonId": "v3-05",
-        "field": "related",
-        "index": 2
       },
       "match": "exact"
     },
@@ -16569,46 +15069,6 @@
       },
       "match": "exact"
     },
-    "再说": {
-      "taskId": "chintalk:再说:example",
-      "headword": "再说",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=再说]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"再说吧\"就是委婉地拒绝或推迟。",
-        "\"Zàishuō ba\" jiù shì wěiwǎn de jùjué huò tuīchí.",
-        "\"再说吧\"는 완곡한 거절 또는 연기입니다."
-      ],
-      "source": {
-        "lessonId": "v6-10",
-        "field": "text",
-        "index": 4
-      },
-      "match": "exact"
-    },
-    "再说吧": {
-      "taskId": "chintalk:再说吧:example",
-      "headword": "再说吧",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=再说吧]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"再说吧\"就是委婉地拒绝或推迟。",
-        "\"Zàishuō ba\" jiù shì wěiwǎn de jùjué huò tuīchí.",
-        "\"再说吧\"는 완곡한 거절 또는 연기입니다."
-      ],
-      "source": {
-        "lessonId": "v6-10",
-        "field": "text",
-        "index": 4
-      },
-      "match": "exact"
-    },
     "低": {
       "taskId": "chintalk:低:example",
       "headword": "低",
@@ -16969,26 +15429,6 @@
       },
       "match": "exact"
     },
-    "点儿": {
-      "taskId": "chintalk:点儿:example",
-      "headword": "点儿",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=点儿]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "你别钻牛角尖了，想开点儿。",
-        "Nǐ bié zuān niújiǎojiān le, xiǎngkāi diǎnr.",
-        "너 괜히 한쪽으로만 파고들지 말고, 마음을 좀 열어."
-      ],
-      "source": {
-        "lessonId": "v6-02",
-        "field": "text",
-        "index": 9
-      },
-      "match": "exact"
-    },
     "点吧": {
       "taskId": "chintalk:点吧:example",
       "headword": "点吧",
@@ -17006,26 +15446,6 @@
         "lessonId": "v2-03",
         "field": "text",
         "index": 4
-      },
-      "match": "exact"
-    },
-    "点头": {
-      "taskId": "chintalk:点头:example",
-      "headword": "点头",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=点头]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "以前握手，现在也流行点头。",
-        "Yǐqián wòshǒu, xiànzài yě liúxíng diǎntóu.",
-        "예전에는 악수를 했고, 지금은 고개 숙임도 유행합니다."
-      ],
-      "source": {
-        "lessonId": "v5-17",
-        "field": "text",
-        "index": 1
       },
       "match": "exact"
     },
@@ -19229,26 +17649,6 @@
       },
       "match": "exact"
     },
-    "指": {
-      "taskId": "chintalk:指:example",
-      "headword": "指",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=指]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "指多此一举，反而坏了事。",
-        "Zhǐ duōcǐ yìjǔ, fǎn'ér huài le shì.",
-        "쓸데없는 짓을 해서 도리어 일을 그르친다는 뜻이야."
-      ],
-      "source": {
-        "lessonId": "v6-18",
-        "field": "dialogue",
-        "index": 5
-      },
-      "match": "exact"
-    },
     "地球": {
       "taskId": "chintalk:地球:example",
       "headword": "地球",
@@ -19649,26 +18049,6 @@
       },
       "match": "exact"
     },
-    "知识": {
-      "taskId": "chintalk:知识:example",
-      "headword": "知识",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=知识]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "把知识融会贯通才算学会。",
-        "Bǎ zhīshi rónghuì guàntōng cái suàn xuéhuì.",
-        "지식을 융회관통해야 비로소 배웠다고 할 수 있다."
-      ],
-      "source": {
-        "lessonId": "v6-20",
-        "field": "basic",
-        "index": 4
-      },
-      "match": "exact"
-    },
     "地铁站": {
       "taskId": "chintalk:地铁站:example",
       "headword": "地铁站",
@@ -19766,26 +18146,6 @@
         "lessonId": "v4-12",
         "field": "text",
         "index": 6
-      },
-      "match": "exact"
-    },
-    "差不多": {
-      "taskId": "chintalk:差不多:example",
-      "headword": "差不多",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=差不多]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "差不多了，我用了排比和引用。",
-        "Chàbuduō le, wǒ yòng le páibǐ hé yǐnyòng.",
-        "거의 다 됐어, 대구법과 인용을 썼어."
-      ],
-      "source": {
-        "lessonId": "v6-14",
-        "field": "dialogue",
-        "index": 1
       },
       "match": "exact"
     },
@@ -20226,26 +18586,6 @@
         "lessonId": "v8-08",
         "field": "dialogue",
         "index": 5
-      },
-      "match": "exact"
-    },
-    "稍": {
-      "taskId": "chintalk:稍:example",
-      "headword": "稍",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=稍]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "稍等",
-        "shāo děng",
-        "잠시만 기다리다"
-      ],
-      "source": {
-        "lessonId": "v1-12",
-        "field": "related",
-        "index": 7
       },
       "match": "exact"
     },
@@ -21709,26 +20049,6 @@
       },
       "match": "exact"
     },
-    "特色": {
-      "taskId": "chintalk:特色:example",
-      "headword": "特色",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=特色]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "北京话的儿化音很有特色。",
-        "Běijīnghuà de érhuàyīn hěn yǒu tèsè.",
-        "베이징어의 儿化音은 아주 특징적이다."
-      ],
-      "source": {
-        "lessonId": "v6-19",
-        "field": "basic",
-        "index": 0
-      },
-      "match": "exact"
-    },
     "特色菜": {
       "taskId": "chintalk:特色菜:example",
       "headword": "特色菜",
@@ -22289,26 +20609,6 @@
       },
       "match": "exact"
     },
-    "表示": {
-      "taskId": "chintalk:表示:example",
-      "headword": "表示",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=表示]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"一点儿\"常表示数量很少。",
-        "\"Yìdiǎnr\" cháng biǎoshì shùliàng hěn shǎo.",
-        "\"一点儿\"은 보통 수량이 아주 적음을 나타냅니다."
-      ],
-      "source": {
-        "lessonId": "v6-06",
-        "field": "text",
-        "index": 3
-      },
-      "match": "exact"
-    },
     "表现": {
       "taskId": "chintalk:表现:example",
       "headword": "表现",
@@ -22486,26 +20786,6 @@
         "lessonId": "v1-15",
         "field": "text",
         "index": 2
-      },
-      "match": "exact"
-    },
-    "呀": {
-      "taskId": "chintalk:呀:example",
-      "headword": "呀",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=呀]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"啊\"会根据前一个音变成\"呀\"\"哇\"\"哪\"。",
-        "\"a\" huì gēnjù qián yí ge yīn biàn chéng \"ya\" \"wa\" \"na\".",
-        "\"啊\"는 앞 음에 따라 \"呀\"\"哇\"\"哪\"로 변합니다."
-      ],
-      "source": {
-        "lessonId": "v6-09",
-        "field": "text",
-        "index": 8
       },
       "match": "exact"
     },
@@ -22769,26 +21049,6 @@
       },
       "match": "exact"
     },
-    "合音": {
-      "taskId": "chintalk:合音:example",
-      "headword": "合音",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=合音]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"啦\"是\"了\"和\"啊\"的合音。",
-        "\"La\" shì \"le\" hé \"a\" de héyīn.",
-        "\"啦\"는 \"了\"와 \"啊\"가 합쳐진 소리입니다."
-      ],
-      "source": {
-        "lessonId": "v6-09",
-        "field": "text",
-        "index": 9
-      },
-      "match": "exact"
-    },
     "哈哈": {
       "taskId": "chintalk:哈哈:example",
       "headword": "哈哈",
@@ -22846,26 +21106,6 @@
         "lessonId": "v1-06",
         "field": "text",
         "index": 9
-      },
-      "match": "exact"
-    },
-    "下来": {
-      "taskId": "chintalk:下来:example",
-      "headword": "下来",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=下来]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "那么，是什么让您坚持下来的呢？",
-        "Nàme, shì shénme ràng nín jiānchí xiàlái de ne?",
-        "그럼, 무엇이 선생님을 계속하게 만든 건가요?"
-      ],
-      "source": {
-        "lessonId": "v8-14",
-        "field": "text",
-        "index": 4
       },
       "match": "exact"
     },
@@ -23289,46 +21529,6 @@
       },
       "match": "exact"
     },
-    "好好": {
-      "taskId": "chintalk:好好:example",
-      "headword": "好好",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=好好]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "有话好好说，别吵架。",
-        "Yǒu huà hǎohǎo shuō, bié chǎojià.",
-        "말이 있으면 좋게 하세요, 싸우지 말고요."
-      ],
-      "source": {
-        "lessonId": "v7-18",
-        "field": "text",
-        "index": 4
-      },
-      "match": "exact"
-    },
-    "或": {
-      "taskId": "chintalk:或:example",
-      "headword": "或",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=或]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"啊\"可以表示感叹或提醒。",
-        "\"a\" kěyǐ biǎoshì gǎntàn huò tíxǐng.",
-        "\"啊\"는 감탄이나 주의 환기를 나타냅니다."
-      ],
-      "source": {
-        "lessonId": "v6-09",
-        "field": "text",
-        "index": 7
-      },
-      "match": "exact"
-    },
     "或者": {
       "taskId": "chintalk:或者:example",
       "headword": "或者",
@@ -23469,26 +21669,6 @@
       },
       "match": "exact"
     },
-    "活": {
-      "taskId": "chintalk:活:example",
-      "headword": "活",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=活]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "语言是活的，要活学活用。",
-        "Yǔyán shì huó de, yào huó xué huó yòng.",
-        "언어는 살아 있는 것이니 살아 있는 방식으로 배우고 써야 한다."
-      ],
-      "source": {
-        "lessonId": "v6-20",
-        "field": "text",
-        "index": 6
-      },
-      "match": "exact"
-    },
     "活动": {
       "taskId": "chintalk:活动:example",
       "headword": "活动",
@@ -23506,26 +21686,6 @@
         "lessonId": "v3-19",
         "field": "text",
         "index": 8
-      },
-      "match": "exact"
-    },
-    "花儿": {
-      "taskId": "chintalk:花儿:example",
-      "headword": "花儿",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=花儿]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "比如\"花儿\"，听起来像一个音节。",
-        "Bǐrú \"huār\", tīng qǐlái xiàng yí ge yīnjié.",
-        "예를 들어 \"花儿\"은 한 음절처럼 들립니다."
-      ],
-      "source": {
-        "lessonId": "v6-06",
-        "field": "text",
-        "index": 2
       },
       "match": "exact"
     },
@@ -24009,26 +22169,6 @@
       },
       "match": "exact"
     },
-    "吸引": {
-      "taskId": "chintalk:吸引:example",
-      "headword": "吸引",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=吸引]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "贵公司的业务非常吸引我。",
-        "Guì gōngsī de yèwù fēicháng xīyǐn wǒ.",
-        "귀사의 사업이 저를 매우 끌어당깁니다."
-      ],
-      "source": {
-        "lessonId": "v5-01",
-        "field": "text",
-        "index": 6
-      },
-      "match": "exact"
-    },
     "恰恰相反": {
       "taskId": "chintalk:恰恰相反:example",
       "headword": "恰恰相反",
@@ -24266,26 +22406,6 @@
         "lessonId": "v5-16",
         "field": "dialogue",
         "index": 1
-      },
-      "match": "exact"
-    },
-    "两千": {
-      "taskId": "chintalk:两千:example",
-      "headword": "两千",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=两千]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "两千零二十六个",
-        "liǎng qiān líng èr shí liù gè",
-        "수량: 2,026개"
-      ],
-      "source": {
-        "lessonId": "v1-03",
-        "field": "related",
-        "index": 19
       },
       "match": "exact"
     },
@@ -24709,26 +22829,6 @@
       },
       "match": "exact"
     },
-    "亲切": {
-      "taskId": "chintalk:亲切:example",
-      "headword": "亲切",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=亲切]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "表示小、亲切的时候用得多。",
-        "Biǎoshì xiǎo, qīnqiè de shíhou yòng de duō.",
-        "작거나 정겨움을 나타낼 때 많이 써요."
-      ],
-      "source": {
-        "lessonId": "v6-06",
-        "field": "dialogue",
-        "index": 3
-      },
-      "match": "exact"
-    },
     "从客观角度看": {
       "taskId": "chintalk:从客观角度看:example",
       "headword": "从客观角度看",
@@ -24766,26 +22866,6 @@
         "lessonId": "v8-12",
         "field": "text",
         "index": 2
-      },
-      "match": "exact"
-    },
-    "优秀": {
-      "taskId": "chintalk:优秀:example",
-      "headword": "优秀",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=优秀]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "我们培养了一批优秀的年轻人，这是我最自豪的。",
-        "Wǒmen péiyǎng le yì pī yōuxiù de niánqīng rén, zhè shì wǒ zuì zìháo de.",
-        "우리가 우수한 젊은이들을 한 세대 키워낸 것, 그것이 가장 자랑스럽습니다."
-      ],
-      "source": {
-        "lessonId": "v8-14",
-        "field": "dialogue",
-        "index": 7
       },
       "match": "exact"
     },
@@ -24969,26 +23049,6 @@
       },
       "match": "exact"
     },
-    "你是哪国人？": {
-      "taskId": "chintalk:你是哪国人？:example",
-      "headword": "你是哪国人？",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=你是哪国人？]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "我也很高兴。你是哪国人？",
-        "Wǒ yě hěn gāoxìng. Nǐ shì nǎ guó rén?",
-        "저도 반가워요. 당신은 어느 나라 사람인가요?"
-      ],
-      "source": {
-        "lessonId": "v1-02",
-        "field": "dialogue",
-        "index": 3
-      },
-      "match": "exact"
-    },
     "你好": {
       "taskId": "chintalk:你好:example",
       "headword": "你好",
@@ -25166,26 +23226,6 @@
         "lessonId": "v8-10",
         "field": "text",
         "index": 4
-      },
-      "match": "exact"
-    },
-    "儿": {
-      "taskId": "chintalk:儿:example",
-      "headword": "儿",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=儿]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "儿化不只是加个\"儿\"，还会改变发音。",
-        "Érhuà bù zhǐ shì jiā ge \"ér\", hái huì gǎibiàn fāyīn.",
-        "儿化는 단지 \"儿\"을 붙이는 것만이 아니라 발음도 바꿉니다."
-      ],
-      "source": {
-        "lessonId": "v6-06",
-        "field": "text",
-        "index": 1
       },
       "match": "exact"
     },
@@ -25526,26 +23566,6 @@
         "lessonId": "v6-04",
         "field": "text",
         "index": 8
-      },
-      "match": "exact"
-    },
-    "则": {
-      "taskId": "chintalk:则:example",
-      "headword": "则",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=则]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "韩国人则比较注重餐桌礼仪，喝酒时会侧身。",
-        "Hánguó rén zé bǐjiào zhùzhòng cānzhuō lǐyí, hē jiǔ shí huì cèshēn.",
-        "한국인은 식사 예절을 비교적 중시하며 술을 마실 때 몸을 옆으로 돌린다."
-      ],
-      "source": {
-        "lessonId": "v8-07",
-        "field": "text",
-        "index": 5
       },
       "match": "exact"
     },
@@ -26369,26 +24389,6 @@
       },
       "match": "exact"
     },
-    "发生什么事了？": {
-      "taskId": "chintalk:发生什么事了？:example",
-      "headword": "发生什么事了？",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=发生什么事了？]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "帮帮我！发生什么事了？",
-        "Bāngbang wǒ! Fāshēng shénme shì le?",
-        "도와주세요! 무슨 일이 생겼나요?"
-      ],
-      "source": {
-        "lessonId": "v3-15",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
     "发育": {
       "taskId": "chintalk:发育:example",
       "headword": "发育",
@@ -26406,26 +24406,6 @@
         "lessonId": "v8-09",
         "field": "dialogue",
         "index": 2
-      },
-      "match": "exact"
-    },
-    "发音": {
-      "taskId": "chintalk:发音:example",
-      "headword": "发音",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=发音]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "儿化不只是加个\"儿\"，还会改变发音。",
-        "Érhuà bù zhǐ shì jiā ge \"ér\", hái huì gǎibiàn fāyīn.",
-        "儿化는 단지 \"儿\"을 붙이는 것만이 아니라 발음도 바꿉니다."
-      ],
-      "source": {
-        "lessonId": "v6-06",
-        "field": "text",
-        "index": 1
       },
       "match": "exact"
     },
@@ -26545,26 +24525,6 @@
       "source": {
         "lessonId": "v6-04",
         "field": "dialogue",
-        "index": 9
-      },
-      "match": "exact"
-    },
-    "发财": {
-      "taskId": "chintalk:发财:example",
-      "headword": "发财",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=发财]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"四\"不吉利，\"八\"代表发财。",
-        "\"Sì\" bù jílì, \"bā\" dàibiǎo fācái.",
-        "4는 불길하고, 8은 재물을 모음(부자가 됨)을 상징합니다."
-      ],
-      "source": {
-        "lessonId": "v5-17",
-        "field": "text",
         "index": 9
       },
       "match": "exact"
@@ -26809,26 +24769,6 @@
       },
       "match": "exact"
     },
-    "哪里哪里": {
-      "taskId": "chintalk:哪里哪里:example",
-      "headword": "哪里哪里",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=哪里哪里]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "夸奖别人时，对方会谦虚地说\"哪里哪里\"。",
-        "Kuājiǎng biérén shí, duìfāng huì qiānxū de shuō \"nǎlǐ nǎlǐ\".",
-        "칭찬을 받으면 상대는 겸손하게 \"哪里哪里\"라고 말합니다."
-      ],
-      "source": {
-        "lessonId": "v6-10",
-        "field": "text",
-        "index": 8
-      },
-      "match": "exact"
-    },
     "哪些": {
       "taskId": "chintalk:哪些:example",
       "headword": "哪些",
@@ -26906,46 +24846,6 @@
         "lessonId": "v1-01",
         "field": "dialogue",
         "index": 5
-      },
-      "match": "exact"
-    },
-    "啦": {
-      "taskId": "chintalk:啦:example",
-      "headword": "啦",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=啦]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"啦\"是\"了\"和\"啊\"的合音。",
-        "\"La\" shì \"le\" hé \"a\" de héyīn.",
-        "\"啦\"는 \"了\"와 \"啊\"가 합쳐진 소리입니다."
-      ],
-      "source": {
-        "lessonId": "v6-09",
-        "field": "text",
-        "index": 9
-      },
-      "match": "exact"
-    },
-    "嗯": {
-      "taskId": "chintalk:嗯:example",
-      "headword": "嗯",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=嗯]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "嗯……我再考虑考虑吧。",
-        "En…… Wǒ zài kǎolǜ kǎolǜ ba.",
-        "음…… 좀 생각해 볼게요."
-      ],
-      "source": {
-        "lessonId": "v6-10",
-        "field": "dialogue",
-        "index": 1
       },
       "match": "exact"
     },
@@ -27186,26 +25086,6 @@
         "lessonId": "v3-02",
         "field": "text",
         "index": 8
-      },
-      "match": "exact"
-    },
-    "声": {
-      "taskId": "chintalk:声:example",
-      "headword": "声",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=声]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "\"一\"在四声前读二声。",
-        "\"Yī\" zài sìshēng qián dú èrshēng.",
-        "\"一\"은 4성 앞에서 2성으로 읽습니다."
-      ],
-      "source": {
-        "lessonId": "v6-08",
-        "field": "text",
-        "index": 4
       },
       "match": "exact"
     },
@@ -27929,26 +25809,6 @@
       },
       "match": "exact"
     },
-    "帮帮我！": {
-      "taskId": "chintalk:帮帮我！:example",
-      "headword": "帮帮我！",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=帮帮我！]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "帮帮我！发生什么事了？",
-        "Bāngbang wǒ! Fāshēng shénme shì le?",
-        "도와주세요! 무슨 일이 생겼나요?"
-      ],
-      "source": {
-        "lessonId": "v3-15",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
     "并": {
       "taskId": "chintalk:并:example",
       "headword": "并",
@@ -28349,46 +26209,6 @@
       },
       "match": "exact"
     },
-    "总": {
-      "taskId": "chintalk:总:example",
-      "headword": "总",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=总]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "您好，我是来拜访王总的。",
-        "Nín hǎo, wǒ shì lái bàifǎng Wáng zǒng de.",
-        "안녕하세요, 저는 왕 사장님을 뵈러 왔습니다."
-      ],
-      "source": {
-        "lessonId": "v4-15",
-        "field": "text",
-        "index": 1
-      },
-      "match": "exact"
-    },
-    "总价": {
-      "taskId": "chintalk:总价:example",
-      "headword": "总价",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=总价]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "一般要付总价的三成。",
-        "Yìbān yào fù zǒngjià de sān chéng.",
-        "보통 총가의 30%를 내야 합니다."
-      ],
-      "source": {
-        "lessonId": "v5-16",
-        "field": "text",
-        "index": 5
-      },
-      "match": "exact"
-    },
     "总共": {
       "taskId": "chintalk:总共:example",
       "headword": "总共",
@@ -28549,66 +26369,6 @@
       },
       "match": "exact"
     },
-    "您要租几天？": {
-      "taskId": "chintalk:您要租几天？:example",
-      "headword": "您要租几天？",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=您要租几天？]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "好的，您要租几天？",
-        "Hǎo de, nín yào zū jǐ tiān?",
-        "네, 며칠 빌리시나요?"
-      ],
-      "source": {
-        "lessonId": "v3-09",
-        "field": "dialogue",
-        "index": 1
-      },
-      "match": "exact"
-    },
-    "您下周有时间吗？": {
-      "taskId": "chintalk:您下周有时间吗？:example",
-      "headword": "您下周有时间吗？",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=您下周有时间吗？]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "好的，您下周有时间吗？",
-        "Hǎo de, nín xià zhōu yǒu shíjiān ma?",
-        "좋습니다, 다음 주에 시간이 있으신가요?"
-      ],
-      "source": {
-        "lessonId": "v4-06",
-        "field": "dialogue",
-        "index": 1
-      },
-      "match": "exact"
-    },
-    "您好，请坐。": {
-      "taskId": "chintalk:您好，请坐。:example",
-      "headword": "您好，请坐。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=您好，请坐。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "您好，请坐。先自我介绍一下吧。",
-        "Nín hǎo, qǐng zuò. Xiān zìwǒ jièshào yíxià ba.",
-        "안녕하세요, 앉으세요. 먼저 자기소개를 해 주세요."
-      ],
-      "source": {
-        "lessonId": "v5-01",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
     "您好": {
       "taskId": "chintalk:您好:example",
       "headword": "您好",
@@ -28626,26 +26386,6 @@
         "lessonId": "v5-01",
         "field": "text",
         "index": 0
-      },
-      "match": "exact"
-    },
-    "悬": {
-      "taskId": "chintalk:悬:example",
-      "headword": "悬",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=悬]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "挺悬的，别磨蹭了。",
-        "Tǐng xuán de, bié móceng le.",
-        "좀 위태로운데, 꾸물거리지 마."
-      ],
-      "source": {
-        "lessonId": "v6-17",
-        "field": "dialogue",
-        "index": 3
       },
       "match": "exact"
     },
@@ -28786,26 +26526,6 @@
         "lessonId": "v5-20",
         "field": "text",
         "index": 3
-      },
-      "match": "exact"
-    },
-    "报": {
-      "taskId": "chintalk:报:example",
-      "headword": "报",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=报]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "您能报一个含税价吗？",
-        "Nín néng bào yí ge hánshuì jià ma?",
-        "세금 포함 가격을 알려 주실 수 있나요?"
-      ],
-      "source": {
-        "lessonId": "v4-16",
-        "field": "text",
-        "index": 4
       },
       "match": "exact"
     },
@@ -29169,26 +26889,6 @@
       },
       "match": "exact"
     },
-    "晚上好": {
-      "taskId": "chintalk:晚上好:example",
-      "headword": "晚上好",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=晚上好]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "各位观众，晚上好，欢迎收看今天的新闻节目。",
-        "Gèwèi guānzhòng, wǎnshang hǎo, huānyíng shōukàn jīntiān de xīnwén jiémù.",
-        "여러분, 안녕하십니까. 오늘 뉴스를 시청해 주셔서 감사합니다."
-      ],
-      "source": {
-        "lessonId": "v6-15",
-        "field": "text",
-        "index": 0
-      },
-      "match": "exact"
-    },
     "晚点": {
       "taskId": "chintalk:晚点:example",
       "headword": "晚点",
@@ -29306,26 +27006,6 @@
         "lessonId": "v6-04",
         "field": "text",
         "index": 1
-      },
-      "match": "exact"
-    },
-    "来宾": {
-      "taskId": "chintalk:来宾:example",
-      "headword": "来宾",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=来宾]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "各位来宾，大家好！",
-        "Gèwèi láibīn, dàjiā hǎo!",
-        "여러분 내빈 여러분, 안녕하십니까!"
-      ],
-      "source": {
-        "lessonId": "v6-14",
-        "field": "text",
-        "index": 0
       },
       "match": "exact"
     },
@@ -30209,46 +27889,6 @@
       },
       "match": "exact"
     },
-    "现在几点了？": {
-      "taskId": "chintalk:现在几点了？:example",
-      "headword": "现在几点了？",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=现在几点了？]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "好啊！现在几点了？",
-        "Hǎo a! Xiànzài jǐ diǎn le?",
-        "좋아요! 지금 몇 시예요?"
-      ],
-      "source": {
-        "lessonId": "v1-20",
-        "field": "dialogue",
-        "index": 5
-      },
-      "match": "exact"
-    },
-    "现在开会。": {
-      "taskId": "chintalk:现在开会。:example",
-      "headword": "现在开会。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=现在开会。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "现在开会。请大家安静一下。",
-        "Xiànzài kāihuì. Qǐng dàjiā ānjìng yíxià.",
-        "지금 회의를 시작합니다. 모두 조용히 해 주세요."
-      ],
-      "source": {
-        "lessonId": "v4-07",
-        "field": "dialogue",
-        "index": 0
-      },
-      "match": "exact"
-    },
     "现场": {
       "taskId": "chintalk:现场:example",
       "headword": "现场",
@@ -30569,26 +28209,6 @@
       },
       "match": "exact"
     },
-    "真香": {
-      "taskId": "chintalk:真香:example",
-      "headword": "真香",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=真香]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "我说\"真香\"，意思就是之前的话不算数了。",
-        "Wǒ shuō \"zhēnxiāng\", yìsi jiù shì zhīqián de huà bú suànshù le.",
-        "제가 \"진향\"이라고 한 건 이전에 한 말은 무효라는 뜻이에요."
-      ],
-      "source": {
-        "lessonId": "v6-04",
-        "field": "text",
-        "index": 6
-      },
-      "match": "exact"
-    },
     "真实": {
       "taskId": "chintalk:真实:example",
       "headword": "真实",
@@ -30849,26 +28469,6 @@
       },
       "match": "exact"
     },
-    "简称": {
-      "taskId": "chintalk:简称:example",
-      "headword": "简称",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=简称]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "\"高铁\"就是\"高速铁路\"的简称。",
-        "\"Gāotiě\" jiù shì \"gāosù tiělù\" de jiǎnchēng.",
-        "\"고속철\"은 \"고속철도\"의 줄임말이에요."
-      ],
-      "source": {
-        "lessonId": "v6-05",
-        "field": "text",
-        "index": 2
-      },
-      "match": "exact"
-    },
     "篮子": {
       "taskId": "chintalk:篮子:example",
       "headword": "篮子",
@@ -31086,26 +28686,6 @@
         "lessonId": "v5-08",
         "field": "text",
         "index": 6
-      },
-      "match": "exact"
-    },
-    "终身": {
-      "taskId": "chintalk:终身:example",
-      "headword": "终身",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=终身]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "终身学习",
-        "zhōngshēn xuéxí",
-        "평생 학습"
-      ],
-      "source": {
-        "lessonId": "v8-05",
-        "field": "related",
-        "index": 15
       },
       "match": "exact"
     },
@@ -31429,46 +29009,6 @@
       },
       "match": "exact"
     },
-    "缩写": {
-      "taskId": "chintalk:缩写:example",
-      "headword": "缩写",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=缩写]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "奥运会是\"奥林匹克运动会\"的缩写。",
-        "Àoyùnhuì shì \"Àolínpǐkè yùndònghuì\" de suōxiě.",
-        "올림픽은 \"올림픽 운동회\"의 줄임말이에요."
-      ],
-      "source": {
-        "lessonId": "v6-05",
-        "field": "text",
-        "index": 4
-      },
-      "match": "exact"
-    },
-    "网": {
-      "taskId": "chintalk:网:example",
-      "headword": "网",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=网]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "可以请网红来做代言。",
-        "Kěyǐ qǐng wǎnghóng lái zuò dàiyán.",
-        "인플루언서를 섭외해 광고 모델로 쓸 수 있습니다."
-      ],
-      "source": {
-        "lessonId": "v5-11",
-        "field": "text",
-        "index": 11
-      },
-      "match": "exact"
-    },
     "网上": {
       "taskId": "chintalk:网上:example",
       "headword": "网上",
@@ -31546,26 +29086,6 @@
         "lessonId": "v6-02",
         "field": "text",
         "index": 6
-      },
-      "match": "exact"
-    },
-    "职": {
-      "taskId": "chintalk:职:example",
-      "headword": "职",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=职]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "入职",
-        "rùzhí",
-        "입사하다"
-      ],
-      "source": {
-        "lessonId": "v5-01",
-        "field": "related",
-        "index": 13
       },
       "match": "exact"
     },
@@ -31946,26 +29466,6 @@
         "lessonId": "v5-13",
         "field": "dialogue",
         "index": 6
-      },
-      "match": "exact"
-    },
-    "观众": {
-      "taskId": "chintalk:观众:example",
-      "headword": "观众",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=观众]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "各位观众，晚上好，欢迎收看今天的新闻节目。",
-        "Gèwèi guānzhòng, wǎnshang hǎo, huānyíng shōukàn jīntiān de xīnwén jiémù.",
-        "여러분, 안녕하십니까. 오늘 뉴스를 시청해 주셔서 감사합니다."
-      ],
-      "source": {
-        "lessonId": "v6-15",
-        "field": "text",
-        "index": 0
       },
       "match": "exact"
     },
@@ -32729,26 +30229,6 @@
       },
       "match": "exact"
     },
-    "语言": {
-      "taskId": "chintalk:语言:example",
-      "headword": "语言",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=语言]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "语言是活的，要活学活用。",
-        "Yǔyán shì huó de, yào huó xué huó yòng.",
-        "언어는 살아 있는 것이니 살아 있는 방식으로 배우고 써야 한다."
-      ],
-      "source": {
-        "lessonId": "v6-20",
-        "field": "text",
-        "index": 6
-      },
-      "match": "exact"
-    },
     "误解": {
       "taskId": "chintalk:误解:example",
       "headword": "误解",
@@ -32889,66 +30369,6 @@
       },
       "match": "exact"
     },
-    "请求": {
-      "taskId": "chintalk:请求:example",
-      "headword": "请求",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=请求]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "请求别人时加\"不好意思\"\"麻烦您\"。",
-        "Qǐngqiú biérén shí jiā \"bù hǎoyìsi\" \"máfan nín\".",
-        "남에게 부탁할 때 \"죄송하지만\"\"번거롭게 해서\"를 덧붙입니다."
-      ],
-      "source": {
-        "lessonId": "v6-10",
-        "field": "text",
-        "index": 7
-      },
-      "match": "exact"
-    },
-    "请多关照。": {
-      "taskId": "chintalk:请多关照。:example",
-      "headword": "请多关照。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=请多关照。]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "谢谢，请多关照。",
-        "Xièxie, qǐng duō guānzhào.",
-        "감사합니다, 잘 부탁드립니다."
-      ],
-      "source": {
-        "lessonId": "v4-14",
-        "field": "dialogue",
-        "index": 3
-      },
-      "match": "exact"
-    },
-    "请大家安静一下。": {
-      "taskId": "chintalk:请大家安静一下。:example",
-      "headword": "请大家安静一下。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=请大家安静一下。]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "各位，请大家安静一下。",
-        "Gèwèi, qǐng dàjiā ānjìng yíxià.",
-        "여러분, 잠시 조용히 해 주세요."
-      ],
-      "source": {
-        "lessonId": "v7-10",
-        "field": "text",
-        "index": 0
-      },
-      "match": "exact"
-    },
     "请原谅": {
       "taskId": "chintalk:请原谅:example",
       "headword": "请原谅",
@@ -32986,66 +30406,6 @@
         "lessonId": "v4-13",
         "field": "text",
         "index": 0
-      },
-      "match": "exact"
-    },
-    "请给我菜单。": {
-      "taskId": "chintalk:请给我菜单。:example",
-      "headword": "请给我菜单。",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=请给我菜单。]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "服务员，请给我菜单。",
-        "Fúwùyuán, qǐng gěi wǒ càidān.",
-        "종업원, 메뉴 주세요."
-      ],
-      "source": {
-        "lessonId": "v2-01",
-        "field": "text",
-        "index": 0
-      },
-      "match": "exact"
-    },
-    "请问几位？": {
-      "taskId": "chintalk:请问几位？:example",
-      "headword": "请问几位？",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=请问几位？]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "好的，请问几位？",
-        "Hǎo de, qǐngwèn jǐ wèi?",
-        "네, 몇 분이세요?"
-      ],
-      "source": {
-        "lessonId": "v2-15",
-        "field": "dialogue",
-        "index": 1
-      },
-      "match": "exact"
-    },
-    "请问您是哪位？": {
-      "taskId": "chintalk:请问您是哪位？:example",
-      "headword": "请问您是哪位？",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=请问您是哪位？]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "你好！请问您是哪位？",
-        "Nǐ hǎo! Qǐngwèn nín shì nǎ wèi?",
-        "안녕하세요! 실례지만 누구세요?"
-      ],
-      "source": {
-        "lessonId": "v1-12",
-        "field": "dialogue",
-        "index": 1
       },
       "match": "exact"
     },
@@ -33266,26 +30626,6 @@
         "lessonId": "v4-10",
         "field": "text",
         "index": 1
-      },
-      "match": "exact"
-    },
-    "谐音": {
-      "taskId": "chintalk:谐音:example",
-      "headword": "谐音",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=谐音]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "送钟表不合适，因为谐音是\"送终\"。",
-        "Sòng zhōngbiǎo bù héshì, yīnwèi xiéyīn shì \"sòngzhōng\".",
-        "시계를 선물하는 것은 적절하지 않습니다, 발음이 \"送终(장례를 지키다)\"과 같기 때문입니다."
-      ],
-      "source": {
-        "lessonId": "v5-17",
-        "field": "text",
-        "index": 3
       },
       "match": "exact"
     },
@@ -33786,26 +31126,6 @@
         "lessonId": "v5-12",
         "field": "text",
         "index": 10
-      },
-      "match": "exact"
-    },
-    "轻": {
-      "taskId": "chintalk:轻:example",
-      "headword": "轻",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=轻]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "比如\"妈妈\"\"爸爸\"，后一个字都轻读。",
-        "Bǐrú \"māma\" \"bàba\", hòu yí ge zì dōu qīng dú.",
-        "예를 들어 \"妈妈\"\"爸爸\"는 뒤 글자를 모두 가볍게 읽습니다."
-      ],
-      "source": {
-        "lessonId": "v6-07",
-        "field": "text",
-        "index": 3
       },
       "match": "exact"
     },
@@ -34569,26 +31889,6 @@
       },
       "match": "exact"
     },
-    "针": {
-      "taskId": "chintalk:针:example",
-      "headword": "针",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=针]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "只要功夫深，铁杵也能磨成针。",
-        "Zhǐyào gōngfu shēn, tiěchǔ yě néng mó chéng zhēn.",
-        "공이 깊으면 쇠절구도 갈아 바늘을 만들 수 있어요."
-      ],
-      "source": {
-        "lessonId": "v6-03",
-        "field": "text",
-        "index": 9
-      },
-      "match": "exact"
-    },
     "钉子": {
       "taskId": "chintalk:钉子:example",
       "headword": "钉子",
@@ -34606,26 +31906,6 @@
         "lessonId": "v6-02",
         "field": "text",
         "index": 7
-      },
-      "match": "exact"
-    },
-    "钟表": {
-      "taskId": "chintalk:钟表:example",
-      "headword": "钟表",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=钟表]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "送钟表不合适，因为谐音是\"送终\"。",
-        "Sòng zhōngbiǎo bù héshì, yīnwèi xiéyīn shì \"sòngzhōng\".",
-        "시계를 선물하는 것은 적절하지 않습니다, 발음이 \"送终(장례를 지키다)\"과 같기 때문입니다."
-      ],
-      "source": {
-        "lessonId": "v5-17",
-        "field": "text",
-        "index": 3
       },
       "match": "exact"
     },
@@ -34666,46 +31946,6 @@
         "lessonId": "v2-01",
         "field": "text",
         "index": 6
-      },
-      "match": "exact"
-    },
-    "钻牛角尖": {
-      "taskId": "chintalk:钻牛角尖:example",
-      "headword": "钻牛角尖",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=钻牛角尖]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "你别钻牛角尖了，想开点儿。",
-        "Nǐ bié zuān niújiǎojiān le, xiǎngkāi diǎnr.",
-        "너 괜히 한쪽으로만 파고들지 말고, 마음을 좀 열어."
-      ],
-      "source": {
-        "lessonId": "v6-02",
-        "field": "text",
-        "index": 9
-      },
-      "match": "exact"
-    },
-    "铁杵": {
-      "taskId": "chintalk:铁杵:example",
-      "headword": "铁杵",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=铁杵]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "只要功夫深，铁杵也能磨成针。",
-        "Zhǐyào gōngfu shēn, tiěchǔ yě néng mó chéng zhēn.",
-        "공이 깊으면 쇠절구도 갈아 바늘을 만들 수 있어요."
-      ],
-      "source": {
-        "lessonId": "v6-03",
-        "field": "text",
-        "index": 9
       },
       "match": "exact"
     },
@@ -34846,26 +32086,6 @@
         "lessonId": "v8-20",
         "field": "text",
         "index": 8
-      },
-      "match": "exact"
-    },
-    "镜头": {
-      "taskId": "chintalk:镜头:example",
-      "headword": "镜头",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=镜头]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "看镜头",
-        "kàn jìngtóu",
-        "렌즈를 보다"
-      ],
-      "source": {
-        "lessonId": "v3-05",
-        "field": "related",
-        "index": 7
       },
       "match": "exact"
     },
