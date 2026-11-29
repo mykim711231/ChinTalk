@@ -41,6 +41,10 @@ export default function WordSheet() {
         {hits?.length === 0 && <p className="text-sm text-slate-500">이 글자가 들어간 단어가 단어장에 아직 없어요.</p>}
         {hits?.map(({ word, entry }) => {
           const meanings = entry.senses?.length ? entry.senses : (entry.ko ? [entry.ko] : []);
+          const primary = meanings[0];
+          const others = meanings.slice(1);
+          const example = entry.ex;
+          const related = entry.related;
           return (
           <div key={word} className="rounded-xl border border-slate-200 p-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -48,31 +52,44 @@ export default function WordSheet() {
                 <Icon name="speaker" size={14} />
               </button>
               <span lang="zh-Hans" className="reading-zh">{word}</span>
-              <span lang="zh-Latn-pinyin" className="reading-pinyin">{entry.p}</span>
+              {entry.p && <span lang="zh-Latn-pinyin" className="reading-pinyin">{entry.p}</span>}
               {entry.pos && <span className="text-xs text-slate-500">· {entry.pos}</span>}
             </div>
-            {meanings.length ? (
-              <>
-                <p className="mt-1 text-sm text-slate-800 font-medium">{meanings[0]}</p>
-                {meanings.length > 1 && (
-                  <details className="mt-1">
-                    <summary className="text-xs text-slate-500 cursor-pointer select-none">+ 다른 뜻 {meanings.length - 1}개</summary>
-                    <ol className="mt-1 space-y-0.5 text-sm text-slate-700 list-decimal list-inside">
-                      {meanings.slice(1).map((m, i) => <li key={i}>{m}</li>)}
-                    </ol>
-                  </details>
-                )}
-              </>
-            ) : (
-              <p className="mt-1 text-sm text-slate-500">뜻 준비 중이에요 — 병음으로 발음을 확인해 보세요.</p>
-            )}
+            {primary && <p className="mt-1 text-sm text-slate-800 font-medium">{primary}</p>}
             {entry.h && <p className="mt-1 text-xs text-slate-500">{entry.h}</p>}
-            {entry.ex && (
-              <p className="mt-1 text-xs text-slate-600">
-                <span lang="zh-Hans" className="font-hanzi text-xl leading-relaxed">{entry.ex[0]}</span> <span lang="zh-Latn-pinyin" className="reading-pinyin">{entry.ex[1]}</span> — {entry.ex[2]}
-              </p>
+            {others.length > 0 && (
+              <details className="mt-1">
+                <summary className="text-xs text-slate-500 cursor-pointer select-none">+ 다른 뜻 {others.length}개</summary>
+                <ol className="mt-1 space-y-0.5 text-sm text-slate-700 list-decimal list-inside">
+                  {others.map((m, i) => <li key={i}>{m}</li>)}
+                </ol>
+              </details>
+            )}
+            {example && (
+              <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                <button type="button" aria-label="예문 듣기" onClick={() => speak(example[0])} className="w-7 h-7 shrink-0 rounded-full border border-slate-300 flex items-center justify-center">
+                  <Icon name="speaker" size={12} />
+                </button>
+                <span lang="zh-Hans" className="font-hanzi text-xl leading-relaxed">{example[0]}</span>
+                {example[1] && <span lang="zh-Latn-pinyin" className="reading-pinyin">{example[1]}</span>}
+                {example[2] && <span>— {example[2]}</span>}
+              </div>
             )}
             <Link to={`/lesson/${entry.l}`} onClick={close} className="mt-1 inline-block text-xs text-brand underline">{entry.l} 과에서 보기</Link>
+            {related && related.length > 0 && (
+              <div className="mt-2">
+                <p className="text-xs font-semibold text-slate-500">관련 어휘</p>
+                <ul className="mt-1 space-y-0.5 text-sm text-slate-700">
+                  {related.map((r) => (
+                    <li key={`${r.zh}-${r.pinyin}`}>
+                      <span lang="zh-Hans" className="reading-zh text-base">{r.zh}</span>{' '}
+                      {r.pinyin && <span lang="zh-Latn-pinyin" className="reading-pinyin text-sm">{r.pinyin}</span>}{' '}
+                      — {r.ko}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           );
         })}
