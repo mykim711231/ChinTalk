@@ -19,12 +19,12 @@
     "audio": "No audio was generated and no audio status was changed."
   },
   "counts": {
-    "approvedTasks": 1795,
-    "applied": 1795,
+    "approvedTasks": 1789,
+    "applied": 1789,
     "issues": 0,
     "selection": {
-      "source-ref-match": 1464,
-      "first-accepted": 331
+      "source-ref-match": 1461,
+      "first-accepted": 328
     }
   },
   "issues": [],
@@ -886,26 +886,6 @@
         "lessonId": "v5-08",
         "field": "text",
         "index": 4
-      },
-      "match": "exact"
-    },
-    "强": {
-      "taskId": "chintalk:强:example",
-      "headword": "强",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=强]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "您好，我是销售部的王强。",
-        "Nín hǎo, wǒ shì xiāoshòubù de Wáng Qiáng.",
-        "안녕하세요, 저는 영업부의 왕창입니다."
-      ],
-      "source": {
-        "lessonId": "v4-14",
-        "field": "dialogue",
-        "index": 0
       },
       "match": "exact"
     },
@@ -2486,26 +2466,6 @@
         "lessonId": "v3-11",
         "field": "text",
         "index": 7
-      },
-      "match": "exact"
-    },
-    "光": {
-      "taskId": "chintalk:光:example",
-      "headword": "光",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=光]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "还要了解口语，光会书面语不行。",
-        "Hái yào liǎojiě kǒuyǔ, guāng huì shūmiànyǔ bù xíng.",
-        "구어도 알아야 해, 문어만 알아선 안 돼."
-      ],
-      "source": {
-        "lessonId": "v6-20",
-        "field": "dialogue",
-        "index": 5
       },
       "match": "exact"
     },
@@ -5469,26 +5429,6 @@
       },
       "match": "exact"
     },
-    "老": {
-      "taskId": "chintalk:老:example",
-      "headword": "老",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=老]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "他老是瞎折腾。",
-        "Tā lǎoshi xiā zhēteng.",
-        "그는 늘 쓸데없이 야단이야."
-      ],
-      "source": {
-        "lessonId": "v6-17",
-        "field": "text",
-        "index": 5
-      },
-      "match": "exact"
-    },
     "路": {
       "taskId": "chintalk:路:example",
       "headword": "路",
@@ -7986,26 +7926,6 @@
         "lessonId": "v7-19",
         "field": "dialogue",
         "index": 1
-      },
-      "match": "exact"
-    },
-    "本": {
-      "taskId": "chintalk:本:example",
-      "headword": "本",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=本]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "本会议兹定于下午三点举行。",
-        "Běn huìyì zī dìng yú xiàwǔ sān diǎn jǔxíng.",
-        "본 회의는 오후 3시에 개최하기로 정해졌습니다."
-      ],
-      "source": {
-        "lessonId": "v6-16",
-        "field": "text",
-        "index": 7
       },
       "match": "exact"
     },
@@ -11746,26 +11666,6 @@
         "lessonId": "v5-04",
         "field": "text",
         "index": 7
-      },
-      "match": "exact"
-    },
-    "信": {
-      "taskId": "chintalk:信:example",
-      "headword": "信",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=信]",
-      "selectionBasis": "first-accepted",
-      "ex": [
-        "别忽悠我，我可不信。",
-        "Bié hūyou wǒ, wǒ kě bú xìn.",
-        "나 좀 그만 속여, 난 안 믿어."
-      ],
-      "source": {
-        "lessonId": "v6-17",
-        "field": "basic",
-        "index": 1
       },
       "match": "exact"
     },
@@ -28265,26 +28165,6 @@
       "source": {
         "lessonId": "v3-12",
         "field": "text",
-        "index": 3
-      },
-      "match": "exact"
-    },
-    "张": {
-      "taskId": "chintalk:张:example",
-      "headword": "张",
-      "approvalType": "product_owner",
-      "reviewer": "user",
-      "languageExpertVerified": false,
-      "candidateRef": "reports/wordbook/review/ChinTalk.json#entries[id=张]",
-      "selectionBasis": "source-ref-match",
-      "ex": [
-        "请给我，再买张邮票。",
-        "Qǐng gěi wǒ, zài mǎi zhāng yóupiào.",
-        "주세요, 그리고 우표 한 장 사세요."
-      ],
-      "source": {
-        "lessonId": "v2-09",
-        "field": "dialogue",
         "index": 3
       },
       "match": "exact"
