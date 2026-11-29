@@ -8,7 +8,7 @@ export default function AboutPage() {
       </Link>
       <h1 className="text-xl font-bold my-2">콘텐츠 출처 및 이용 안내</h1>
       <p>
-        본 앱의 중국어 회화·어휘·병음·문법 설명은 AI(DeepSeek)의 도움을 받아 제작한 뒤 직접 검수·편집했습니다.
+        본 앱의 중국어 회화·어휘·병음·문법 설명은 학습용으로 제공됩니다.
         학습 목적의 무료 앱입니다. 앱 코드는 MIT 라이선스입니다.
       </p>
       <p className="mt-2">
