@@ -1,9 +1,52 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { lookup, senseViews, type Hit } from '../lib/dict';
-import { speak } from '../lib/tts';
+import { speakAsync, stopSpeak } from '../lib/tts';
 import { useWordSheet } from '../stores/useWordSheet';
 import Icon from './Icon';
+
+/** 발음 버튼 — 단어는 40px 원형 아이콘, 예문은 아이콘+텍스트 알약 */
+function AudioButton({ text, kind, className = '' }: { text: string; kind: 'word' | 'example'; className?: string }) {
+  const [playing, setPlaying] = useState(false);
+  const request = useRef(0);
+
+  useEffect(() => () => { request.current += 1; }, []);
+
+  const toggle = () => {
+    if (playing) {
+      request.current += 1;
+      setPlaying(false);
+      stopSpeak();
+      return;
+    }
+    const current = ++request.current;
+    setPlaying(true);
+    void speakAsync(text).catch(() => {}).finally(() => {
+      if (request.current === current) setPlaying(false);
+    });
+  };
+
+  const action = playing ? '멈추기' : '듣기';
+  const aria = kind === 'word' ? `단어 발음 ${action}` : `예문 ${action}`;
+  const base = 'flex-none bg-brand text-white transition hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
+
+  if (kind === 'word') {
+    return (
+      <button type="button" aria-label={aria} title={aria} aria-pressed={playing} onClick={toggle}
+        className={`grid h-10 w-10 place-items-center rounded-full ${base} ${className}`}>
+        <Icon name={playing ? 'stop' : 'speaker'} size={20} />
+      </button>
+    );
+  }
+
+  return (
+    <button type="button" aria-label={aria} title={aria} aria-pressed={playing} onClick={toggle}
+      className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium ${base} ${className}`}>
+      <Icon name={playing ? 'stop' : 'speaker'} size={16} />
+      <span>{playing ? '예문 멈추기' : '예문 듣기'}</span>
+    </button>
+  );
+}
 
 /** 글자 탭 → 단어장 바텀시트 */
 export default function WordSheet() {
@@ -34,10 +77,7 @@ export default function WordSheet() {
           <div className="min-w-0 flex-1">
             <h2 className="text-sm font-semibold text-brand">단어장</h2>
             <div className="mt-1 flex flex-wrap items-center gap-2">
-              <button type="button" aria-label="글자 듣기" onClick={() => speak(ch)} className="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white">
-                <Icon name="speaker" size={15} />
-                발음 듣기
-              </button>
+              <AudioButton text={ch} kind="word" />
               <b lang="zh-Hans" className="font-hanzi break-words text-2xl font-semibold text-slate-900">{ch}</b>
               {target.py && <span lang="zh-Latn-pinyin" className="text-sm text-slate-600">{target.py}</span>}
             </div>
@@ -55,9 +95,7 @@ export default function WordSheet() {
           return (
           <div key={word} className="rounded-xl border border-slate-200 p-3">
             <div className="flex flex-wrap items-center gap-2">
-              <button type="button" aria-label={`${word} 듣기`} onClick={() => speak(word)} className="grid h-8 w-8 flex-none place-items-center rounded-full bg-brand text-white">
-                <Icon name="speaker" size={14} />
-              </button>
+              <AudioButton text={word} kind="word" />
               <b lang="zh-Hans" className="font-hanzi text-2xl font-semibold text-slate-900">{word}</b>
               {entry.p && <span lang="zh-Latn-pinyin" className="text-sm text-slate-600">{entry.p}</span>}
             </div>
@@ -74,9 +112,7 @@ export default function WordSheet() {
             {example && (
               <div className="mt-2 rounded-xl bg-slate-50 p-3">
                 <div className="flex items-start gap-2">
-                  <button type="button" aria-label={`${word} 예문 듣기`} onClick={() => speak(example[0])} className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-white text-brand">
-                    <Icon name="speaker" size={12} />
-                  </button>
+                  <AudioButton text={example[0]} kind="example" className="mt-0.5" />
                   <p lang="zh-Hans" className="font-hanzi text-base text-slate-800">{example[0]}</p>
                 </div>
                 {example[1] && <p lang="zh-Latn-pinyin" className="mt-1 text-xs text-slate-500">{example[1]}</p>}
