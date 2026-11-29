@@ -33,6 +33,8 @@ type S = {
   /** 녹음 음성 모드에서 전체 음원을 자동 저장하고 중단된 다운로드를 이어받는다. */
   autoDownload: boolean;
   setAutoDownload: (v: boolean) => void;
+  lessonKoVoice: boolean;
+  setLessonKoVoice: (v: boolean) => void;
   /** 데일리·편하게 듣기·마스터리에서 중국어 뒤에 한글 번역을 읽어 줌 */
   koVoice: boolean;
   koRate: number;
@@ -61,7 +63,7 @@ export const useSettingsStore = create<S>()(
       showZh: true,
       showPinyin: true,
       showKo: true,
-      showMeaningUnits: true,
+      showMeaningUnits: false,
       fontSize: 'md',
       theme: 'light',
       keepAwake: false,
@@ -79,7 +81,9 @@ export const useSettingsStore = create<S>()(
       setStudySource: (studySource) => set({ studySource }),
       autoDownload: true,
       setAutoDownload: (autoDownload) => set({ autoDownload }),
-      koVoice: false,
+      lessonKoVoice: true,
+      setLessonKoVoice: (lessonKoVoice) => set({ lessonKoVoice }),
+      koVoice: true,
       koRate: 1,
       koVoiceUri: null,
       setKoVoice: (koVoice) => set({ koVoice }),
@@ -109,7 +113,7 @@ export const useSettingsStore = create<S>()(
           ...rest,
           fontSize: rest.fontSize ?? (large ? 'lg' : 'md'),
           showMeaningUnits: typeof rest.showMeaningUnits === 'boolean' ? rest.showMeaningUnits
-            : typeof breakLevel === 'number' ? breakLevel > 0 : typeof showBreaks === 'boolean' ? showBreaks : true,
+            : typeof breakLevel === 'number' ? breakLevel > 0 : typeof showBreaks === 'boolean' ? showBreaks : false,
         } as unknown as S;
       },
     },

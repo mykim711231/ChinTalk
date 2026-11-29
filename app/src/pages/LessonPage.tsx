@@ -32,13 +32,13 @@ export default function LessonPage() {
   const settings = useSettingsStore();
   const { showMeaningUnits, toggle } = settings;
   const progress = useProgressStore();
-  const { done, markDone, setLast } = progress;
+  const { setLast } = progress;
   const [meta, setMeta] = useState<LessonMeta[]>([]);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const nav = useNavigate();
   const readItems = tab === 'grammar' ? grammarItems(lesson) : [];
   const readOnly = tab === 'grammar'; // 가림 단계가 없는 탭: 전체 듣기만 제공
-  const [koMode, setKoMode] = useState(false);
+  const tabLabel = TABS.find(([value]) => value === tab)?.[1];
   const playableVerses = tab === 'text' ? lesson?.text ?? []
     : tab === 'dialog' ? lesson?.dialogs.flatMap((d) => d.turns.map((t) => t.verse)) ?? []
     : tab === 'vocab' ? [...(lesson?.vocab ?? []), ...(lesson?.related.flatMap((g) => g.rows) ?? [])]
@@ -52,21 +52,9 @@ export default function LessonPage() {
   const learning = pass !== null;
   const wordDisplay = display ?? { showZh: true, showPinyin: true, showKo: true };
   const ordinary = playing >= 0 && !learning;
-  const readingAll = ordinary && (readOnly || koMode);
   const follow = usePlaybackFollow(playing, `${lesson?.id ?? ''}:${tab}:${pass ?? ''}`);
 
   useEffect(() => { void loadMeta().then(setMeta); }, []);
-  // 스크롤 70% 이상 → 읽기 완료 (해금과 무관)
-  useEffect(() => {
-    if (!lesson) return;
-    const onScroll = () => {
-      const el = document.documentElement;
-      const max = el.scrollHeight - el.clientHeight;
-      if (max <= 0 || (el.scrollTop || window.scrollY) / max >= 0.7) markDone(lesson.id);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [lesson, markDone, tab]);
 
   const selectTab = (nextTab: Tab) => {
     if (nextTab === tab) return;
@@ -136,14 +124,11 @@ export default function LessonPage() {
         {!readOnly && <button type="button" disabled={!playableVerses.length} aria-pressed={learning} aria-describedby="learning-listening-guide" onClick={() => { if (learning) stopAll(); else void playback.play('learning'); }} className="inline-flex items-center gap-1.5 rounded-full border border-brand text-brand text-sm font-semibold px-3 py-1 disabled:opacity-40 disabled:cursor-not-allowed">
           <Icon name={learning ? 'stop' : 'repeat'} size={14} /> {learning ? '학습 듣기 멈추기' : tab === 'text' ? `본문 ${passCount}회 학습 듣기` : tab === 'dialog' ? `회화 ${passCount}회 학습 듣기` : tab === 'vocab' ? `단어 ${passCount}회 학습 듣기` : '5회 학습 듣기'}
         </button>}
-        {!(readOnly || tab === 'text' || tab === 'dialog') && <button type="button" disabled={!playableVerses.length} onClick={() => { if (ordinary) stopAll(); else { setKoMode(false); void playback.play('once'); } }} className="inline-flex items-center gap-1.5 rounded-full border border-brand text-brand text-sm font-semibold px-3 py-1 disabled:opacity-40 disabled:cursor-not-allowed">
-          <Icon name={ordinary ? 'stop' : 'play'} size={14} /> {ordinary ? (koMode ? '듣기 멈추기' : '멈추기') : tab === 'vocab' ? '단어 전체 듣기' : '전체 듣기'}
-        </button>}
-        {(readOnly || tab === 'text' || tab === 'dialog') && (
-          <button type="button" disabled={!playableVerses.length || (!readOnly && ordinary && !koMode)} aria-pressed={readingAll} onClick={() => { if (ordinary) stopAll(); else { setKoMode(!readOnly); void playback.play('once', { withKo: !readOnly }); } }} className="inline-flex items-center gap-1.5 rounded-full border border-brand text-brand text-sm font-semibold px-3 py-1 disabled:opacity-40 disabled:cursor-not-allowed">
-            <Icon name={readingAll ? 'stop' : 'play'} size={14} /> {readingAll ? '멈추기' : tab === 'grammar' ? '문법 전체 듣기' : tab === 'text' ? '본문 전체 듣기' : '회화 전체 듣기'}
-          </button>
-        )}
+        <button type="button" disabled={!playableVerses.length} aria-pressed={ordinary}
+          onClick={() => { if (ordinary) stopAll(); else void playback.play('once', { withKo: !readOnly && settings.lessonKoVoice }); }}
+          className="inline-flex items-center gap-1.5 rounded-full border border-brand text-brand text-sm font-semibold px-3 py-1 disabled:opacity-40 disabled:cursor-not-allowed">
+          <Icon name={ordinary ? 'stop' : 'play'} size={14} /> {ordinary ? '멈추기' : `${tabLabel} 전체 듣기`}
+        </button>
         {playing >= 0 && <span role="status" className="text-xs text-slate-500">{learning ? `${pass + 1}/${passCount}회 · ${playback.passLabel} · ` : '재생 중 '}{(learning ? playback.step : playing) + 1}/{playableVerses.length}{tab === 'vocab' ? '단어' : '문장'}</span>}
       </div>
       {playback.completed && <p role="status" className="text-sm text-brand mb-2">{passCount}회 학습 듣기를 마쳤어요. 기존 표시 설정으로 돌아왔어요.</p>}
@@ -276,13 +261,6 @@ export default function LessonPage() {
           </div>
         ))}
 
-      <button
-        onClick={() => markDone(lesson.id)}
-        disabled={!!done[lesson.id]}
-        className="mt-4 w-full rounded-xl bg-brand text-white py-3 disabled:bg-slate-300"
-      >
-        {done[lesson.id] ? '읽기 완료' : '이 과 읽기 완료로 표시'}
-      </button>
       <div className="flex justify-between gap-2 mt-3">
         {prev ? <Link to={`/lesson/${prev.id}`} className="text-sm text-brand inline-flex items-center gap-1"><Icon name="chevronLeft" size={14} /> 이전 과</Link> : <span />}
         {next ? <Link to={`/lesson/${next.id}`} className="text-sm text-brand inline-flex items-center gap-1">다음 과 <Icon name="chevronRight" size={14} /></Link> : <span />}

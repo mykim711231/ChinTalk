@@ -244,8 +244,11 @@ export default function SettingsPage() {
       <section>
         <SectionHeader title="한국어 뜻 읽기" subtitle="중국어를 읽은 뒤 한국어 뜻을 이어서 읽어요." />
         <Card className="divide-y divide-slate-200">
-          <Row label="10분 데일리·편하게 듣기" description="중국어 다음에 한국어 번역을 읽어 줘요.">
-            <Toggle label="한국어 뜻 읽기" on={s.koVoice} onClick={() => { s.setKoVoice(!s.koVoice); showToast(s.koVoice ? '한국어 뜻 읽기를 껐어요.' : '한국어 뜻 읽기를 켰어요.'); }} />
+          <Row label="교재 전체 듣기" description="본문·회화·단어를 전체 듣기할 때 중국어 뒤에 한국어 뜻을 읽어요.">
+            <Toggle label="교재 전체 듣기 한국어 뜻 읽기" on={s.lessonKoVoice} onClick={() => s.setLessonKoVoice(!s.lessonKoVoice)} />
+          </Row>
+          <Row label="10분 데일리·편하게 듣기·심화 학습" description="중국어 다음에 한국어 번역을 읽어 줘요.">
+            <Toggle label="학습 중 한국어 뜻 읽기" on={s.koVoice} onClick={() => { s.setKoVoice(!s.koVoice); showToast(s.koVoice ? '한국어 뜻 읽기를 껐어요.' : '한국어 뜻 읽기를 켰어요.'); }} />
           </Row>
           <Row label={`한국어 속도: ${s.koRate.toFixed(2)}×`} description="처음 배울 때는 0.80× 정도를 권해요.">
             <input type="range" min={0.6} max={1.4} step={0.05} value={s.koRate} className="w-40" aria-label="한국어 속도"

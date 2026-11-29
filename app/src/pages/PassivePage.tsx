@@ -103,10 +103,11 @@ export default function PassivePage() {
         if (await playPassive(v.zh, rate)) played++;
         if (signal.aborted) return;
         if (useOfflineStore.getState().playbackError) { stop(); return; }
-        if (useSettingsStore.getState().koVoice) {
+        const { koVoice, koRate } = useSettingsStore.getState();
+        if (koVoice) {
           await playbackDelay(300, signal);
           if (signal.aborted) return;
-          await playPassive(v.ko, 1, 'ko');
+          await playPassive(v.ko, koRate, 'ko');
           if (signal.aborted) return;
         }
         await playbackDelay(700, signal);

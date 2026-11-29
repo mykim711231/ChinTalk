@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { onPlaybackExit, playbackDelay } from '../lib/playbackLifecycle';
-import { speakAsync, stopSpeak } from '../lib/tts';
+import { speakAsync, speakKorean, stopSpeak } from '../lib/tts';
 import { LISTENING_PASSES, type ListeningPass } from '../lib/learningListening';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import type { Verse } from '../types/lesson';
@@ -75,7 +75,7 @@ export function useLessonPlayback(verses: Verse[], scope: string, passes: Listen
           if (opts.withKo && mode === 'once' && verses[index].ko) {
             await playbackDelay(300, signal);
             if (signal.aborted) return;
-            await speakAsync(verses[index].ko, 1, 'ko');
+            await speakKorean(verses[index].ko);
             if (signal.aborted || useOfflineStore.getState().playbackError) return;
           }
           if (step < seq.length - 1 || pass < rounds - 1) {
