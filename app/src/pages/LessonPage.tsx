@@ -175,10 +175,18 @@ export default function LessonPage() {
             return (
             <div key={i} data-playback-line={i} aria-current={i === playing ? 'true' : undefined} className={`border border-slate-200 rounded-xl p-3 mb-2 ${i === playing ? 'ring-2 ring-brand' : ''}`}>
               <button onClick={() => { stopAll(); void speak(w.zh); }} aria-label={`${w.zh} 듣기`} className="mr-2 inline-flex items-center gap-1">
-                {vz && <span lang="zh-Hans" className="reading-zh">{w.zh}</span>} <Icon name="speaker" size={16} className="text-brand" />
+                {(vz || vp) && (alignChars(w.zh, w.pinyin) ? (
+                  <HanText zh={w.zh} pinyin={w.pinyin} ruby={vp} interactive={false} className="reading-zh" />
+                ) : (
+                  <>
+                    {vz && <span lang="zh-Hans" className="reading-zh">{w.zh}</span>}
+                    {vp && <span lang="zh-Latn-pinyin" className="reading-pinyin">{w.pinyin}</span>}
+                  </>
+                ))}
+                <Icon name="speaker" size={16} className="text-brand" />
               </button>
               <span className="text-sm text-slate-600">
-                {vp && <span lang="zh-Latn-pinyin" className="reading-pinyin">{w.pinyin}</span>}{vp && vk && ' · '}{vk && w.pos}
+                {vk && w.pos}
               </span>
               {vk && <div>{w.ko}</div>}
               {full && w.hanjaNote && <div className="text-xs text-slate-500 mt-1">{w.hanjaNote}</div>}
