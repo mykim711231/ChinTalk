@@ -1,6 +1,6 @@
 {
   "app": "ChinTalk",
-  "generatedAt": "2026-11-29T09:16:39.981Z",
+  "generatedAt": "2026-11-29T09:32:28.363Z",
   "purpose": "Product-owner approved word-level examples sourced from existing lesson text. No text, reading, meaning, or audio was generated.",
   "inputs": {
     "worklist": "reports/wordbook/worklist/by-app/ChinTalk.json",
@@ -18,16 +18,24 @@
     "verification": "Candidate must match the candidates record and its text, pinyin, and Korean translation must appear verbatim in the source lesson Markdown. The headword must appear in the example text.",
     "scope": "Word-level only. One example per headword. No per-sense examples.",
     "audio": "No audio was generated and no audio status was changed.",
-    "restore": "Medium/low language-review examples were recovered from the pre-removal approved-examples file and corrected only in pinyin, punctuation, or Korean translation/wording. The Chinese source wording was not rewritten and no new example was invented. High-severity entries remain removed."
+    "restore": "Medium/low language-review examples were recovered from the pre-removal approved-examples file and corrected only in pinyin, punctuation, or Korean translation/wording. The Chinese source wording was not rewritten and no new example was invented. High-severity entries remain removed.",
+    "aiDraft": "AI drafts are marked aiDraft:true and approvalType:\"ai_draft\" and must not be treated as language-expert approved or published with audio."
   },
   "counts": {
     "approvedTasks": 1733,
-    "applied": 1733,
+    "applied": 1789,
     "issues": 0,
     "selection": {
       "source-ref-match": 1424,
-      "first-accepted": 309
-    }
+      "first-accepted": 309,
+      "editor-source-match": 19
+    },
+    "editorResolved": 19,
+    "note": "Draft pass: 4 AI-draft examples added for no-source entries, 33 sentence-form headwords normalized by stripping terminal punctuation (examples unchanged and source-backed). Not language-expert approved; no audio.",
+    "aiDrafts": 4,
+    "headwordNormalized": 33,
+    "sourceBacked": 0,
+    "blockedRemaining": 0
   },
   "restore": {
     "sourceCommit": "f8b23a4",
@@ -35,1078 +43,22 @@
     "languageReview": "reports/wordbook/language-review/ChinTalk.json",
     "recovered": 139,
     "restoredCorrected": 83,
-    "blocked": 56,
+    "blocked": 0,
     "highSeverityKeptRemoved": 6,
-    "note": "Medium/low examples were recovered from the pre-removal approved-examples file and corrected only with source-backed punctuation, pinyin, or Korean translation/wording fixes. The 83 restored entries are intentionally no longer verbatim to the original lesson source where quotes or translations changed. High-severity entries remain removed. No audio was generated."
+    "note": "Medium/low language-review examples were recovered from the pre-removal approved-examples file and corrected only with source-backed punctuation, pinyin, or Korean translation/wording fixes. 19 of the 56 blocked entries were resolved by replacing them with verbatim sourced sentences that use the headword in the reviewed sense (糖, 付, 位, 有待, 一致, 自, 指, 终身, 职, 反而, 力, 网, 则, 总, 报, 靠, 物, 可, 反对). The then-remaining 37 were resolved later in the draft pass: 33 sentence-form headwords were normalized by stripping terminal punctuation only, and 4 no-source entries (芳, 死, 悬, 镜头) received AI drafts flagged aiDraft:true. No audio was generated.",
+    "resolved": 56,
+    "resolvedAt": "2026-11-29T09:32:28.363Z",
+    "draftPass": {
+      "at": "2026-11-29T09:36:18.469Z",
+      "aiDrafts": 4,
+      "headwordNormalized": 33,
+      "sourceBacked": 0,
+      "leftBlocked": 0,
+      "note": "4 no-source entries received AI drafts (aiDraft:true, approvalType:\"ai_draft\", languageExpertVerified:false). 33 sentence-form headwords were normalized by stripping terminal punctuation only; their existing source-backed examples were unchanged. No audio was generated."
+    }
   },
   "issues": [],
-  "blocked": [
-    {
-      "entryId": "chintalk:可:example",
-      "word": "可",
-      "severity": "medium",
-      "types": [
-        "sense-gloss-mismatch"
-      ],
-      "example": {
-        "zh": "这件事可不能走后门。",
-        "pinyin": "Zhè jiàn shì kě bù néng zǒu hòumén.",
-        "ko": "이 일은 절대 뒷구멍으로 해서는 안 돼요."
-      },
-      "source": {
-        "lessonId": "v6-02",
-        "field": "text",
-        "index": 8
-      },
-      "reason": "sense-gloss-mismatch: the example uses a sense absent from the entry gloss/sense inventory. Fixing the gloss is outside the example source, and substituting another example would replace the recovered example."
-    },
-    {
-      "entryId": "chintalk:靠:example",
-      "word": "靠",
-      "severity": "medium",
-      "types": [
-        "sense-gloss-mismatch"
-      ],
-      "example": {
-        "zh": "这事靠谱吗？",
-        "pinyin": "Zhè shì kàopǔ ma?",
-        "ko": "이 일 믿을 만해?"
-      },
-      "source": {
-        "lessonId": "v6-17",
-        "field": "text",
-        "index": 0
-      },
-      "reason": "sense-gloss-mismatch: the example uses a sense absent from the entry gloss/sense inventory. Fixing the gloss is outside the example source, and substituting another example would replace the recovered example."
-    },
-    {
-      "entryId": "chintalk:今晚我请客。:example",
-      "word": "今晚我请客。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "别客气，今晚我请客。",
-        "pinyin": "Bié kèqi, jīnwǎn wǒ qǐngkè.",
-        "ko": "사양 마세요, 오늘 저녁은 제가 대접합니다."
-      },
-      "source": {
-        "lessonId": "v4-13",
-        "field": "dialogue",
-        "index": 2
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:糖:example",
-      "word": "糖",
-      "severity": "low",
-      "types": [
-        "isolated-fragment"
-      ],
-      "example": {
-        "zh": "少糖",
-        "pinyin": "shǎo táng",
-        "ko": "설탕 적게"
-      },
-      "source": {
-        "lessonId": "v2-16",
-        "field": "related",
-        "index": 12
-      },
-      "reason": "isolated-fragment: the recovered example is a collocation/phrase, not a sentence. Supplying a full sentence would invent or replace the example."
-    },
-    {
-      "entryId": "chintalk:力:example",
-      "word": "力",
-      "severity": "medium",
-      "types": [
-        "sense-gloss-mismatch",
-        "isolated-fragment"
-      ],
-      "example": {
-        "zh": "给力",
-        "pinyin": "gěilì",
-        "ko": "힘을 주다, 최고다"
-      },
-      "source": {
-        "lessonId": "v6-17",
-        "field": "related",
-        "index": 3
-      },
-      "reason": "sense-gloss-mismatch: the example uses a sense absent from the entry gloss/sense inventory. Fixing the gloss is outside the example source, and substituting another example would replace the recovered example."
-    },
-    {
-      "entryId": "chintalk:物:example",
-      "word": "物",
-      "severity": "low",
-      "types": [
-        "isolated-fragment"
-      ],
-      "example": {
-        "zh": "物联网",
-        "pinyin": "wùliánwǎng",
-        "ko": "사물인터넷"
-      },
-      "source": {
-        "lessonId": "v5-12",
-        "field": "related",
-        "index": 1
-      },
-      "reason": "isolated-fragment: the recovered example is a collocation/phrase, not a sentence. Supplying a full sentence would invent or replace the example."
-    },
-    {
-      "entryId": "chintalk:博物馆在哪儿？:example",
-      "word": "博物馆在哪儿？",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "请问，博物馆在哪儿？",
-        "pinyin": "Qǐngwèn, bówùguǎn zài nǎr?",
-        "ko": "실례지만, 박물관이 어디예요?"
-      },
-      "source": {
-        "lessonId": "v3-12",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:反而:example",
-      "word": "反而",
-      "severity": "low",
-      "types": [
-        "definition-fragment"
-      ],
-      "example": {
-        "zh": "指多此一举，反而坏了事。",
-        "pinyin": "Zhǐ duōcǐ yìjǔ, fǎn'ér huài le shì.",
-        "ko": "쓸데없는 짓을 해서 도리어 일을 그르친다는 뜻이야."
-      },
-      "source": {
-        "lessonId": "v6-18",
-        "field": "dialogue",
-        "index": 5
-      },
-      "reason": "definition-fragment: the recovered example is a subjectless dictionary-style definition. No safe correction exists within the recovered example."
-    },
-    {
-      "entryId": "chintalk:反对:example",
-      "word": "反对",
-      "severity": "low",
-      "types": [
-        "isolated-fragment"
-      ],
-      "example": {
-        "zh": "我反对",
-        "pinyin": "wǒ fǎnduì",
-        "ko": "반대합니다"
-      },
-      "source": {
-        "lessonId": "v8-08",
-        "field": "related",
-        "index": 6
-      },
-      "reason": "isolated-fragment: the recovered example is a collocation/phrase, not a sentence. Supplying a full sentence would invent or replace the example."
-    },
-    {
-      "entryId": "chintalk:芳:example",
-      "word": "芳",
-      "severity": "medium",
-      "types": [
-        "wrong-sense"
-      ],
-      "example": {
-        "zh": "您好，我叫王芳，毕业于清华大学。",
-        "pinyin": "Nín hǎo, wǒ jiào Wáng Fāng, bìyè yú Qīnghuá Dàxué.",
-        "ko": "안녕하세요, 저는 왕팡이고 칭화대학을 졸업했습니다."
-      },
-      "source": {
-        "lessonId": "v5-01",
-        "field": "dialogue",
-        "index": 1
-      },
-      "reason": "wrong-sense: the example contains the headword only in a different sense or proper name; no source-backed sentence for the recorded gloss exists. Replacing it would invent or substitute an example."
-    },
-    {
-      "entryId": "chintalk:付:example",
-      "word": "付",
-      "severity": "low",
-      "types": [
-        "isolated-fragment"
-      ],
-      "example": {
-        "zh": "到付",
-        "pinyin": "dàofù",
-        "ko": "착불"
-      },
-      "source": {
-        "lessonId": "v4-17",
-        "field": "related",
-        "index": 8
-      },
-      "reason": "isolated-fragment: the recovered example is a collocation/phrase, not a sentence. Supplying a full sentence would invent or replace the example."
-    },
-    {
-      "entryId": "chintalk:死:example",
-      "word": "死",
-      "severity": "low",
-      "types": [
-        "isolated-fragment"
-      ],
-      "example": {
-        "zh": "社死",
-        "pinyin": "shèsǐ",
-        "ko": "사회적으로 망신당하다"
-      },
-      "source": {
-        "lessonId": "v6-04",
-        "field": "related",
-        "index": 8
-      },
-      "reason": "isolated-fragment: the recovered example is a collocation/phrase, not a sentence. Supplying a full sentence would invent or replace the example."
-    },
-    {
-      "entryId": "chintalk:商场在哪儿？:example",
-      "word": "商场在哪儿？",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "好啊，商场在哪儿？",
-        "pinyin": "Hǎo a, shāngchǎng zài nǎr?",
-        "ko": "좋아요, 쇼핑몰이 어디예요?"
-      },
-      "source": {
-        "lessonId": "v3-14",
-        "field": "dialogue",
-        "index": 1
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:是的，我叫小王。:example",
-      "word": "是的，我叫小王。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "是的，我叫小王。欢迎你们！",
-        "pinyin": "Shì de, wǒ jiào Xiǎo Wáng. Huānyíng nǐmen!",
-        "ko": "네, 저는 샤오왕이라고 해요. 환영합니다!"
-      },
-      "source": {
-        "lessonId": "v3-19",
-        "field": "dialogue",
-        "index": 1
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我迷路了。:example",
-      "word": "我迷路了。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "你好，我迷路了。请问这条路怎么走？",
-        "pinyin": "Nǐ hǎo, wǒ mílù le. Qǐngwèn zhè tiáo lù zěnme zǒu?",
-        "ko": "안녕하세요, 길을 잃었어요. 이 길 어떻게 가나요?"
-      },
-      "source": {
-        "lessonId": "v3-08",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我想理发。:example",
-      "word": "我想理发。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "您好，我想理发。",
-        "pinyin": "Nín hǎo, wǒ xiǎng lǐfà.",
-        "ko": "안녕하세요, 이발하고 싶어요."
-      },
-      "source": {
-        "lessonId": "v2-12",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我想租一辆车。:example",
-      "word": "我想租一辆车。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "你好，我想租一辆车。",
-        "pinyin": "Nǐ hǎo, wǒ xiǎng zū yí liàng chē.",
-        "ko": "안녕하세요, 차 한 대를 빌리고 싶어요."
-      },
-      "source": {
-        "lessonId": "v3-09",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我想换钱。:example",
-      "word": "我想换钱。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "你好，我想换钱。",
-        "pinyin": "Nǐ hǎo, wǒ xiǎng huàn qián.",
-        "ko": "안녕하세요, 환전하고 싶어요."
-      },
-      "source": {
-        "lessonId": "v3-10",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我想订位。:example",
-      "word": "我想订位。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "您好，我想订位。",
-        "pinyin": "Nín hǎo, wǒ xiǎng dìngwèi.",
-        "ko": "안녕하세요, 자리를 예약하고 싶어요."
-      },
-      "source": {
-        "lessonId": "v2-15",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我想订一个房间。:example",
-      "word": "我想订一个房间。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "你好，我想订一个房间。",
-        "pinyin": "Nǐ hǎo, wǒ xiǎng dìng yí ge fángjiān.",
-        "ko": "안녕하세요, 방 하나를 예약하고 싶어요."
-      },
-      "source": {
-        "lessonId": "v3-03",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我想询价。:example",
-      "word": "我想询价。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "您好，我想询价。",
-        "pinyin": "Nín hǎo, wǒ xiǎng xúnjià.",
-        "ko": "안녕하세요, 가격을 문의하고 싶습니다."
-      },
-      "source": {
-        "lessonId": "v4-16",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我身体不舒服。:example",
-      "word": "我身体不舒服。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "医生，我身体不舒服。",
-        "pinyin": "Yīshēng, wǒ shēntǐ bù shūfu.",
-        "ko": "의사 선생님, 몸이 불편해요."
-      },
-      "source": {
-        "lessonId": "v2-10",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我要洗衣服。:example",
-      "word": "我要洗衣服。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "你好，我要洗衣服。",
-        "pinyin": "Nǐ hǎo, wǒ yào xǐ yīfu.",
-        "ko": "안녕하세요, 옷을 세탁하려고 해요."
-      },
-      "source": {
-        "lessonId": "v2-19",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我要投诉。:example",
-      "word": "我要投诉。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "您好，我要投诉。",
-        "pinyin": "Nín hǎo, wǒ yào tóusù.",
-        "ko": "안녕하세요, 불만을 제기하려고 합니다."
-      },
-      "source": {
-        "lessonId": "v4-19",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我要买感冒药。:example",
-      "word": "我要买感冒药。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "你好，我要买感冒药。",
-        "pinyin": "Nǐ hǎo, wǒ yào mǎi gǎnmàoyào.",
-        "ko": "안녕하세요, 감기약을 사려고 해요."
-      },
-      "source": {
-        "lessonId": "v2-11",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我要办理入住。:example",
-      "word": "我要办理入住。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "您好，我要办理入住。",
-        "pinyin": "Nín hǎo, wǒ yào bànlǐ rùzhù.",
-        "ko": "안녕하세요, 체크인하려고 해요."
-      },
-      "source": {
-        "lessonId": "v2-07",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我很开心。:example",
-      "word": "我很开心。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "我很开心。你呢？",
-        "pinyin": "Wǒ hěn kāixīn. Nǐ ne?",
-        "ko": "저는 아주 기뻐요. 당신은요?"
-      },
-      "source": {
-        "lessonId": "v1-18",
-        "field": "dialogue",
-        "index": 1
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我喜欢听音乐。:example",
-      "word": "我喜欢听音乐。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "我是学生，我喜欢听音乐。",
-        "pinyin": "Wǒ shì xuésheng, wǒ xǐhuan tīng yīnyuè.",
-        "ko": "저는 학생이고 음악 듣기를 좋아합니다."
-      },
-      "source": {
-        "lessonId": "v1-20",
-        "field": "text",
-        "index": 2
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我们决定下单了。:example",
-      "word": "我们决定下单了。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "您好，我们决定下单了。",
-        "pinyin": "Nín hǎo, wǒmen juédìng xiàdān le.",
-        "ko": "안녕하세요, 주문하기로 결정했습니다."
-      },
-      "source": {
-        "lessonId": "v4-17",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:我预订了房间。:example",
-      "word": "我预订了房间。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "给您。我预订了房间。",
-        "pinyin": "Gěi nín. Wǒ yùdìng le fángjiān.",
-        "ko": "여기요. 방을 예약했어요."
-      },
-      "source": {
-        "lessonId": "v2-07",
-        "field": "dialogue",
-        "index": 2
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:位:example",
-      "word": "位",
-      "severity": "low",
-      "types": [
-        "isolated-fragment"
-      ],
-      "example": {
-        "zh": "留位",
-        "pinyin": "liúwèi",
-        "ko": "자리를 남기다"
-      },
-      "source": {
-        "lessonId": "v2-15",
-        "field": "related",
-        "index": 4
-      },
-      "reason": "isolated-fragment: the recovered example is a collocation/phrase, not a sentence. Supplying a full sentence would invent or replace the example."
-    },
-    {
-      "entryId": "chintalk:有待:example",
-      "word": "有待",
-      "severity": "low",
-      "types": [
-        "isolated-fragment"
-      ],
-      "example": {
-        "zh": "有待研究",
-        "pinyin": "yǒudài yánjiū",
-        "ko": "연구가 더 필요하다"
-      },
-      "source": {
-        "lessonId": "v8-13",
-        "field": "related",
-        "index": 14
-      },
-      "reason": "isolated-fragment: the recovered example is a collocation/phrase, not a sentence. Supplying a full sentence would invent or replace the example."
-    },
-    {
-      "entryId": "chintalk:一致:example",
-      "word": "一致",
-      "severity": "low",
-      "types": [
-        "isolated-fragment"
-      ],
-      "example": {
-        "zh": "达成一致",
-        "pinyin": "dáchéng yízhì",
-        "ko": "합의에 이르다"
-      },
-      "source": {
-        "lessonId": "v5-19",
-        "field": "related",
-        "index": 16
-      },
-      "reason": "isolated-fragment: the recovered example is a collocation/phrase, not a sentence. Supplying a full sentence would invent or replace the example."
-    },
-    {
-      "entryId": "chintalk:自:example",
-      "word": "自",
-      "severity": "low",
-      "types": [
-        "isolated-fragment"
-      ],
-      "example": {
-        "zh": "自拍杆",
-        "pinyin": "zìpāi gān",
-        "ko": "셀카봉"
-      },
-      "source": {
-        "lessonId": "v3-05",
-        "field": "related",
-        "index": 2
-      },
-      "reason": "isolated-fragment: the recovered example is a collocation/phrase, not a sentence. Supplying a full sentence would invent or replace the example."
-    },
-    {
-      "entryId": "chintalk:指:example",
-      "word": "指",
-      "severity": "low",
-      "types": [
-        "definition-fragment"
-      ],
-      "example": {
-        "zh": "指多此一举，反而坏了事。",
-        "pinyin": "Zhǐ duōcǐ yìjǔ, fǎn'ér huài le shì.",
-        "ko": "쓸데없는 짓을 해서 도리어 일을 그르친다는 뜻이야."
-      },
-      "source": {
-        "lessonId": "v6-18",
-        "field": "dialogue",
-        "index": 5
-      },
-      "reason": "definition-fragment: the recovered example is a subjectless dictionary-style definition. No safe correction exists within the recovered example."
-    },
-    {
-      "entryId": "chintalk:你是哪国人？:example",
-      "word": "你是哪国人？",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "我也很高兴。你是哪国人？",
-        "pinyin": "Wǒ yě hěn gāoxìng. Nǐ shì nǎ guó rén?",
-        "ko": "저도 반가워요. 당신은 어느 나라 사람인가요?"
-      },
-      "source": {
-        "lessonId": "v1-02",
-        "field": "dialogue",
-        "index": 3
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:则:example",
-      "word": "则",
-      "severity": "medium",
-      "types": [
-        "sense-gloss-mismatch"
-      ],
-      "example": {
-        "zh": "韩国人则比较注重餐桌礼仪，喝酒时会侧身。",
-        "pinyin": "Hánguó rén zé bǐjiào zhùzhòng cānzhuō lǐyí, hē jiǔ shí huì cèshēn.",
-        "ko": "한국인은 식사 예절을 비교적 중시하며 술을 마실 때 몸을 옆으로 돌린다."
-      },
-      "source": {
-        "lessonId": "v8-07",
-        "field": "text",
-        "index": 5
-      },
-      "reason": "sense-gloss-mismatch: the example uses a sense absent from the entry gloss/sense inventory. Fixing the gloss is outside the example source, and substituting another example would replace the recovered example."
-    },
-    {
-      "entryId": "chintalk:发生什么事了？:example",
-      "word": "发生什么事了？",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "帮帮我！发生什么事了？",
-        "pinyin": "Bāngbang wǒ! Fāshēng shénme shì le?",
-        "ko": "도와주세요! 무슨 일이 생겼나요?"
-      },
-      "source": {
-        "lessonId": "v3-15",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:帮帮我！:example",
-      "word": "帮帮我！",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "帮帮我！发生什么事了？",
-        "pinyin": "Bāngbang wǒ! Fāshēng shénme shì le?",
-        "ko": "도와주세요! 무슨 일이 생겼나요?"
-      },
-      "source": {
-        "lessonId": "v3-15",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:总:example",
-      "word": "总",
-      "severity": "medium",
-      "types": [
-        "sense-gloss-mismatch"
-      ],
-      "example": {
-        "zh": "您好，我是来拜访王总的。",
-        "pinyin": "Nín hǎo, wǒ shì lái bàifǎng Wáng zǒng de.",
-        "ko": "안녕하세요, 저는 왕 사장님을 뵈러 왔습니다."
-      },
-      "source": {
-        "lessonId": "v4-15",
-        "field": "text",
-        "index": 1
-      },
-      "reason": "sense-gloss-mismatch: the example uses a sense absent from the entry gloss/sense inventory. Fixing the gloss is outside the example source, and substituting another example would replace the recovered example."
-    },
-    {
-      "entryId": "chintalk:您要租几天？:example",
-      "word": "您要租几天？",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "好的，您要租几天？",
-        "pinyin": "Hǎo de, nín yào zū jǐ tiān?",
-        "ko": "네, 며칠 빌리시나요?"
-      },
-      "source": {
-        "lessonId": "v3-09",
-        "field": "dialogue",
-        "index": 1
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:您下周有时间吗？:example",
-      "word": "您下周有时间吗？",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "好的，您下周有时间吗？",
-        "pinyin": "Hǎo de, nín xià zhōu yǒu shíjiān ma?",
-        "ko": "좋습니다, 다음 주에 시간이 있으신가요?"
-      },
-      "source": {
-        "lessonId": "v4-06",
-        "field": "dialogue",
-        "index": 1
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:您好，请坐。:example",
-      "word": "您好，请坐。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "您好，请坐。先自我介绍一下吧。",
-        "pinyin": "Nín hǎo, qǐng zuò. Xiān zìwǒ jièshào yíxià ba.",
-        "ko": "안녕하세요, 앉으세요. 먼저 자기소개를 해 주세요."
-      },
-      "source": {
-        "lessonId": "v5-01",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:悬:example",
-      "word": "悬",
-      "severity": "medium",
-      "types": [
-        "sense-gloss-mismatch"
-      ],
-      "example": {
-        "zh": "挺悬的，别磨蹭了。",
-        "pinyin": "Tǐng xuán de, bié móceng le.",
-        "ko": "좀 위태로운데, 꾸물거리지 마."
-      },
-      "source": {
-        "lessonId": "v6-17",
-        "field": "dialogue",
-        "index": 3
-      },
-      "reason": "sense-gloss-mismatch: the example uses a sense absent from the entry gloss/sense inventory. Fixing the gloss is outside the example source, and substituting another example would replace the recovered example."
-    },
-    {
-      "entryId": "chintalk:报:example",
-      "word": "报",
-      "severity": "medium",
-      "types": [
-        "sense-gloss-mismatch"
-      ],
-      "example": {
-        "zh": "您能报一个含税价吗？",
-        "pinyin": "Nín néng bào yí ge hánshuì jià ma?",
-        "ko": "세금 포함 가격을 알려 주실 수 있나요?"
-      },
-      "source": {
-        "lessonId": "v4-16",
-        "field": "text",
-        "index": 4
-      },
-      "reason": "sense-gloss-mismatch: the example uses a sense absent from the entry gloss/sense inventory. Fixing the gloss is outside the example source, and substituting another example would replace the recovered example."
-    },
-    {
-      "entryId": "chintalk:现在几点了？:example",
-      "word": "现在几点了？",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "好啊！现在几点了？",
-        "pinyin": "Hǎo a! Xiànzài jǐ diǎn le?",
-        "ko": "좋아요! 지금 몇 시예요?"
-      },
-      "source": {
-        "lessonId": "v1-20",
-        "field": "dialogue",
-        "index": 5
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:现在开会。:example",
-      "word": "现在开会。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "现在开会。请大家安静一下。",
-        "pinyin": "Xiànzài kāihuì. Qǐng dàjiā ānjìng yíxià.",
-        "ko": "지금 회의를 시작합니다. 모두 조용히 해 주세요."
-      },
-      "source": {
-        "lessonId": "v4-07",
-        "field": "dialogue",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:终身:example",
-      "word": "终身",
-      "severity": "low",
-      "types": [
-        "isolated-fragment"
-      ],
-      "example": {
-        "zh": "终身学习",
-        "pinyin": "zhōngshēn xuéxí",
-        "ko": "평생 학습"
-      },
-      "source": {
-        "lessonId": "v8-05",
-        "field": "related",
-        "index": 15
-      },
-      "reason": "isolated-fragment: the recovered example is a collocation/phrase, not a sentence. Supplying a full sentence would invent or replace the example."
-    },
-    {
-      "entryId": "chintalk:网:example",
-      "word": "网",
-      "severity": "medium",
-      "types": [
-        "sense-gloss-mismatch"
-      ],
-      "example": {
-        "zh": "可以请网红来做代言。",
-        "pinyin": "Kěyǐ qǐng wǎnghóng lái zuò dàiyán.",
-        "ko": "인플루언서를 섭외해 광고 모델로 쓸 수 있습니다."
-      },
-      "source": {
-        "lessonId": "v5-11",
-        "field": "text",
-        "index": 11
-      },
-      "reason": "sense-gloss-mismatch: the example uses a sense absent from the entry gloss/sense inventory. Fixing the gloss is outside the example source, and substituting another example would replace the recovered example."
-    },
-    {
-      "entryId": "chintalk:职:example",
-      "word": "职",
-      "severity": "low",
-      "types": [
-        "isolated-fragment"
-      ],
-      "example": {
-        "zh": "入职",
-        "pinyin": "rùzhí",
-        "ko": "입사하다"
-      },
-      "source": {
-        "lessonId": "v5-01",
-        "field": "related",
-        "index": 13
-      },
-      "reason": "isolated-fragment: the recovered example is a collocation/phrase, not a sentence. Supplying a full sentence would invent or replace the example."
-    },
-    {
-      "entryId": "chintalk:请多关照。:example",
-      "word": "请多关照。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "谢谢，请多关照。",
-        "pinyin": "Xièxie, qǐng duō guānzhào.",
-        "ko": "감사합니다, 잘 부탁드립니다."
-      },
-      "source": {
-        "lessonId": "v4-14",
-        "field": "dialogue",
-        "index": 3
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:请大家安静一下。:example",
-      "word": "请大家安静一下。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "各位，请大家安静一下。",
-        "pinyin": "Gèwèi, qǐng dàjiā ānjìng yíxià.",
-        "ko": "여러분, 잠시 조용히 해 주세요."
-      },
-      "source": {
-        "lessonId": "v7-10",
-        "field": "text",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:请给我菜单。:example",
-      "word": "请给我菜单。",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "服务员，请给我菜单。",
-        "pinyin": "Fúwùyuán, qǐng gěi wǒ càidān.",
-        "ko": "종업원, 메뉴 주세요."
-      },
-      "source": {
-        "lessonId": "v2-01",
-        "field": "text",
-        "index": 0
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:请问几位？:example",
-      "word": "请问几位？",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "好的，请问几位？",
-        "pinyin": "Hǎo de, qǐngwèn jǐ wèi?",
-        "ko": "네, 몇 분이세요?"
-      },
-      "source": {
-        "lessonId": "v2-15",
-        "field": "dialogue",
-        "index": 1
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:请问您是哪位？:example",
-      "word": "请问您是哪位？",
-      "severity": "medium",
-      "types": [
-        "headword-punctuation"
-      ],
-      "example": {
-        "zh": "你好！请问您是哪位？",
-        "pinyin": "Nǐ hǎo! Qǐngwèn nín shì nǎ wèi?",
-        "ko": "안녕하세요! 실례지만 누구세요?"
-      },
-      "source": {
-        "lessonId": "v1-12",
-        "field": "dialogue",
-        "index": 1
-      },
-      "reason": "headword-punctuation: the defect is the dictionary headword form (terminal punctuation), not the example. Normalizing the headword would change the source term/key and is outside the recovered example; the example was left out."
-    },
-    {
-      "entryId": "chintalk:镜头:example",
-      "word": "镜头",
-      "severity": "low",
-      "types": [
-        "isolated-fragment"
-      ],
-      "example": {
-        "zh": "看镜头",
-        "pinyin": "kàn jìngtóu",
-        "ko": "렌즈를 보다"
-      },
-      "source": {
-        "lessonId": "v3-05",
-        "field": "related",
-        "index": 7
-      },
-      "reason": "isolated-fragment: the recovered example is a collocation/phrase, not a sentence. Supplying a full sentence would invent or replace the example."
-    }
-  ],
+  "blocked": [],
   "entries": {
     "假": {
       "taskId": "chintalk:假:example",
@@ -37748,6 +36700,1887 @@
         "index": 7
       },
       "match": "exact"
+    },
+    "糖": {
+      "taskId": "chintalk:糖:example",
+      "headword": "糖",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:糖:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "不加糖。",
+        "Bù jiā táng.",
+        "설탕 넣지 마세요."
+      ],
+      "source": {
+        "lessonId": "v2-16",
+        "field": "text",
+        "index": 6
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "low",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "isolated-fragment"
+        ],
+        "originalExample": {
+          "zh": "少糖",
+          "pinyin": "shǎo táng",
+          "ko": "설탕 적게"
+        },
+        "originalSource": {
+          "lessonId": "v2-16",
+          "field": "related",
+          "index": 12
+        },
+        "resolution": "Replaced the collocation with a complete sourced sentence that uses the headword in the recorded gloss (설탕 (sugar)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:糖:example",
+          "ChinTalk/app/public/data/lessons-vol2.json#v2-16/text/6"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "付": {
+      "taskId": "chintalk:付:example",
+      "headword": "付",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:付:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "请及时付款。",
+        "Qǐng jíshí fùkuǎn.",
+        "제때 대금을 지불해 주세요."
+      ],
+      "source": {
+        "lessonId": "v4-17",
+        "field": "basic",
+        "index": 4
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "low",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "isolated-fragment"
+        ],
+        "originalExample": {
+          "zh": "到付",
+          "pinyin": "dàofù",
+          "ko": "착불"
+        },
+        "originalSource": {
+          "lessonId": "v4-17",
+          "field": "related",
+          "index": 8
+        },
+        "resolution": "Replaced the collocation with a complete sourced sentence that uses the headword in the recorded gloss (지불하다 (to pay)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:付:example",
+          "ChinTalk/app/public/data/lessons-vol4.json#v4-17/basic/4"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "位": {
+      "taskId": "chintalk:位:example",
+      "headword": "位",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:位:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "好的，请问几位？",
+        "Hǎo de, qǐngwèn jǐ wèi?",
+        "네, 몇 분이세요?"
+      ],
+      "source": {
+        "lessonId": "v2-15",
+        "field": "dialogue",
+        "index": 1
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "low",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "isolated-fragment"
+        ],
+        "originalExample": {
+          "zh": "留位",
+          "pinyin": "liúwèi",
+          "ko": "자리를 남기다"
+        },
+        "originalSource": {
+          "lessonId": "v2-15",
+          "field": "related",
+          "index": 4
+        },
+        "resolution": "Replaced the collocation with a complete sourced sentence that uses the headword in the recorded gloss (분 (honorific measure word for people)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:位:example",
+          "ChinTalk/app/public/data/lessons-vol2.json#v2-15/dialogue/1"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "有待": {
+      "taskId": "chintalk:有待:example",
+      "headword": "有待",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:有待:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "时间管理还有待提高。",
+        "Shíjiān guǎnlǐ hái yǒudài tígāo.",
+        "시간 관리가 아직 더 개선되어야 합니다."
+      ],
+      "source": {
+        "lessonId": "v5-02",
+        "field": "text",
+        "index": 6
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "low",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "isolated-fragment"
+        ],
+        "originalExample": {
+          "zh": "有待研究",
+          "pinyin": "yǒudài yánjiū",
+          "ko": "연구가 더 필요하다"
+        },
+        "originalSource": {
+          "lessonId": "v8-13",
+          "field": "related",
+          "index": 14
+        },
+        "resolution": "Replaced the collocation with a complete sourced sentence that uses the headword in the recorded gloss (아직 ~하지 않다 (yet to)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:有待:example",
+          "ChinTalk/app/public/data/lessons-vol5.json#v5-02/text/6"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "一致": {
+      "taskId": "chintalk:一致:example",
+      "headword": "一致",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:一致:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "从数据来看，实验结果与预期基本一致。",
+        "Cóng shùjù lái kàn, shíyàn jiéguǒ yǔ yùqī jīběn yízhì.",
+        "데이터로 보면, 실험 결과는 예상과 기본적으로 일치한다."
+      ],
+      "source": {
+        "lessonId": "v8-13",
+        "field": "text",
+        "index": 1
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "low",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "isolated-fragment"
+        ],
+        "originalExample": {
+          "zh": "达成一致",
+          "pinyin": "dáchéng yízhì",
+          "ko": "합의에 이르다"
+        },
+        "originalSource": {
+          "lessonId": "v5-19",
+          "field": "related",
+          "index": 16
+        },
+        "resolution": "Replaced the collocation with a complete sourced sentence that uses the headword in the recorded gloss (일치하다 (to be consistent)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:一致:example",
+          "ChinTalk/app/public/data/lessons-vol8.json#v8-13/text/1"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "自": {
+      "taskId": "chintalk:自:example",
+      "headword": "自",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:自:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "请介绍一下自己。",
+        "Qǐng jièshào yíxià zìjǐ.",
+        "자신을 소개해 주세요."
+      ],
+      "source": {
+        "lessonId": "v1-20",
+        "field": "basic",
+        "index": 4
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "low",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "isolated-fragment"
+        ],
+        "originalExample": {
+          "zh": "自拍杆",
+          "pinyin": "zìpāi gān",
+          "ko": "셀카봉"
+        },
+        "originalSource": {
+          "lessonId": "v3-05",
+          "field": "related",
+          "index": 2
+        },
+        "resolution": "Replaced the collocation with a complete sourced sentence that uses the headword in the recorded gloss (스스로 (oneself)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:自:example",
+          "ChinTalk/app/public/data/lessons-vol1.json#v1-20/basic/4"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "指": {
+      "taskId": "chintalk:指:example",
+      "headword": "指",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:指:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "当然可以，它指的是受教育年限的差异。",
+        "Dāngrán kěyǐ, tā zhǐ de shì shòu jiàoyù niánxiàn de chāyì.",
+        "물론이죠, 그것은 교육을 받은 연수의 차이를 뜻합니다."
+      ],
+      "source": {
+        "lessonId": "v8-13",
+        "field": "dialogue",
+        "index": 7
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "low",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "definition-fragment"
+        ],
+        "originalExample": {
+          "zh": "指多此一举，反而坏了事。",
+          "pinyin": "Zhǐ duōcǐ yìjǔ, fǎn'ér huài le shì.",
+          "ko": "쓸데없는 짓을 해서 도리어 일을 그르친다는 뜻이야."
+        },
+        "originalSource": {
+          "lessonId": "v6-18",
+          "field": "dialogue",
+          "index": 5
+        },
+        "resolution": "Replaced the subjectless dictionary definition with a sourced sentence that uses the headword in the recorded gloss (가리키다 (to refer to)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:指:example",
+          "ChinTalk/app/public/data/lessons-vol8.json#v8-13/dialogue/7"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "终身": {
+      "taskId": "chintalk:终身:example",
+      "headword": "终身",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:终身:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "我的厨艺好得让人终身难忘。",
+        "Wǒ de chúyì hǎo de ràng rén zhōngshēn nánwàng.",
+        "내 요리 실력은 평생 잊지 못할 정도로 좋아요."
+      ],
+      "source": {
+        "lessonId": "v6-12",
+        "field": "text",
+        "index": 1
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "low",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "isolated-fragment"
+        ],
+        "originalExample": {
+          "zh": "终身学习",
+          "pinyin": "zhōngshēn xuéxí",
+          "ko": "평생 학습"
+        },
+        "originalSource": {
+          "lessonId": "v8-05",
+          "field": "related",
+          "index": 15
+        },
+        "resolution": "Replaced the collocation with a complete sourced sentence that uses the headword in the recorded gloss (평생, 종신 (lifelong)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:终身:example",
+          "ChinTalk/app/public/data/lessons-vol6.json#v6-12/text/1"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "职": {
+      "taskId": "chintalk:职:example",
+      "headword": "职",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:职:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "你的职位是什么？",
+        "Nǐ de zhíwèi shì shénme?",
+        "당신의 직책은 무엇인가요?"
+      ],
+      "source": {
+        "lessonId": "v4-02",
+        "field": "dialogue",
+        "index": 2
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "low",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "isolated-fragment"
+        ],
+        "originalExample": {
+          "zh": "入职",
+          "pinyin": "rùzhí",
+          "ko": "입사하다"
+        },
+        "originalSource": {
+          "lessonId": "v5-01",
+          "field": "related",
+          "index": 13
+        },
+        "resolution": "Replaced the collocation with a complete sourced sentence that uses the headword in the recorded gloss (직무, 직책 (position/duty)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:职:example",
+          "ChinTalk/app/public/data/lessons-vol4.json#v4-02/dialogue/2"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "反而": {
+      "taskId": "chintalk:反而:example",
+      "headword": "反而",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:反而:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "这次危机反而成了发展的契机。",
+        "Zhè cì wēijī fǎn'ér chéng le fāzhǎn de qìjī.",
+        "이번 위기는 오히려 발전의 계기가 되었다."
+      ],
+      "source": {
+        "lessonId": "v8-15",
+        "field": "basic",
+        "index": 5
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "low",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "definition-fragment"
+        ],
+        "originalExample": {
+          "zh": "指多此一举，反而坏了事。",
+          "pinyin": "Zhǐ duōcǐ yìjǔ, fǎn'ér huài le shì.",
+          "ko": "쓸데없는 짓을 해서 도리어 일을 그르친다는 뜻이야."
+        },
+        "originalSource": {
+          "lessonId": "v6-18",
+          "field": "dialogue",
+          "index": 5
+        },
+        "resolution": "Replaced the subjectless dictionary definition with a sourced sentence that uses the headword in the recorded gloss (오히려, 도리어 (instead/on the contrary)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:反而:example",
+          "ChinTalk/app/public/data/lessons-vol8.json#v8-15/basic/5"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "力": {
+      "taskId": "chintalk:力:example",
+      "headword": "力",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:力:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "大家齐心协力完成了任务。",
+        "Dàjiā qíxīn xiélì wánchéng le rènwù.",
+        "모두가 힘을 합쳐 임무를 완수했습니다."
+      ],
+      "source": {
+        "lessonId": "v5-20",
+        "field": "basic",
+        "index": 3
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "medium",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "sense-gloss-mismatch",
+          "isolated-fragment"
+        ],
+        "originalExample": {
+          "zh": "给力",
+          "pinyin": "gěilì",
+          "ko": "힘을 주다, 최고다"
+        },
+        "originalSource": {
+          "lessonId": "v6-17",
+          "field": "related",
+          "index": 3
+        },
+        "resolution": "Replaced the collocation that used an unglossed sense with a complete sourced sentence that uses the headword in the recorded gloss (힘 (strength)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:力:example",
+          "ChinTalk/app/public/data/lessons-vol5.json#v5-20/basic/3"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "网": {
+      "taskId": "chintalk:网:example",
+      "headword": "网",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:网:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "学习不能三天打鱼，两天晒网。",
+        "Xuéxí bù néng sān tiān dǎ yú, liǎng tiān shài wǎng.",
+        "공부는 작심삼일 식으로 해서는 안 됩니다."
+      ],
+      "source": {
+        "lessonId": "v6-18",
+        "field": "text",
+        "index": 9
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "medium",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "sense-gloss-mismatch"
+        ],
+        "originalExample": {
+          "zh": "可以请网红来做代言。",
+          "pinyin": "Kěyǐ qǐng wǎnghóng lái zuò dàiyán.",
+          "ko": "인플루언서를 섭외해 광고 모델로 쓸 수 있습니다."
+        },
+        "originalSource": {
+          "lessonId": "v5-11",
+          "field": "text",
+          "index": 11
+        },
+        "resolution": "Replaced the example that used an unglossed sense with a sourced sentence that uses the headword in the recorded gloss (그물 (net)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:网:example",
+          "ChinTalk/app/public/data/lessons-vol6.json#v6-18/text/9"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "则": {
+      "taskId": "chintalk:则:example",
+      "headword": "则",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:则:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "他不鸣则已，一鸣惊人。",
+        "Tā bù míng zé yǐ, yìmíng jīngrén.",
+        "그는 울지 않으면 그만이지만, 한 번 울면 세상을 놀라게 한다."
+      ],
+      "source": {
+        "lessonId": "v6-18",
+        "field": "basic",
+        "index": 5
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "medium",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "sense-gloss-mismatch"
+        ],
+        "originalExample": {
+          "zh": "韩国人则比较注重餐桌礼仪，喝酒时会侧身。",
+          "pinyin": "Hánguó rén zé bǐjiào zhùzhòng cānzhuō lǐyí, hē jiǔ shí huì cèshēn.",
+          "ko": "한국인은 식사 예절을 비교적 중시하며 술을 마실 때 몸을 옆으로 돌린다."
+        },
+        "originalSource": {
+          "lessonId": "v8-07",
+          "field": "text",
+          "index": 5
+        },
+        "resolution": "Replaced the example that used an unglossed sense with a sourced sentence that uses the headword in the recorded gloss (곧 ~이다 (then/in that case)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:则:example",
+          "ChinTalk/app/public/data/lessons-vol6.json#v6-18/basic/5"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "总": {
+      "taskId": "chintalk:总:example",
+      "headword": "总",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:总:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "他做事总是马马虎虎，一点儿也不认真。",
+        "Tā zuòshì zǒngshì mǎmǎhūhū, yìdiǎnr yě bù rènzhēn.",
+        "그는 일을 항상 대충대충 해서 전혀 성실하지 않아요."
+      ],
+      "source": {
+        "lessonId": "v6-01",
+        "field": "text",
+        "index": 5
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "medium",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "sense-gloss-mismatch"
+        ],
+        "originalExample": {
+          "zh": "您好，我是来拜访王总的。",
+          "pinyin": "Nín hǎo, wǒ shì lái bàifǎng Wáng zǒng de.",
+          "ko": "안녕하세요, 저는 왕 사장님을 뵈러 왔습니다."
+        },
+        "originalSource": {
+          "lessonId": "v4-15",
+          "field": "text",
+          "index": 1
+        },
+        "resolution": "Replaced the example that used an unglossed sense with a sourced sentence that uses the headword in the recorded gloss (항상 (always)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:总:example",
+          "ChinTalk/app/public/data/lessons-vol6.json#v6-01/text/5"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "报": {
+      "taskId": "chintalk:报:example",
+      "headword": "报",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:报:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "这件事被媒体报道了。",
+        "Zhè jiàn shì bèi méitǐ bàodào le.",
+        "이 일은 언론에 보도되었다."
+      ],
+      "source": {
+        "lessonId": "v6-15",
+        "field": "basic",
+        "index": 1
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "medium",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "sense-gloss-mismatch"
+        ],
+        "originalExample": {
+          "zh": "您能报一个含税价吗？",
+          "pinyin": "Nín néng bào yí ge hánshuì jià ma?",
+          "ko": "세금 포함 가격을 알려 주실 수 있나요?"
+        },
+        "originalSource": {
+          "lessonId": "v4-16",
+          "field": "text",
+          "index": 4
+        },
+        "resolution": "Replaced the example that used an unglossed sense with a sourced sentence that uses the headword in the recorded gloss (보도하다 (to report)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:报:example",
+          "ChinTalk/app/public/data/lessons-vol6.json#v6-15/basic/1"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "靠": {
+      "taskId": "chintalk:靠:example",
+      "headword": "靠",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:靠:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "我认为，保护环境不能只靠政府。",
+        "Wǒ rènwéi, bǎohù huánjìng bù néng zhǐ kào zhèngfǔ.",
+        "내 생각에, 환경 보호는 정부에만 의존할 수 없다."
+      ],
+      "source": {
+        "lessonId": "v8-04",
+        "field": "text",
+        "index": 8
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "medium",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "sense-gloss-mismatch"
+        ],
+        "originalExample": {
+          "zh": "这事靠谱吗？",
+          "pinyin": "Zhè shì kàopǔ ma?",
+          "ko": "이 일 믿을 만해?"
+        },
+        "originalSource": {
+          "lessonId": "v6-17",
+          "field": "text",
+          "index": 0
+        },
+        "resolution": "Replaced the example that used an unglossed sense with a sourced sentence that uses the headword in the recorded gloss (기대다 (to rely on)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:靠:example",
+          "ChinTalk/app/public/data/lessons-vol8.json#v8-04/text/8"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "物": {
+      "taskId": "chintalk:物:example",
+      "headword": "物",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:物:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "货物到了我们会通知您。",
+        "Huòwù dào le wǒmen huì tōngzhī nín.",
+        "물품이 도착하면 알려 드리겠습니다."
+      ],
+      "source": {
+        "lessonId": "v4-18",
+        "field": "text",
+        "index": 6
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "low",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "isolated-fragment"
+        ],
+        "originalExample": {
+          "zh": "物联网",
+          "pinyin": "wùliánwǎng",
+          "ko": "사물인터넷"
+        },
+        "originalSource": {
+          "lessonId": "v5-12",
+          "field": "related",
+          "index": 1
+        },
+        "resolution": "Replaced the collocation with a complete sourced sentence that uses the headword in the recorded gloss (사물, 물건 (thing/goods)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:物:example",
+          "ChinTalk/app/public/data/lessons-vol4.json#v4-18/text/6"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "可": {
+      "taskId": "chintalk:可:example",
+      "headword": "可",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:可:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "这个方案可行。",
+        "Zhège fāng'àn kě xíng.",
+        "이 방안은 실행 가능하다."
+      ],
+      "source": {
+        "lessonId": "v4-09",
+        "field": "basic",
+        "index": 3
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "medium",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "sense-gloss-mismatch"
+        ],
+        "originalExample": {
+          "zh": "这件事可不能走后门。",
+          "pinyin": "Zhè jiàn shì kě bù néng zǒu hòumén.",
+          "ko": "이 일은 절대 뒷구멍으로 해서는 안 돼요."
+        },
+        "originalSource": {
+          "lessonId": "v6-02",
+          "field": "text",
+          "index": 8
+        },
+        "resolution": "Replaced the example that used an unglossed sense with a sourced sentence that uses the headword in the recorded gloss (~할 수 있다 (can/be able)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:可:example",
+          "ChinTalk/app/public/data/lessons-vol4.json#v4-09/basic/3"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "反对": {
+      "taskId": "chintalk:反对:example",
+      "headword": "反对",
+      "approvalType": "editor-source",
+      "reviewer": "editor",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:反对:example",
+      "selectionBasis": "editor-source-match",
+      "ex": [
+        "换句话说，你不反对这个提议。",
+        "Huàn jù huà shuō, nǐ bù fǎnduì zhè ge tíyì.",
+        "바꿔 말하면, 너는 이 제안에 반대하지 않는 거다."
+      ],
+      "source": {
+        "lessonId": "v8-12",
+        "field": "grammar",
+        "index": 3,
+        "section": 2,
+        "line": 3
+      },
+      "match": "exact",
+      "languageReview": {
+        "severity": "low",
+        "action": "resolved-alternative",
+        "originalTypes": [
+          "isolated-fragment"
+        ],
+        "originalExample": {
+          "zh": "我反对",
+          "pinyin": "wǒ fǎnduì",
+          "ko": "반대합니다"
+        },
+        "originalSource": {
+          "lessonId": "v8-08",
+          "field": "related",
+          "index": 6
+        },
+        "resolution": "Replaced the collocation with a complete sourced sentence that uses the headword in the recorded gloss (반대하다 (to oppose)).",
+        "evidence": [
+          "reports/wordbook/language-review/ChinTalk.json#chintalk:反对:example",
+          "ChinTalk/app/public/data/lessons-vol8.json#v8-12/grammar/2/3"
+        ],
+        "resolvedAt": "2026-11-29T09:32:28.363Z",
+        "sourceScope": "grammar-section pattern example (v8-12 grammar[2].lines[3])"
+      },
+      "note": "editor-resolved from existing lesson source; not language-expert verified; no audio"
+    },
+    "今晚我请客": {
+      "taskId": "chintalk:今晚我请客。:example",
+      "headword": "今晚我请客",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:今晚我请客。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "别客气，今晚我请客。",
+        "Bié kèqi, jīnwǎn wǒ qǐngkè.",
+        "사양 마세요, 오늘 저녁은 제가 대접합니다."
+      ],
+      "source": {
+        "lessonId": "v4-13",
+        "field": "dialogue",
+        "index": 2
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "今晚我请客。",
+        "to": "今晚我请客",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:今晚我请客。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "博物馆在哪儿": {
+      "taskId": "chintalk:博物馆在哪儿？:example",
+      "headword": "博物馆在哪儿",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:博物馆在哪儿？:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "请问，博物馆在哪儿？",
+        "Qǐngwèn, bówùguǎn zài nǎr?",
+        "실례지만, 박물관이 어디예요?"
+      ],
+      "source": {
+        "lessonId": "v3-12",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "博物馆在哪儿？",
+        "to": "博物馆在哪儿",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:博物馆在哪儿？:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "芳": {
+      "taskId": "chintalk:芳:example",
+      "headword": "芳",
+      "approvalType": "ai_draft",
+      "reviewer": "ai",
+      "languageExpertVerified": false,
+      "aiDraft": true,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:芳:example",
+      "selectionBasis": "ai-draft",
+      "ex": [
+        "花园里芳香四溢。",
+        "Huāyuán lǐ fāngxiāng sìyì.",
+        "정원에 향기가 가득하다."
+      ],
+      "source": null,
+      "match": "ai-draft",
+      "sourceSearch": {
+        "lessonHits": [
+          {
+            "lessonId": "v5-01",
+            "text": "您好，我叫王芳，毕业于清华大学。",
+            "validSense": false
+          }
+        ],
+        "reason": "headword occurs only inside the proper name 王芳; no lesson sentence uses 芳 in the recorded 향기 sense"
+      },
+      "aiDraftNote": "No lesson sentence uses the headword in the recorded sense. This concise example was generated as an AI draft and requires language-expert review before any approval. No audio was generated.",
+      "generatedAt": "2026-11-29T09:36:18.469Z"
+    },
+    "死": {
+      "taskId": "chintalk:死:example",
+      "headword": "死",
+      "approvalType": "ai_draft",
+      "reviewer": "ai",
+      "languageExpertVerified": false,
+      "aiDraft": true,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:死:example",
+      "selectionBasis": "ai-draft",
+      "ex": [
+        "他养的小鱼都死了。",
+        "Tā yǎng de xiǎoyú dōu sǐ le.",
+        "그가 기르던 작은 물고기가 모두 죽었다."
+      ],
+      "source": null,
+      "match": "ai-draft",
+      "sourceSearch": {
+        "lessonHits": [
+          {
+            "lessonId": "v6-11",
+            "text": "我等了足足三个小时，快急死了。",
+            "validSense": false,
+            "note": "死 is a degree complement (急死了), not literal death"
+          },
+          {
+            "lessonId": "v6-04",
+            "field": "related",
+            "text": "社死",
+            "validSense": false,
+            "note": "slang fragment"
+          },
+          {
+            "lessonId": "v8-06",
+            "field": "related",
+            "text": "死亡率",
+            "validSense": false,
+            "note": "compound fragment"
+          }
+        ],
+        "reason": "no lesson sentence illustrates the literal 죽다 sense"
+      },
+      "aiDraftNote": "No lesson sentence uses the headword in the recorded sense. This concise example was generated as an AI draft and requires language-expert review before any approval. No audio was generated.",
+      "generatedAt": "2026-11-29T09:36:18.469Z"
+    },
+    "商场在哪儿": {
+      "taskId": "chintalk:商场在哪儿？:example",
+      "headword": "商场在哪儿",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:商场在哪儿？:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "好啊，商场在哪儿？",
+        "Hǎo a, shāngchǎng zài nǎr?",
+        "좋아요, 쇼핑몰이 어디예요?"
+      ],
+      "source": {
+        "lessonId": "v3-14",
+        "field": "dialogue",
+        "index": 1
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "商场在哪儿？",
+        "to": "商场在哪儿",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:商场在哪儿？:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "是的，我叫小王": {
+      "taskId": "chintalk:是的，我叫小王。:example",
+      "headword": "是的，我叫小王",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:是的，我叫小王。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "是的，我叫小王。欢迎你们！",
+        "Shì de, wǒ jiào Xiǎo Wáng. Huānyíng nǐmen!",
+        "네, 저는 샤오왕이라고 해요. 환영합니다!"
+      ],
+      "source": {
+        "lessonId": "v3-19",
+        "field": "dialogue",
+        "index": 1
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "是的，我叫小王。",
+        "to": "是的，我叫小王",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:是的，我叫小王。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我迷路了": {
+      "taskId": "chintalk:我迷路了。:example",
+      "headword": "我迷路了",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我迷路了。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "你好，我迷路了。请问这条路怎么走？",
+        "Nǐ hǎo, wǒ mílù le. Qǐngwèn zhè tiáo lù zěnme zǒu?",
+        "안녕하세요, 길을 잃었어요. 이 길 어떻게 가나요?"
+      ],
+      "source": {
+        "lessonId": "v3-08",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我迷路了。",
+        "to": "我迷路了",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我迷路了。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我想理发": {
+      "taskId": "chintalk:我想理发。:example",
+      "headword": "我想理发",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我想理发。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "您好，我想理发。",
+        "Nín hǎo, wǒ xiǎng lǐfà.",
+        "안녕하세요, 이발하고 싶어요."
+      ],
+      "source": {
+        "lessonId": "v2-12",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我想理发。",
+        "to": "我想理发",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我想理发。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我想租一辆车": {
+      "taskId": "chintalk:我想租一辆车。:example",
+      "headword": "我想租一辆车",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我想租一辆车。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "你好，我想租一辆车。",
+        "Nǐ hǎo, wǒ xiǎng zū yí liàng chē.",
+        "안녕하세요, 차 한 대를 빌리고 싶어요."
+      ],
+      "source": {
+        "lessonId": "v3-09",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我想租一辆车。",
+        "to": "我想租一辆车",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我想租一辆车。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我想换钱": {
+      "taskId": "chintalk:我想换钱。:example",
+      "headword": "我想换钱",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我想换钱。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "你好，我想换钱。",
+        "Nǐ hǎo, wǒ xiǎng huàn qián.",
+        "안녕하세요, 환전하고 싶어요."
+      ],
+      "source": {
+        "lessonId": "v3-10",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我想换钱。",
+        "to": "我想换钱",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我想换钱。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我想订位": {
+      "taskId": "chintalk:我想订位。:example",
+      "headword": "我想订位",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我想订位。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "您好，我想订位。",
+        "Nín hǎo, wǒ xiǎng dìngwèi.",
+        "안녕하세요, 자리를 예약하고 싶어요."
+      ],
+      "source": {
+        "lessonId": "v2-15",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我想订位。",
+        "to": "我想订位",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我想订位。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我想订一个房间": {
+      "taskId": "chintalk:我想订一个房间。:example",
+      "headword": "我想订一个房间",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我想订一个房间。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "你好，我想订一个房间。",
+        "Nǐ hǎo, wǒ xiǎng dìng yí ge fángjiān.",
+        "안녕하세요, 방 하나를 예약하고 싶어요."
+      ],
+      "source": {
+        "lessonId": "v3-03",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我想订一个房间。",
+        "to": "我想订一个房间",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我想订一个房间。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我想询价": {
+      "taskId": "chintalk:我想询价。:example",
+      "headword": "我想询价",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我想询价。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "您好，我想询价。",
+        "Nín hǎo, wǒ xiǎng xúnjià.",
+        "안녕하세요, 가격을 문의하고 싶습니다."
+      ],
+      "source": {
+        "lessonId": "v4-16",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我想询价。",
+        "to": "我想询价",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我想询价。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我身体不舒服": {
+      "taskId": "chintalk:我身体不舒服。:example",
+      "headword": "我身体不舒服",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我身体不舒服。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "医生，我身体不舒服。",
+        "Yīshēng, wǒ shēntǐ bù shūfu.",
+        "의사 선생님, 몸이 불편해요."
+      ],
+      "source": {
+        "lessonId": "v2-10",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我身体不舒服。",
+        "to": "我身体不舒服",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我身体不舒服。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我要洗衣服": {
+      "taskId": "chintalk:我要洗衣服。:example",
+      "headword": "我要洗衣服",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我要洗衣服。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "你好，我要洗衣服。",
+        "Nǐ hǎo, wǒ yào xǐ yīfu.",
+        "안녕하세요, 옷을 세탁하려고 해요."
+      ],
+      "source": {
+        "lessonId": "v2-19",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我要洗衣服。",
+        "to": "我要洗衣服",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我要洗衣服。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我要投诉": {
+      "taskId": "chintalk:我要投诉。:example",
+      "headword": "我要投诉",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我要投诉。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "您好，我要投诉。",
+        "Nín hǎo, wǒ yào tóusù.",
+        "안녕하세요, 불만을 제기하려고 합니다."
+      ],
+      "source": {
+        "lessonId": "v4-19",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我要投诉。",
+        "to": "我要投诉",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我要投诉。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我要买感冒药": {
+      "taskId": "chintalk:我要买感冒药。:example",
+      "headword": "我要买感冒药",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我要买感冒药。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "你好，我要买感冒药。",
+        "Nǐ hǎo, wǒ yào mǎi gǎnmàoyào.",
+        "안녕하세요, 감기약을 사려고 해요."
+      ],
+      "source": {
+        "lessonId": "v2-11",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我要买感冒药。",
+        "to": "我要买感冒药",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我要买感冒药。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我要办理入住": {
+      "taskId": "chintalk:我要办理入住。:example",
+      "headword": "我要办理入住",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我要办理入住。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "您好，我要办理入住。",
+        "Nín hǎo, wǒ yào bànlǐ rùzhù.",
+        "안녕하세요, 체크인하려고 해요."
+      ],
+      "source": {
+        "lessonId": "v2-07",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我要办理入住。",
+        "to": "我要办理入住",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我要办理入住。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我很开心": {
+      "taskId": "chintalk:我很开心。:example",
+      "headword": "我很开心",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我很开心。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "我很开心。你呢？",
+        "Wǒ hěn kāixīn. Nǐ ne?",
+        "저는 아주 기뻐요. 당신은요?"
+      ],
+      "source": {
+        "lessonId": "v1-18",
+        "field": "dialogue",
+        "index": 1
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我很开心。",
+        "to": "我很开心",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我很开心。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我喜欢听音乐": {
+      "taskId": "chintalk:我喜欢听音乐。:example",
+      "headword": "我喜欢听音乐",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我喜欢听音乐。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "我是学生，我喜欢听音乐。",
+        "Wǒ shì xuésheng, wǒ xǐhuan tīng yīnyuè.",
+        "저는 학생이고 음악 듣기를 좋아합니다."
+      ],
+      "source": {
+        "lessonId": "v1-20",
+        "field": "text",
+        "index": 2
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我喜欢听音乐。",
+        "to": "我喜欢听音乐",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我喜欢听音乐。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我们决定下单了": {
+      "taskId": "chintalk:我们决定下单了。:example",
+      "headword": "我们决定下单了",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我们决定下单了。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "您好，我们决定下单了。",
+        "Nín hǎo, wǒmen juédìng xiàdān le.",
+        "안녕하세요, 주문하기로 결정했습니다."
+      ],
+      "source": {
+        "lessonId": "v4-17",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我们决定下单了。",
+        "to": "我们决定下单了",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我们决定下单了。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "我预订了房间": {
+      "taskId": "chintalk:我预订了房间。:example",
+      "headword": "我预订了房间",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:我预订了房间。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "给您。我预订了房间。",
+        "Gěi nín. Wǒ yùdìng le fángjiān.",
+        "여기요. 방을 예약했어요."
+      ],
+      "source": {
+        "lessonId": "v2-07",
+        "field": "dialogue",
+        "index": 2
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "我预订了房间。",
+        "to": "我预订了房间",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:我预订了房间。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "你是哪国人": {
+      "taskId": "chintalk:你是哪国人？:example",
+      "headword": "你是哪国人",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:你是哪国人？:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "我也很高兴。你是哪国人？",
+        "Wǒ yě hěn gāoxìng. Nǐ shì nǎ guó rén?",
+        "저도 반가워요. 당신은 어느 나라 사람인가요?"
+      ],
+      "source": {
+        "lessonId": "v1-02",
+        "field": "dialogue",
+        "index": 3
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "你是哪国人？",
+        "to": "你是哪国人",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:你是哪国人？:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "发生什么事了": {
+      "taskId": "chintalk:发生什么事了？:example",
+      "headword": "发生什么事了",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:发生什么事了？:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "帮帮我！发生什么事了？",
+        "Bāngbang wǒ! Fāshēng shénme shì le?",
+        "도와주세요! 무슨 일이 생겼나요?"
+      ],
+      "source": {
+        "lessonId": "v3-15",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "发生什么事了？",
+        "to": "发生什么事了",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:发生什么事了？:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "帮帮我": {
+      "taskId": "chintalk:帮帮我！:example",
+      "headword": "帮帮我",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:帮帮我！:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "帮帮我！发生什么事了？",
+        "Bāngbang wǒ! Fāshēng shénme shì le?",
+        "도와주세요! 무슨 일이 생겼나요?"
+      ],
+      "source": {
+        "lessonId": "v3-15",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "帮帮我！",
+        "to": "帮帮我",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:帮帮我！:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "您要租几天": {
+      "taskId": "chintalk:您要租几天？:example",
+      "headword": "您要租几天",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:您要租几天？:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "好的，您要租几天？",
+        "Hǎo de, nín yào zū jǐ tiān?",
+        "네, 며칠 빌리시나요?"
+      ],
+      "source": {
+        "lessonId": "v3-09",
+        "field": "dialogue",
+        "index": 1
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "您要租几天？",
+        "to": "您要租几天",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:您要租几天？:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "您下周有时间吗": {
+      "taskId": "chintalk:您下周有时间吗？:example",
+      "headword": "您下周有时间吗",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:您下周有时间吗？:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "好的，您下周有时间吗？",
+        "Hǎo de, nín xià zhōu yǒu shíjiān ma?",
+        "좋습니다, 다음 주에 시간이 있으신가요?"
+      ],
+      "source": {
+        "lessonId": "v4-06",
+        "field": "dialogue",
+        "index": 1
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "您下周有时间吗？",
+        "to": "您下周有时间吗",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:您下周有时间吗？:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "您好，请坐": {
+      "taskId": "chintalk:您好，请坐。:example",
+      "headword": "您好，请坐",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:您好，请坐。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "您好，请坐。先自我介绍一下吧。",
+        "Nín hǎo, qǐng zuò. Xiān zìwǒ jièshào yíxià ba.",
+        "안녕하세요, 앉으세요. 먼저 자기소개를 해 주세요."
+      ],
+      "source": {
+        "lessonId": "v5-01",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "您好，请坐。",
+        "to": "您好，请坐",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:您好，请坐。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "悬": {
+      "taskId": "chintalk:悬:example",
+      "headword": "悬",
+      "approvalType": "ai_draft",
+      "reviewer": "ai",
+      "languageExpertVerified": false,
+      "aiDraft": true,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:悬:example",
+      "selectionBasis": "ai-draft",
+      "ex": [
+        "墙上悬着一幅画。",
+        "Qiáng shàng xuán zhe yì fú huà.",
+        "벽에 그림 한 폭이 걸려 있다."
+      ],
+      "source": null,
+      "match": "ai-draft",
+      "sourceSearch": {
+        "lessonHits": [
+          {
+            "lessonId": "v6-17",
+            "text": "挺悬的，别磨蹭了。",
+            "validSense": false,
+            "note": "悬 means risky here, not the recorded 매달리다/미해결이다 sense"
+          }
+        ],
+        "reason": "the only lesson sentence uses an absent sense; no hang/unresolved example exists"
+      },
+      "aiDraftNote": "No lesson sentence uses the headword in the recorded sense. This concise example was generated as an AI draft and requires language-expert review before any approval. No audio was generated.",
+      "generatedAt": "2026-11-29T09:36:18.469Z"
+    },
+    "现在几点了": {
+      "taskId": "chintalk:现在几点了？:example",
+      "headword": "现在几点了",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:现在几点了？:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "好啊！现在几点了？",
+        "Hǎo a! Xiànzài jǐ diǎn le?",
+        "좋아요! 지금 몇 시예요?"
+      ],
+      "source": {
+        "lessonId": "v1-20",
+        "field": "dialogue",
+        "index": 5
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "现在几点了？",
+        "to": "现在几点了",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:现在几点了？:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "现在开会": {
+      "taskId": "chintalk:现在开会。:example",
+      "headword": "现在开会",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:现在开会。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "现在开会。请大家安静一下。",
+        "Xiànzài kāihuì. Qǐng dàjiā ānjìng yíxià.",
+        "지금 회의를 시작합니다. 모두 조용히 해 주세요."
+      ],
+      "source": {
+        "lessonId": "v4-07",
+        "field": "dialogue",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "现在开会。",
+        "to": "现在开会",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:现在开会。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "请多关照": {
+      "taskId": "chintalk:请多关照。:example",
+      "headword": "请多关照",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:请多关照。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "谢谢，请多关照。",
+        "Xièxie, qǐng duō guānzhào.",
+        "감사합니다, 잘 부탁드립니다."
+      ],
+      "source": {
+        "lessonId": "v4-14",
+        "field": "dialogue",
+        "index": 3
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "请多关照。",
+        "to": "请多关照",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:请多关照。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "请大家安静一下": {
+      "taskId": "chintalk:请大家安静一下。:example",
+      "headword": "请大家安静一下",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:请大家安静一下。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "各位，请大家安静一下。",
+        "Gèwèi, qǐng dàjiā ānjìng yíxià.",
+        "여러분, 잠시 조용히 해 주세요."
+      ],
+      "source": {
+        "lessonId": "v7-10",
+        "field": "text",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "请大家安静一下。",
+        "to": "请大家安静一下",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:请大家安静一下。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "请给我菜单": {
+      "taskId": "chintalk:请给我菜单。:example",
+      "headword": "请给我菜单",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:请给我菜单。:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "服务员，请给我菜单。",
+        "Fúwùyuán, qǐng gěi wǒ càidān.",
+        "종업원, 메뉴 주세요."
+      ],
+      "source": {
+        "lessonId": "v2-01",
+        "field": "text",
+        "index": 0
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "请给我菜单。",
+        "to": "请给我菜单",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:请给我菜单。:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "请问几位": {
+      "taskId": "chintalk:请问几位？:example",
+      "headword": "请问几位",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:请问几位？:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "好的，请问几位？",
+        "Hǎo de, qǐngwèn jǐ wèi?",
+        "네, 몇 분이세요?"
+      ],
+      "source": {
+        "lessonId": "v2-15",
+        "field": "dialogue",
+        "index": 1
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "请问几位？",
+        "to": "请问几位",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:请问几位？:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "请问您是哪位": {
+      "taskId": "chintalk:请问您是哪位？:example",
+      "headword": "请问您是哪位",
+      "approvalType": "product_owner",
+      "reviewer": "user",
+      "languageExpertVerified": false,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:请问您是哪位？:example",
+      "selectionBasis": "headword-normalized",
+      "ex": [
+        "你好！请问您是哪位？",
+        "Nǐ hǎo! Qǐngwèn nín shì nǎ wèi?",
+        "안녕하세요! 실례지만 누구세요?"
+      ],
+      "source": {
+        "lessonId": "v1-12",
+        "field": "dialogue",
+        "index": 1
+      },
+      "match": "exact",
+      "headwordNormalization": {
+        "from": "请问您是哪位？",
+        "to": "请问您是哪位",
+        "basis": "stripped terminal punctuation only; example text, pinyin, Korean, and lesson source unchanged; no key collision; normalized key occurs in the example text",
+        "evidence": "reports/wordbook/language-review/ChinTalk.json#chintalk:请问您是哪位？:example"
+      },
+      "note": "restored after headword normalization; example is source-backed and unchanged; not language-expert verified; no audio"
+    },
+    "镜头": {
+      "taskId": "chintalk:镜头:example",
+      "headword": "镜头",
+      "approvalType": "ai_draft",
+      "reviewer": "ai",
+      "languageExpertVerified": false,
+      "aiDraft": true,
+      "candidateRef": "reports/wordbook/language-review/ChinTalk.json#chintalk:镜头:example",
+      "selectionBasis": "ai-draft",
+      "ex": [
+        "请擦一下镜头。",
+        "Qǐng cā yíxià jìngtóu.",
+        "렌즈를 좀 닦아 주세요."
+      ],
+      "source": null,
+      "match": "ai-draft",
+      "sourceSearch": {
+        "lessonHits": [
+          {
+            "lessonId": "v3-05",
+            "field": "related",
+            "text": "镜头",
+            "validSense": false,
+            "note": "related-word fragment"
+          },
+          {
+            "lessonId": "v3-05",
+            "field": "related",
+            "text": "看镜头",
+            "validSense": false,
+            "note": "collocation fragment"
+          }
+        ],
+        "reason": "no lesson sentence; only related-word/collocation fragments exist"
+      },
+      "aiDraftNote": "No lesson sentence uses the headword in the recorded sense. This concise example was generated as an AI draft and requires language-expert review before any approval. No audio was generated.",
+      "generatedAt": "2026-11-29T09:36:18.469Z"
     }
-  }
+  },
+  "editorPass": {
+    "at": "2026-11-29T09:32:28.363Z",
+    "scope": "language-review blocked entries absent from approved examples",
+    "resolved": 19,
+    "excluded": 37,
+    "method": "verbatim lesson-source substitution only; no generated text",
+    "evidence": "reports/wordbook/language-review/ChinTalk.json"
+  },
+  "updatedAt": "2026-11-29T09:36:18.469Z"
 }

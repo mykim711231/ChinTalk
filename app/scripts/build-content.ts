@@ -214,7 +214,7 @@ function parseLesson(vol: number, file: string, text: string): Lesson {
 
 const meta: LessonMeta[] = [];
 // 단어장: 각 과 '단어' 섹션 + 관련 어휘 행에서 만든다 (외부 사전 미사용 → 라이선스 이슈 없음)
-type DictEntry = { p: string; pos?: string; ko: string; h?: string; ex?: [string, string, string]; l: string; senses?: string[] };
+type DictEntry = { p: string; pos?: string; ko: string; h?: string; ex?: [string, string, string]; l: string; senses?: string[]; aiDraft?: boolean; approvalType?: string; languageExpertVerified?: boolean };
 const dict: Record<string, DictEntry> = {};
 // 문장 단어의 한국어 뜻 보강 (Doc/Dictionary/ko-meanings.json)
 const koMeanings: Record<string, string> = JSON.parse(readFileSync(join(ROOT, 'Doc', 'Dictionary', 'ko-meanings.json'), 'utf8'));
@@ -262,16 +262,34 @@ for (const [w, senses] of Object.entries(sensesData)) {
 const approvedExamplesPath = join(ROOT, 'Doc', 'Dictionary', 'approved-examples.json');
 if (existsSync(approvedExamplesPath)) {
   const approvedData = JSON.parse(readFileSync(approvedExamplesPath, 'utf8')) as {
-    entries?: Record<string, { ex?: unknown }>;
+    entries?: Record<string, {
+      ex?: unknown;
+      aiDraft?: unknown;
+      approvalType?: unknown;
+      languageExpertVerified?: unknown;
+      headwordNormalization?: { from?: unknown; to?: unknown };
+    }>;
   };
-  const stats = { applied: 0, preserved: 0, conflict: 0, missing: 0, invalid: 0 };
+  const stats = { applied: 0, preserved: 0, conflict: 0, missing: 0, invalid: 0, normalized: 0 };
   for (const [word, record] of Object.entries(approvedData.entries ?? {})) {
     const ex = record.ex;
     if (!Array.isArray(ex) || ex.length !== 3 || typeof ex[0] !== 'string' || !ex[0].trim()) {
       stats.invalid++;
       continue;
     }
-    const entry = dict[word];
+    let entry = dict[word];
+    // 표제어 정규화: 문장형 표제어의 끝 문장부호만 제거한 키로 사전 항목을 옮긴다.
+    if (!entry) {
+      const from = record.headwordNormalization && typeof record.headwordNormalization.from === 'string'
+        ? record.headwordNormalization.from
+        : '';
+      if (from && from !== word && /[。！？]$/.test(from) && dict[from] && !dict[word]) {
+        entry = dict[from];
+        delete dict[from];
+        dict[word] = entry;
+        stats.normalized++;
+      }
+    }
     if (!entry) {
       stats.missing++;
       continue;
@@ -287,9 +305,14 @@ if (existsSync(approvedExamplesPath)) {
       continue;
     }
     entry.ex = next;
+    if (record.aiDraft === true) {
+      entry.aiDraft = true;
+      entry.approvalType = typeof record.approvalType === 'string' ? record.approvalType : 'ai_draft';
+      entry.languageExpertVerified = record.languageExpertVerified === true;
+    }
     stats.applied++;
   }
-  console.log(`approved examples: applied ${stats.applied}, preserved ${stats.preserved}, conflict ${stats.conflict}, missing ${stats.missing}, invalid ${stats.invalid}`);
+  console.log(`approved examples: applied ${stats.applied}, preserved ${stats.preserved}, conflict ${stats.conflict}, missing ${stats.missing}, invalid ${stats.invalid}, normalized ${stats.normalized}`);
 }
 writeFileSync(join(OUT, 'word-dict.json'), JSON.stringify(dict));
 console.log(`dict: ${Object.keys(dict).length}`);
