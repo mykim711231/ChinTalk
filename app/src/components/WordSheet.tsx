@@ -98,12 +98,14 @@ export default function WordSheet() {
                 </ol>
               </details>
             )}
-            {entry.l && (
-              <div className="mt-2 space-y-1">
-                <h3 className="text-sm font-semibold text-brand">출처</h3>
+            <div className="mt-2 space-y-1">
+              <h3 className="text-sm font-semibold text-brand">출처</h3>
+              {entry.l ? (
                 <Link to={`/lesson/${entry.l}`} onClick={close} className="inline-block text-xs text-brand underline">{entry.l} 과에서 보기</Link>
-              </div>
-            )}
+              ) : (
+                <span className="text-xs text-slate-600">공통 사전</span>
+              )}
+            </div>
             {related.length > 0 && (
               <div className="mt-2 space-y-1">
                 <h3 className="text-sm font-semibold text-brand">관련 어휘</h3>
