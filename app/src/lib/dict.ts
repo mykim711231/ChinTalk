@@ -1,25 +1,41 @@
-// 단어장(word-dict.json): 교재 '단어'·'관련 어휘'에서 생성. 글자를 탭하면 그 글자를 포함한 가장 긴 단어를 찾는다.
+// 단어장(word-dict.json): 교재 '단어'·'관련 어휘'와 공통 사전 md(Doc/Dictionary/dict-*.md)에서 생성.
+// 글자를 탭하면 그 글자를 포함한 가장 긴 단어를 찾는다. 예문은 표시하지 않는다.
 export type RelatedWord = { zh: string; pinyin: string; ko: string };
-export type Example = [string, string, string];
 export type DictEntry = {
   p: string; pos?: string; ko: string; h?: string;
-  ex?: Example; l: string; senses?: string[];
+  l: string; senses?: string[];
+  readingKind?: 'ipa' | 'pinyin' | 'furigana';
   related?: RelatedWord[];
-  aiDraft?: boolean; approvalType?: string; languageExpertVerified?: boolean;
 };
-export type SenseView = { korean: string; example?: Example };
+export type SenseView = { korean: string };
 const glossParts = (value: string) => value.split(/[,、，]/).map((part) => part.trim()).filter(Boolean);
+const compareGloss = (value: string) =>
+  value
+    .replace(/^\s*\[[^\]]+\]\s*/, '')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[/·]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 export function senseViews(entry: DictEntry): SenseView[] {
   const explicit = (entry.senses ?? []).map((sense) => sense.trim()).filter(Boolean);
   const primary = entry.ko?.trim() || explicit.shift() || '';
   if (!primary) return [];
-  const primaryParts = new Set(glossParts(primary));
-  const others = explicit.filter((sense, index) =>
-    sense !== primary && !primaryParts.has(sense) && explicit.indexOf(sense) === index);
-  const first: SenseView = { korean: primary };
-  if (entry.ex?.[0]?.trim() && entry.aiDraft !== true) first.example = entry.ex;
-  return [first, ...others.map((korean) => ({ korean }))];
+  const primaryNorm = compareGloss(primary);
+  const primaryParts = new Set(glossParts(primaryNorm));
+  const others = explicit.filter((sense, index) => {
+    const norm = compareGloss(sense);
+    if (!norm || norm === primaryNorm) return false;
+    const parts = glossParts(norm);
+    if (parts.length && parts.every((part) => primaryParts.has(part))) return false;
+    // 뜻이 대표 뜻을 포함하는 상위 표현이면 중복으로 본다 (예: 대표 "어느" vs "어느, 어디").
+    if (primaryParts.size && [...primaryParts].every((part) => parts.includes(part))) return false;
+    return explicit.indexOf(sense) === index;
+  });
+  return [{ korean: primary }, ...others.map((korean) => ({ korean }))];
 }
+/** 읽기 표기 언어: 영어 IPA, 중국어 병음, 일본어 요미가나 */
+export const readingLang = (entry: DictEntry) =>
+  entry.readingKind === 'ipa' ? 'en-Latn' : entry.readingKind === 'furigana' ? 'ja' : 'zh-Latn-pinyin';
 const B = import.meta.env.BASE_URL;
 let dictP: Promise<Record<string, DictEntry>> | null = null;
 export const loadDict = (): Promise<Record<string, DictEntry>> =>

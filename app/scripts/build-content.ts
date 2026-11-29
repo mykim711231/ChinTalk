@@ -76,6 +76,8 @@ mkdirSync(OUT, { recursive: true });
 const levelOf = (vol: number) => (Math.ceil(vol / 2) as 1 | 2 | 3 | 4);
 const sha = (s: string) => createHash('sha1').update(s).digest('hex').slice(0, 8);
 const SPLIT = /／/;
+// 관련 어휘 표의 문장 예시는 단어장 표제어로 넣지 않는다. 문장 속 단어는 본문·회화 토큰으로 들어간다.
+const isSentenceLike = (zh: string, pinyin: string) => /[。！？!?]$/.test(zh.trim()) || /[.?!。！？]$/.test(pinyin.trim());
 
 function makeVerse(lessonId: string, zh: string, pinyin: string, ko: string): Verse {
   const z = zh.split(SPLIT), p = pinyin.split(SPLIT), k = ko.split(SPLIT);
@@ -213,9 +215,44 @@ function parseLesson(vol: number, file: string, text: string): Lesson {
 }
 
 const meta: LessonMeta[] = [];
-// 단어장: 각 과 '단어' 섹션 + 관련 어휘 행에서 만든다 (외부 사전 미사용 → 라이선스 이슈 없음)
-type DictEntry = { p: string; pos?: string; ko: string; h?: string; ex?: [string, string, string]; l: string; senses?: string[]; aiDraft?: boolean; approvalType?: string; languageExpertVerified?: boolean };
+// 단어장: 각 과 '단어' 섹션 + 관련 어휘 행 + 공통 사전 md(Doc/Dictionary/dict-*.md)에서 만든다.
+type DictEntry = { p: string; pos?: string; ko: string; h?: string; l: string; senses?: string[]; readingKind?: 'ipa' | 'pinyin' | 'furigana' };
 const dict: Record<string, DictEntry> = {};
+
+// 공통 단어 시트의 읽기 표기: 중국어 'pinyin', 영어 'ipa', 일본어 'furigana'
+const READING_KIND = 'pinyin' as const;
+
+/** Doc/Dictionary/dict-*.md → 표제어별 병음/읽기·뜻·한자 풀이. 표제어와 읽기는 `|` 또는 첫 공백으로 나눈다. */
+type MdDictEntry = { p: string; senses: string[]; h?: string };
+function parseDictMd(): Record<string, MdDictEntry> {
+  const dir = join(ROOT, 'Doc', 'Dictionary');
+  const out: Record<string, MdDictEntry> = {};
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((x) => /^dict-[a-z]\.md$/.test(x)).sort()) {
+    let cur: MdDictEntry | null = null;
+    for (const line of readFileSync(join(dir, f), 'utf8').replace(/\r\n/g, '\n').split('\n')) {
+      const head = line.match(/^###\s+(.+?)\s*$/);
+      if (head) {
+        const body = head[1].trim();
+        const bar = body.indexOf('|');
+        const sp = body.indexOf(' ');
+        const cut = bar >= 0 ? bar : sp;
+        const word = cut >= 0 ? body.slice(0, cut).trim() : body;
+        const reading = cut >= 0 ? body.slice(cut + 1).trim() : '';
+        if (!word) { cur = null; continue; }
+        cur = out[word] ?? (out[word] = { p: reading, senses: [] });
+        if (!cur.p && reading) cur.p = reading;
+        continue;
+      }
+      if (!cur) continue;
+      const metaLine = line.match(/^-\s*(한자 풀이|어원)\s*:\s*(.*)$/);
+      if (metaLine) { if (!cur.h) cur.h = metaLine[2].trim(); continue; }
+      const sense = line.match(/^\s*\d+\.\s+(.*)$/);
+      if (sense && sense[1].trim()) cur.senses.push(sense[1].trim());
+    }
+  }
+  return out;
+}
 // 문장 단어의 한국어 뜻 보강 (Doc/Dictionary/ko-meanings.json)
 const koMeanings: Record<string, string> = JSON.parse(readFileSync(join(ROOT, 'Doc', 'Dictionary', 'ko-meanings.json'), 'utf8'));
 // 흔한 다의어의 다중 뜻 (Doc/Dictionary/senses.json)
@@ -237,11 +274,11 @@ for (const [index, lessons] of volumes.entries()) {
   for (const l of lessons) {
     for (const w of l.vocab) {
       if (!w.zh || dict[w.zh]) continue;
-      dict[w.zh] = { p: w.pinyin, pos: w.pos, ko: w.ko, h: w.hanjaNote, ex: w.exZh ? [w.exZh, w.exPinyin ?? '', w.exKo ?? ''] : undefined, l: l.id };
+      dict[w.zh] = { p: w.pinyin, pos: w.pos, ko: w.ko, h: w.hanjaNote, l: l.id };
     }
   }
   for (const l of lessons) for (const g of l.related) for (const r of g.rows) {
-    if (r.zh && r.zh.length <= 8 && !dict[r.zh]) dict[r.zh] = { p: r.pinyin, ko: r.ko, l: l.id };
+    if (r.zh && r.zh.length <= 8 && !isSentenceLike(r.zh, r.pinyin) && !dict[r.zh]) dict[r.zh] = { p: r.pinyin, ko: r.ko, l: l.id };
   }
   // 문장(본문·회화)에 등장하는 단어도 사전에 추가 (ko-meanings.json의 뜻 보강)
   for (const l of lessons) {
@@ -253,66 +290,28 @@ for (const [index, lessons] of volumes.entries()) {
   for (const l of lessons) meta.push({ id: l.id, vol: l.vol, no: l.no, level: l.level, titleZh: l.titleZh, titlePinyin: l.titlePinyin, titleKo: l.titleKo });
   console.log(`vol${vol}: ${lessons.length} lessons`);
 }
+// 공통 사전 md 병합 (Doc/Dictionary/dict-*.md): 표제어·읽기·뜻·한자 풀이를 보강/추가한다.
+const mdDict = parseDictMd();
+let mdAdded = 0, mdEnriched = 0;
+for (const [word, e] of Object.entries(mdDict)) {
+  const cur = dict[word];
+  if (!cur) {
+    dict[word] = { p: e.p, ko: e.senses[0] ?? '', h: e.h, senses: e.senses.length ? e.senses : undefined, l: '', readingKind: READING_KIND };
+    mdAdded++;
+    continue;
+  }
+  let changed = false;
+  // md가 표제어·읽기의 원본이다. md 읽기를 그대로 사전에 반영한다.
+  if (e.p && cur.p !== e.p) { cur.p = e.p; changed = true; }
+  if (!cur.h && e.h) { cur.h = e.h; changed = true; }
+  if (!cur.ko && e.senses[0]) { cur.ko = e.senses[0]; changed = true; }
+  if (!cur.senses && e.senses.length) { cur.senses = e.senses; changed = true; }
+  if (changed) mdEnriched++;
+}
+console.log(`dict md: added ${mdAdded}, enriched ${mdEnriched}`);
 // 다의어 senses 병합
 for (const [w, senses] of Object.entries(sensesData)) {
   if (dict[w]) dict[w].senses = senses;
-}
-// 승인된 예문 병합 (Doc/Dictionary/approved-examples.json)
-// 단어 단위 예문만 반영한다. 기존 예문은 보존하고, 값이 다르면 충돌로 보고 건너뛴다.
-const approvedExamplesPath = join(ROOT, 'Doc', 'Dictionary', 'approved-examples.json');
-if (existsSync(approvedExamplesPath)) {
-  const approvedData = JSON.parse(readFileSync(approvedExamplesPath, 'utf8')) as {
-    entries?: Record<string, {
-      ex?: unknown;
-      aiDraft?: unknown;
-      approvalType?: unknown;
-      languageExpertVerified?: unknown;
-      headwordNormalization?: { from?: unknown; to?: unknown };
-    }>;
-  };
-  const stats = { applied: 0, preserved: 0, conflict: 0, missing: 0, invalid: 0, normalized: 0 };
-  for (const [word, record] of Object.entries(approvedData.entries ?? {})) {
-    const ex = record.ex;
-    if (!Array.isArray(ex) || ex.length !== 3 || typeof ex[0] !== 'string' || !ex[0].trim()) {
-      stats.invalid++;
-      continue;
-    }
-    let entry = dict[word];
-    // 표제어 정규화: 문장형 표제어의 끝 문장부호만 제거한 키로 사전 항목을 옮긴다.
-    if (!entry) {
-      const from = record.headwordNormalization && typeof record.headwordNormalization.from === 'string'
-        ? record.headwordNormalization.from
-        : '';
-      if (from && from !== word && /[。！？]$/.test(from) && dict[from] && !dict[word]) {
-        entry = dict[from];
-        delete dict[from];
-        dict[word] = entry;
-        stats.normalized++;
-      }
-    }
-    if (!entry) {
-      stats.missing++;
-      continue;
-    }
-    const next: [string, string, string] = [
-      ex[0],
-      typeof ex[1] === 'string' ? ex[1] : '',
-      typeof ex[2] === 'string' ? ex[2] : '',
-    ];
-    if (entry.ex) {
-      if (entry.ex[0] === next[0] && entry.ex[1] === next[1] && entry.ex[2] === next[2]) stats.preserved++;
-      else stats.conflict++;
-      continue;
-    }
-    entry.ex = next;
-    if (record.aiDraft === true) {
-      entry.aiDraft = true;
-      entry.approvalType = typeof record.approvalType === 'string' ? record.approvalType : 'ai_draft';
-      entry.languageExpertVerified = record.languageExpertVerified === true;
-    }
-    stats.applied++;
-  }
-  console.log(`approved examples: applied ${stats.applied}, preserved ${stats.preserved}, conflict ${stats.conflict}, missing ${stats.missing}, invalid ${stats.invalid}, normalized ${stats.normalized}`);
 }
 writeFileSync(join(OUT, 'word-dict.json'), JSON.stringify(dict));
 console.log(`dict: ${Object.keys(dict).length}`);
