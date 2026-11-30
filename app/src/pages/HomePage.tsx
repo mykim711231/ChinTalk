@@ -9,6 +9,7 @@ import { useSettingsStore } from '../stores/useSettingsStore';
 import type { LessonMeta } from '../types/lesson';
 import Icon from '../components/Icon';
 import InviteQrModal from '../components/InviteQrModal';
+import VoiceSetupBanner from '../components/VoiceSetupBanner';
 import { isBasicMode } from '../lib/compatibility';
 import { dueCards, useReviewStore } from '../stores/useReviewStore';
 
@@ -53,7 +54,7 @@ export default function HomePage() {
 
   return (
     <main className="p-4 space-y-4">
-      {inApp.kind && (
+      <VoiceSetupBanner locale="zh-CN" languageLabel="중국어" settingsTo="/settings" />      {inApp.kind && (
         <div role="alert" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm space-y-2">
           <p className="font-bold inline-flex items-center gap-1.5"><Icon name="alert" size={16} /> {inApp.label} 안의 브라우저로 열렸어요</p>
           <p className="text-slate-700">음성 재생과 설치가 제한될 수 있어요. 주소를 복사해 Chrome 또는 Safari에서 열어 주세요.</p>
