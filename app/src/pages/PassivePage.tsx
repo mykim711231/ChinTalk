@@ -3,13 +3,11 @@ import { onPlaybackExit, playbackDelay } from '../lib/playbackLifecycle';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadLesson } from '../lib/contentLoader';
 import { playPassive, stopPassive } from '../lib/tts';
-import { isUnlocked, useProgressStore } from '../stores/useProgressStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
 import LessonRange from '../components/LessonRange';
 import { useLessonRange } from '../hooks/useLessonRange';
-import type { LessonMeta } from '../types/lesson';
 import { studyLines, studySourceLabel, studyTargetText } from '../lib/studyContent';
 import { useStudySource } from '../hooks/useStudySource';
 import StudySourceSelector from '../components/StudySourceSelector';
@@ -21,22 +19,15 @@ const MODES: { v: Mode; l: string; icon: string }[] = [
   { v: 'all', l: '순차', icon: 'arrowRight' },
   { v: 'shuffle', l: '랜덤', icon: 'shuffle' },
 ];
-const btn = 'inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white text-sm font-semibold px-3 py-2 disabled:opacity-40';
 const btnBrand = 'inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-4 py-2 disabled:opacity-40';
 
-/** 해금한 과의 본문·회화를 선택한 음성 방식으로 반복 재생한다. */
+/** 선택한 범위의 본문·회화를 선택한 음성 방식으로 반복 재생한다. */
 export default function PassivePage() {
   const basic = isBasicMode();
   const { source, setSource } = useStudySource();
   const [params] = useSearchParams();
   const requestedId = params.get('id');
-  const mastered = useProgressStore((s) => s.mastered);
-  const dailyDone = useProgressStore((s) => s.dailyDone);
-  const available = useCallback(
-    (lesson: LessonMeta) => basic || isUnlocked({ mastered, dailyDone }, lesson.id),
-    [basic, mastered, dailyDone],
-  );
-  const range = useLessonRange(requestedId, 'all', available);
+  const range = useLessonRange(requestedId, 'all');
   const rate = useSettingsStore((s) => s.ttsRate);
   const [mode, setMode] = useState<Mode>('all');
   const [cur, setCur] = useState<string | null>(requestedId);
@@ -181,19 +172,13 @@ export default function PassivePage() {
       <h1 className="text-xl font-bold inline-flex items-center gap-2"><Icon name="headphones" size={22} className="text-brand" /> 편하게 듣기</h1>
       <StudySourceSelector value={source} onChange={(value) => { resetPlayback(); setSource(value); }} />
       <p className="text-sm text-brand">재생 대상: {studyTargetText(source)}</p>
-      <p className="text-sm text-slate-600">{basic ? '모든 과의 본문·회화를 바로 듣고 반복할 수 있어요. 화면을 켜 둔 상태에서 사용해 주세요.' : <>심화 학습이나 데일리로 <b>익숙해진 과</b>를 반복해서 들어요. 화면을 켜 둔 상태에서 사용해 주세요.</>}</p>
-      {!basic && <p className="text-xs text-slate-500">해금 방법: <b>학습</b> 메뉴에서 한 과의 <b>심화 학습</b>을 마치거나 <b>10분 데일리</b> 6단계를 끝내면 그 과가 자동으로 추가돼요.</p>}
+      <p className="text-sm text-slate-600">모든 과의 본문·회화를 바로 듣고 반복할 수 있어요. 화면을 켜 둔 상태에서 사용해 주세요.</p>
 
       {range.loading && <p role="status" className="text-sm text-slate-500">교재 목록을 불러오는 중이에요.</p>}
       {range.failed && <p role="status" className="text-sm text-slate-600">교재 목록을 불러오지 못했어요.</p>}
       {showEmpty && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center space-y-3">
-          <Icon name="lock" size={32} className="mx-auto text-slate-400" />
-          <p className="text-sm">아직 해금된 음원이 없어요. 한 과의 <b>심화 학습</b>이나 <b>10분 데일리</b>를 마치면 여기에 나타나요.</p>
-          <div className="flex justify-center gap-2">
-            <Link to={`/daily?source=${source}`} className={btnBrand}><Icon name="timer" size={14} /> 10분 데일리</Link>
-            <Link to="/study" className={btn}>학습 메뉴</Link>
-          </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center">
+          <p className="text-sm text-slate-600">과 목록이 비어 있어요. 잠시 후 다시 시도해 주세요.</p>
         </div>
       )}
       {range.lessons.length > 0 && <LessonRange lessons={range.lessons} selected={range.selected} onChange={changeRange} />}
