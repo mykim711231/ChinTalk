@@ -19,7 +19,7 @@ import Icon from '../components/Icon';
 import { isBasicMode } from '../lib/compatibility';
 import { openInChromeUrl } from '../lib/inapp';
 import { isIOS } from '../lib/inapp';
-import { cleanVoices, findVoice, recommendVoices, voiceLabel, watchVoices } from '../lib/voiceList';
+import { cleanVoices, findVoice, voiceLabel, watchVoices } from '../lib/voiceList';
 import VoiceSetupCard from '../components/VoiceSetupCard';
 
 const pill = 'inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white text-sm font-semibold px-3 py-2';
@@ -74,18 +74,12 @@ export default function SettingsPage() {
   const timer = useRef<number | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [deviceVoices, setDeviceVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [showAllVoices, setShowAllVoices] = useState(false);
-  const [showAllKo, setShowAllKo] = useState(false);
-  const voices = recommendVoices(deviceVoices, 'zh-CN');
-  const allVoices = cleanVoices(deviceVoices, 'zh-CN');
-  const koVoices = recommendVoices(deviceVoices, 'ko-KR');
-  const allKoVoices = cleanVoices(deviceVoices, 'ko-KR');
-  const savedZhVoice = findVoice(allVoices, s.ttsVoiceUri);
-  const savedKoVoice = findVoice(allKoVoices, s.koVoiceUri);
+  const voices = cleanVoices(deviceVoices, 'zh-CN');
+  const koVoices = cleanVoices(deviceVoices, 'ko-KR');
+  const savedZhVoice = findVoice(voices, s.ttsVoiceUri);
+  const savedKoVoice = findVoice(koVoices, s.koVoiceUri);
   const savedZhMissing = !!s.ttsVoiceUri && !savedZhVoice;
   const savedKoMissing = !!s.koVoiceUri && !savedKoVoice;
-  const savedZhExtra = !!savedZhVoice && !voices.some((v) => v.voiceURI === savedZhVoice.voiceURI);
-  const savedKoExtra = !!savedKoVoice && !koVoices.some((v) => v.voiceURI === savedKoVoice.voiceURI);
   const refreshVoices = () => setDeviceVoices(window.speechSynthesis.getVoices());
   const externalUrl = openInChromeUrl(window.location.href);
   useEffect(() => {
@@ -264,24 +258,13 @@ export default function SettingsPage() {
             <select aria-label="중국어 음성 선택" value={s.ttsVoiceUri ?? ''} disabled={s.voiceMode !== 'device'}
               onChange={(e) => { stopSpeak(); s.setTtsVoiceUri(e.target.value || null); }}
               className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm disabled:opacity-40 sm:max-w-64">
-              <option value="">자동 (추천 음성)</option>
+              <option value="">자동</option>
               {savedZhMissing && <option value={s.ttsVoiceUri ?? ''}>선택한 음성(기기에서 감지 안 됨)</option>}
-              {savedZhExtra && savedZhVoice && <option value={savedZhVoice.voiceURI}>{voiceLabel(savedZhVoice)} · 현재 선택</option>}
-              <optgroup label="추천 음성">
-                {voices.map((v) => <option key={`rec-${v.voiceURI}`} value={v.voiceURI}>{voiceLabel(v)}</option>)}
-              </optgroup>
-              {showAllVoices && (
-                <optgroup label="전체 음성">
-                  {allVoices.map((v) => <option key={`all-${v.voiceURI}`} value={v.voiceURI}>{voiceLabel(v)}</option>)}
-                </optgroup>
-              )}
+              {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{voiceLabel(v)}</option>)}
             </select>
-            <button type="button" onClick={() => setShowAllVoices((v) => !v)} className="text-xs font-semibold text-brand underline">
-              {showAllVoices ? '추천 음성만 보기' : '전체 음성 보기'}
-            </button>
           </Row>
         </Card>
-        <div className="mt-2"><VoiceSetupCard voices={allVoices} locale="zh-CN" languageLabel="중국어" externalUrl={externalUrl} onRefresh={refreshVoices} /></div>
+        <div className="mt-2"><VoiceSetupCard voices={voices} locale="zh-CN" languageLabel="중국어" externalUrl={externalUrl} onRefresh={refreshVoices} /></div>
       </section>
 
       <VoiceHelp externalUrl={externalUrl} />
@@ -303,21 +286,10 @@ export default function SettingsPage() {
             <select aria-label="한국어 음성 선택" value={s.koVoiceUri ?? ''}
               onChange={(event) => { stopSpeak(); s.setKoVoiceUri(event.target.value || null); }}
               className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-64">
-              <option value="">자동 (추천 음성)</option>
+              <option value="">자동</option>
               {savedKoMissing && <option value={s.koVoiceUri ?? ''}>선택한 음성(기기에서 감지 안 됨)</option>}
-              {savedKoExtra && savedKoVoice && <option value={savedKoVoice.voiceURI}>{voiceLabel(savedKoVoice)} · 현재 선택</option>}
-              <optgroup label="추천 음성">
-                {koVoices.map((voice) => <option key={`rec-${voice.voiceURI}`} value={voice.voiceURI}>{voiceLabel(voice)}</option>)}
-              </optgroup>
-              {showAllKo && (
-                <optgroup label="전체 음성">
-                  {allKoVoices.map((voice) => <option key={`all-${voice.voiceURI}`} value={voice.voiceURI}>{voiceLabel(voice)}</option>)}
-                </optgroup>
-              )}
+              {koVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voiceLabel(voice)}</option>)}
             </select>
-            <button type="button" onClick={() => setShowAllKo((v) => !v)} className="text-xs font-semibold text-brand underline">
-              {showAllKo ? '추천 음성만 보기' : '전체 음성 보기'}
-            </button>
           </Row>
           <Row label="음성 미리 듣기">
             <button type="button" className={pill} onClick={() => void speakKorean('안녕하세요. 오늘도 중국어를 배워 봅시다.', s.koRate)}>
@@ -325,7 +297,7 @@ export default function SettingsPage() {
             </button>
           </Row>
         </Card>
-        <div className="mt-2"><VoiceSetupCard voices={allKoVoices} locale="ko-KR" languageLabel="한국어" externalUrl={externalUrl} onRefresh={refreshVoices} /></div>
+        <div className="mt-2"><VoiceSetupCard voices={koVoices} locale="ko-KR" languageLabel="한국어" externalUrl={externalUrl} onRefresh={refreshVoices} /></div>
       </section>
 
       <section>
