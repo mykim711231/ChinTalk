@@ -45,6 +45,8 @@ type S = {
   setKoRate: (v: number) => void;
   setKoVoiceUri: (v: string | null) => void;
   setKoOrder: (v: 'after' | 'before') => void;
+  flashcardAutoPlay: boolean;
+  setFlashcardAutoPlay: (v: boolean) => void;
   /** 설치 안내 "다시 보지 않기"/닫은 시각(ms), 7일 후 재표시 */
   installDismissedAt: number;
   setOnboarded: (v: boolean) => void;
@@ -94,6 +96,8 @@ export const useSettingsStore = create<S>()(
       setKoRate: (koRate) => set({ koRate }),
       setKoVoiceUri: (koVoiceUri) => set({ koVoiceUri }),
       setKoOrder: (koOrder) => set({ koOrder }),
+      flashcardAutoPlay: true,
+      setFlashcardAutoPlay: (flashcardAutoPlay) => set({ flashcardAutoPlay }),
       installDismissedAt: 0,
       setOnboarded: (onboarded) => set({ onboarded }),
       dismissInstall: () => set({ installDismissedAt: Date.now() }),

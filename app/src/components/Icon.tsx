@@ -1,5 +1,6 @@
 // 단색(currentColor) 라인 아이콘 — 이모지 대신 사용 (비즈니스 톤)
 const PATHS: Record<string, string> = {
+  book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
   speaker: 'M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13',
   home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
   map: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',

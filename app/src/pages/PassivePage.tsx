@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { onPlaybackExit, playbackDelay } from '../lib/playbackLifecycle';
-import { Link } from 'react-router-dom';
-import { loadLesson, loadMeta } from '../lib/contentLoader';
+import { Link, useSearchParams } from 'react-router-dom';
+import { loadLesson } from '../lib/contentLoader';
 import { playPassive, stopPassive } from '../lib/tts';
 import { isUnlocked, useProgressStore } from '../stores/useProgressStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
+import LessonRange from '../components/LessonRange';
+import { useLessonRange } from '../hooks/useLessonRange';
 import type { LessonMeta } from '../types/lesson';
 import { studyLines, studySourceLabel, studyTargetText } from '../lib/studyContent';
 import { useStudySource } from '../hooks/useStudySource';
@@ -26,36 +28,28 @@ const btnBrand = 'inline-flex items-center gap-1.5 rounded-full bg-brand text-wh
 export default function PassivePage() {
   const basic = isBasicMode();
   const { source, setSource } = useStudySource();
-  const [meta, setMeta] = useState<LessonMeta[]>([]);
-  const prog = useProgressStore();
+  const [params] = useSearchParams();
+  const requestedId = params.get('id');
+  const mastered = useProgressStore((s) => s.mastered);
+  const dailyDone = useProgressStore((s) => s.dailyDone);
+  const available = useCallback(
+    (lesson: LessonMeta) => basic || isUnlocked({ mastered, dailyDone }, lesson.id),
+    [basic, mastered, dailyDone],
+  );
+  const range = useLessonRange(requestedId, 'all', available);
   const rate = useSettingsStore((s) => s.ttsRate);
   const [mode, setMode] = useState<Mode>('all');
-  const [cur, setCur] = useState<string | null>(null);
+  const [cur, setCur] = useState<string | null>(requestedId);
+  const currentId = cur && range.selected.has(cur) ? cur : range.scope[0]?.id ?? '';
   const [playing, setPlaying] = useState(false);
   const [note, setNote] = useState<string | null>(null);
-  const [vol, setVol] = useState<number | null>(null);
   const session = useRef<AbortController | null>(null);
   const checkpoint = useRef<{ id: string; selection: string; index: number } | null>(null);
   const [paused, setPaused] = useState(false);
+  const listRef = useRef(range.scope);
+  listRef.current = range.scope;
   const modeRef = useRef(mode);
   modeRef.current = mode;
-
-  useEffect(() => { void loadMeta().then(setMeta); }, []);
-  // 기본 모드는 고급 학습을 완료할 수 없으므로 전체 교재를 바로 들을 수 있게 한다.
-  const unlocked = basic ? meta : meta.filter((m) => isUnlocked(prog, m.id));
-  const listRef = useRef(unlocked);
-  listRef.current = unlocked;
-
-  const vols = [...new Set(meta.map((m) => m.vol))].sort((a, b) => a - b);
-  const shownVol = vol ?? (unlocked[0]?.vol ?? 1);
-  // 재생이 다른 vol 로 넘어가면 그 vol 을 펼치고 현재 카드로 스크롤
-  useEffect(() => {
-    const m = meta.find((x) => x.id === cur);
-    if (m) setVol(m.vol);
-  }, [cur, meta]);
-  useEffect(() => {
-    if (cur) document.getElementById('passive-' + cur)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }, [cur, vol]);
 
   const stop = useCallback(() => {
     session.current?.abort(); session.current = null;
@@ -64,6 +58,26 @@ export default function PassivePage() {
     if (!basic && 'mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
   }, [basic]);
 
+  useEffect(() => {
+    stop();
+    checkpoint.current = null;
+    setPaused(false);
+    setNote(null);
+    setCur(requestedId);
+  }, [requestedId, stop]);
+
+  const resetPlayback = () => {
+    stop();
+    checkpoint.current = null;
+    setPaused(false);
+    setNote(null);
+  };
+
+  const changeRange = (next: ReadonlySet<string>) => {
+    resetPlayback();
+    range.setSelected(next);
+  };
+
   useEffect(() => onPlaybackExit(() => {
     if (!session.current) return;
     stop();
@@ -71,7 +85,7 @@ export default function PassivePage() {
   }), [stop]);
 
   const playFrom = useCallback(async (startId: string, resume = false) => {
-    if (document.hidden || !startId) return;
+    if (document.hidden || !listRef.current.some(({ id }) => id === startId)) return;
     session.current?.abort();
     const controller = new AbortController();
     session.current = controller;
@@ -126,9 +140,12 @@ export default function PassivePage() {
       const list = listRef.current;
       checkpoint.current = null;
       const mo = modeRef.current;
-      if (mo === 'one' && played) id = id;
+      if (mo === 'one') { if (!played) id = null; }
       else if (!list.length) id = null;
-      else if (mo === 'shuffle') id = list[Math.floor(Math.random() * list.length)].id;
+      else if (mo === 'shuffle' && list.length > 1) {
+        const other = list.filter((lesson) => lesson.id !== id);
+        id = other[Math.floor(Math.random() * other.length)].id;
+      }
       else id = list[(list.findIndex((x) => x.id === id) + 1) % list.length].id;
       if (emptyLessons >= list.length) break; // 선택한 대상이 없는 과만 있을 때 무한 반복하지 않는다.
     }
@@ -150,82 +167,71 @@ export default function PassivePage() {
       void playFrom(list[(i + d + list.length) % list.length].id);
     };
     ms.setActionHandler('pause', stop);
-    ms.setActionHandler('play', () => { if (cur) void playFrom(cur, true); });
+    ms.setActionHandler('play', () => { if (currentId) void playFrom(currentId, true); });
     ms.setActionHandler('nexttrack', () => step(1));
     ms.setActionHandler('previoustrack', () => step(-1));
     return () => { (['pause', 'play', 'nexttrack', 'previoustrack'] as const).forEach((a) => ms.setActionHandler(a, null)); };
-  }, [cur, playFrom, stop, basic]);
+  }, [cur, currentId, playFrom, stop, basic]);
 
   useEffect(() => () => { session.current?.abort(); session.current = null; stopPassive(); }, []);
 
-  const total = meta.length;
+  const showEmpty = !range.loading && !range.failed && range.lessons.length === 0;
   return (
     <main className="p-4 pb-28 space-y-4">
       <h1 className="text-xl font-bold inline-flex items-center gap-2"><Icon name="headphones" size={22} className="text-brand" /> 편하게 듣기</h1>
-      <StudySourceSelector value={source} onChange={(value) => { stop(); setNote(null); setSource(value); }} />
+      <StudySourceSelector value={source} onChange={(value) => { resetPlayback(); setSource(value); }} />
       <p className="text-sm text-brand">재생 대상: {studyTargetText(source)}</p>
       <p className="text-sm text-slate-600">{basic ? '모든 과의 본문·회화를 바로 듣고 반복할 수 있어요. 화면을 켜 둔 상태에서 사용해 주세요.' : <>심화 학습이나 데일리로 <b>익숙해진 과</b>를 반복해서 들어요. 화면을 켜 둔 상태에서 사용해 주세요.</>}</p>
       {!basic && <p className="text-xs text-slate-500">해금 방법: <b>학습</b> 메뉴에서 한 과의 <b>심화 학습</b>을 마치거나 <b>10분 데일리</b> 6단계를 끝내면 그 과가 자동으로 추가돼요.</p>}
 
-      {unlocked.length === 0 ? (
+      {range.loading && <p role="status" className="text-sm text-slate-500">교재 목록을 불러오는 중이에요.</p>}
+      {range.failed && <p role="status" className="text-sm text-slate-600">교재 목록을 불러오지 못했어요.</p>}
+      {showEmpty && (
         <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center space-y-3">
           <Icon name="lock" size={32} className="mx-auto text-slate-400" />
-          <p className="text-sm">{basic ? '교재 목록을 불러오는 중이에요.' : <>아직 해금된 음원이 없어요. 한 과의 <b>심화 학습</b>이나 <b>10분 데일리</b>를 마치면 여기에 나타나요.</>}</p>
+          <p className="text-sm">아직 해금된 음원이 없어요. 한 과의 <b>심화 학습</b>이나 <b>10분 데일리</b>를 마치면 여기에 나타나요.</p>
           <div className="flex justify-center gap-2">
-            {!basic && <Link to={`/daily?source=${source}`} className={btnBrand}><Icon name="timer" size={14} /> 10분 데일리</Link>}
+            <Link to={`/daily?source=${source}`} className={btnBrand}><Icon name="timer" size={14} /> 10분 데일리</Link>
             <Link to="/study" className={btn}>학습 메뉴</Link>
           </div>
         </div>
-      ) : (
+      )}
+      {range.lessons.length > 0 && <LessonRange lessons={range.lessons} selected={range.selected} onChange={changeRange} />}
+      {range.lessons.length > 0 && (
         <>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="반복 모드">
-            {MODES.map((m) => (
-              <button
-                key={m.v} type="button" role="radio" aria-checked={mode === m.v} onClick={() => setMode(m.v)}
-                className={`inline-flex items-center gap-1.5 rounded-full border text-sm px-3 py-1.5 ${mode === m.v ? 'bg-brand text-white border-brand' : 'bg-white border-slate-300'}`}
-              ><Icon name={m.icon} size={14} /> {m.l}</button>
+            {MODES.map((entry) => (
+              <button key={entry.v} type="button" role="radio" aria-checked={mode === entry.v} onClick={() => setMode(entry.v)}
+                className={'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm ' + (mode === entry.v ? 'border-brand bg-brand text-white' : 'border-slate-300 bg-white')}>
+                <Icon name={entry.icon} size={14} /> {entry.l}
+              </button>
             ))}
           </div>
-          <div className="flex gap-2 items-center">
+          {range.scope.length > 0 && (
+            <label className="block text-sm font-semibold">
+              재생할 과
+              <select aria-label="재생할 과" value={currentId} onChange={(event) => { resetPlayback(); setCur(event.target.value); }}
+                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-normal">
+                {range.scope.map((lesson) => (
+                  <option key={lesson.id} value={lesson.id}>{lesson.vol}권 {lesson.no}과 · {lesson.titleKo}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          <div className="flex items-center gap-2">
             {playing ? (
               <button type="button" className={btnBrand} onClick={stop}><Icon name="pause" size={16} /> 멈춤</button>
             ) : (
-              <button type="button" className={btnBrand} onClick={() => void playFrom(cur && unlocked.some((u) => u.id === cur) ? cur : unlocked[0].id, true)}>
+              <button type="button" className={btnBrand} disabled={!currentId} onClick={() => void playFrom(currentId, true)}>
                 <Icon name="play" size={16} /> {paused ? '이어서 듣기' : '재생'}
               </button>
             )}
-            <span className="text-xs text-slate-500">{basic ? '바로 듣기' : '해금'} {unlocked.length}/{total}과</span>
+            {!currentId && <span role="status" className="text-xs text-slate-500">재생할 과를 선택해 주세요.</span>}
           </div>
           {note && <p role="status" className="text-xs text-amber-800">{note}</p>}
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="권 선택">
-            {vols.map((v) => {
-              const n = unlocked.filter((u) => u.vol === v).length;
-              return (
-                <button
-                  key={v} type="button" role="tab" aria-selected={shownVol === v} disabled={!n} onClick={() => setVol(v)}
-                  className={`rounded-full border text-sm px-3 py-1.5 disabled:opacity-40 ${shownVol === v ? 'bg-brand text-white border-brand' : 'bg-white border-slate-300'}`}
-                >Vol.{v} <span className="text-xs opacity-80">{n}</span></button>
-              );
-            })}
-          </div>
-          <ul className="space-y-2">
-            {unlocked.filter((m) => m.vol === shownVol).map((m) => (
-              <li key={m.id} id={'passive-' + m.id}>
-                <button
-                  type="button" onClick={() => void playFrom(m.id)} aria-current={cur === m.id && playing}
-                  className={`w-full text-left rounded-xl border p-3 flex items-center gap-3 ${cur === m.id ? 'border-brand bg-brand-50' : 'border-slate-200 bg-white'}`}
-                >
-                  <Icon name={cur === m.id && playing ? 'speaker' : 'play'} size={18} className="text-brand flex-none" />
-                  <span className="min-w-0">
-                    <span className="block font-semibold truncate">Vol.{m.vol} · {m.no}. {m.titleZh}</span>
-                    <span className="block text-xs text-slate-500 truncate">{m.titlePinyin} · {m.titleKo}</span>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
         </>
       )}
+      {!showEmpty && <Link to="/study" className="block text-center text-sm text-slate-500 underline">학습 메뉴</Link>}
     </main>
   );
 }
