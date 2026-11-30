@@ -3,7 +3,7 @@ import { onPlaybackExit, playbackDelay } from '../lib/playbackLifecycle';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadLesson, loadMeta } from '../lib/contentLoader';
 import { recommendLesson } from '../lib/recommend';
-import { speakAsync, speakKoIfOn, stopSpeak } from '../lib/tts';
+import { speakAsync, speakKorean, stopSpeak } from '../lib/tts';
 import { calcStreak, useProgressStore } from '../stores/useProgressStore';
 import { useHighlightStore } from '../stores/useHighlightStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
@@ -99,13 +99,26 @@ export default function DailyPage() {
         const i = cursor.current % lines.length;
         setVIdx(i);
         const verse = lines[i].verse;
+        const koText = useSettingsStore.getState().koVoice && stepRef.current !== 4 ? verse.ko : '';
+        const koFirst = !!koText && useSettingsStore.getState().koOrder === 'before';
+        if (koFirst) {
+          await speakKorean(koText);
+          if (signal.aborted) break;
+          await playbackDelay(250, signal);
+          if (signal.aborted) break;
+          if (useOfflineStore.getState().playbackError) { setState('paused'); break; }
+        }
         const startedAt = Date.now();
         await speakAsync(verse.zh);
         const spent = Date.now() - startedAt; // 재생에 걸린 시간 = 문장 길이·재생 속도 반영
         if (signal.aborted) break;
         if (useOfflineStore.getState().playbackError) { setState('paused'); break; }
-        if (stepRef.current !== 4) { await playbackDelay(250, signal); if (!signal.aborted) await speakKoIfOn(verse.ko); }
-        if (signal.aborted) break;
+        if (koText && !koFirst) {
+          await playbackDelay(250, signal);
+          if (signal.aborted) break;
+          await speakKorean(koText);
+          if (signal.aborted) break;
+        }
         await playbackDelay(stepRef.current === 4 ? Math.min(8000, Math.max(1500, spent + 500)) / Math.min(speed, 4) : 600, signal); // 쉐도잉: 방금 들은 만큼 쉬며 따라 말하기
         if (signal.aborted) break;
         cursor.current = (i + 1) % lines.length;

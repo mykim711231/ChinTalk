@@ -100,14 +100,22 @@ export default function PassivePage() {
         const { verse: v } = lines[index];
         checkpoint.current = { id, selection: source, index };
         if (signal.aborted) return;
+        const { koVoice, koRate, koOrder } = useSettingsStore.getState();
+        const koText = koVoice ? v.ko : '';
+        const koFirst = !!koText && koOrder === 'before';
+        if (koFirst) {
+          await playbackDelay(300, signal);
+          if (signal.aborted) return;
+          await playPassive(koText, koRate, 'ko');
+          if (signal.aborted) return;
+        }
         if (await playPassive(v.zh, rate)) played++;
         if (signal.aborted) return;
         if (useOfflineStore.getState().playbackError) { stop(); return; }
-        const { koVoice, koRate } = useSettingsStore.getState();
-        if (koVoice) {
+        if (koText && !koFirst) {
           await playbackDelay(300, signal);
           if (signal.aborted) return;
-          await playPassive(v.ko, koRate, 'ko');
+          await playPassive(koText, koRate, 'ko');
           if (signal.aborted) return;
         }
         await playbackDelay(700, signal);
