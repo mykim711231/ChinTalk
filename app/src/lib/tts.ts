@@ -52,12 +52,8 @@ function speakFallback(text: string, rate: number, done?: () => void, lang = 'zh
     return done?.();
   }
   const voice = pickVoice(window.speechSynthesis.getVoices(), lang, voiceUri) ?? undefined;
-  if (!navigator.onLine && !voice) {
-    useOfflineStore.setState({ playbackError: '오프라인 기기 음성이 없어요. 스마트폰에 해당 언어의 음성팩을 설치하거나 저장한 녹음 음성을 선택해 주세요.' });
-    return done?.();
-  }
   const u = new SpeechSynthesisUtterance(lang.startsWith('zh') ? zhSpeech(text) : text);
-  u.lang = lang;
+  u.lang = voice ? voice.lang.replace('_', '-') : lang;
   if (voice) u.voice = voice;
   u.rate = rate;
   u.volume = useSettingsStore.getState().ttsVolume;
