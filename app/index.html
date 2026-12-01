@@ -7,9 +7,28 @@
     <link rel="icon" href="/ChinTalk/icons/icon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/ChinTalk/icons/icon-192.png" />
     <title>ChinTalk</title>
+    <link rel="preload" href="%BASE_URL%data/lessons-meta.json" as="fetch" crossorigin />
+    <style>
+      html, body { margin: 0; background: #fff; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; -webkit-font-smoothing: antialiased; }
+      #root { min-height: 100dvh; }
+      .boot-splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #fff; }
+      .boot-splash__icon { width: 72px; height: 72px; opacity: .95; }
+      .boot-splash__spinner { width: 22px; height: 22px; border: 2px solid rgba(15, 23, 42, .12); border-top-color: #0f766e; border-radius: 50%; animation: boot-spin .8s linear infinite; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @media (prefers-color-scheme: dark) {
+        html, body { background: #0f172a; color: #e2e8f0; }
+        .boot-splash { background: #0f172a; }
+        .boot-splash__spinner { border-color: rgba(226, 232, 240, .18); border-top-color: #0f766e; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-splash" aria-hidden="true">
+        <img src="%BASE_URL%icons/icon.svg" alt="" class="boot-splash__icon" />
+        <div class="boot-splash__spinner"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -25,5 +25,8 @@ createRoot(document.getElementById('root')!).render(
   </React.StrictMode>,
 );
 
-// ChinWord처럼 화면 구동과 오프라인 준비를 분리한다. 선택적 저장소 API 오류가 부팅을 막지 않게 한다.
-void Promise.resolve().then(startOfflineFeatures).catch(() => useOfflineStore.setState({ core: 'error' }));
+// 화면을 먼저 그린 뒤 유휴 시간에 오프라인 준비를 시작한다.
+const startOffline = () => void Promise.resolve().then(startOfflineFeatures).catch(() => useOfflineStore.setState({ core: 'error' }));
+const idle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+if (idle) idle(startOffline, { timeout: 2000 });
+else window.setTimeout(startOffline, 1200);
