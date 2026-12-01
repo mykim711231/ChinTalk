@@ -13,9 +13,18 @@ let preparing: Promise<void> | undefined;
 let started = false;
 let lastCheck = 0;
 let checking: Promise<void> | undefined;
+const bootAt = typeof performance === 'undefined' ? Date.now() : performance.now();
+let interacted = false;
 
 function updateAvailable(): void {
   useOfflineStore.setState((s) => ({ updateReady: true, updateState: s.updateState === 'applying' ? 'applying' : 'ready' }));
+}
+
+function autoReloadForUpdate(): void {
+  if (interacted || document.visibilityState !== 'visible') return;
+  if (useOfflineStore.getState().updateState === 'applying') return;
+  if (performance.now() - bootAt > 10_000) return;
+  window.location.reload();
 }
 
 function shouldDownloadAudio(): boolean {
@@ -192,9 +201,16 @@ export function startOfflineFeatures(): void {
   }
   void Promise.resolve().then(() => navigator.storage?.persist?.()).catch(() => false);
   let previousController = navigator.serviceWorker.controller;
+  const markInteracted = () => { interacted = true; };
+  window.addEventListener('pointerdown', markInteracted, { capture: true, once: true, passive: true });
+  window.addEventListener('touchstart', markInteracted, { capture: true, once: true, passive: true });
+  window.addEventListener('keydown', markInteracted, { capture: true, once: true });
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     const current = navigator.serviceWorker.controller;
-    if (previousController && current && current !== previousController) updateAvailable();
+    if (previousController && current && current !== previousController) {
+      updateAvailable();
+      autoReloadForUpdate();
+    }
     previousController = current;
   });
   void registerWorker();
