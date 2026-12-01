@@ -5,7 +5,7 @@ import LessonRange from '../components/LessonRange';
 import { useLessonRange } from '../hooks/useLessonRange';
 import Icon from '../components/Icon';
 import { loadVol } from '../lib/contentLoader';
-import { speakAsync, stopSpeak } from '../lib/tts';
+import { speakLine, stopSpeak } from '../lib/tts';
 import { flashcardIsDue, useFlashcardStore } from '../stores/useFlashcardStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import type { Lesson } from '../types/lesson';
@@ -114,7 +114,7 @@ export default function FlashcardsPage() {
   const showNativeFirst = direction === 'native' || (direction === 'mixed' && cursor % 2 === 0);
   const autoText = autoPlay && (showNativeFirst || revealed) ? current?.term : undefined;
   useEffect(() => {
-    const timer = autoText ? window.setTimeout(() => { if (!document.hidden) void speakAsync(autoText); }, 250) : undefined;
+    const timer = autoText ? window.setTimeout(() => { if (!document.hidden) void speakLine(autoText, current?.speaker); }, 250) : undefined;
     const release = onPlaybackExit(() => window.clearTimeout(timer));
     return () => {
       release(); window.clearTimeout(timer); stopSpeak(); };
@@ -131,7 +131,7 @@ export default function FlashcardsPage() {
     <div>
       <div className="flex items-center justify-center gap-2">
         <p lang="zh-Hans" className="font-hanzi text-xl font-semibold">{current.term}</p>
-        <button type="button" aria-label="발음 듣기" onClick={() => void speakAsync(current.term)} className="shrink-0 rounded-full p-2 text-brand">
+        <button type="button" aria-label="발음 듣기" onClick={() => void speakLine(current.term, current.speaker)} className="shrink-0 rounded-full p-2 text-brand">
           <Icon name="speaker" size={18} />
         </button>
       </div>

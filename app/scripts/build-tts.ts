@@ -3,13 +3,14 @@
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 import { existsSync, mkdirSync, writeFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { zhSpeech, collectTexts, collectKo, hashOf, koHashOf, loadLessons, readManifest, readKoManifest, MANIFEST, KO_MANIFEST as KO_MAN, TTS_DIR } from './tts-texts';
+import { zhSpeech, collectTexts, collectBTexts, collectKo, hashOf, bHashOf, koHashOf, loadLessons, readManifest, readBManifest, readKoManifest, MANIFEST, B_MANIFEST, KO_MANIFEST as KO_MAN, TTS_DIR } from './tts-texts';
 
-const KO = process.argv.includes('--lang') && process.argv[process.argv.indexOf('--lang') + 1] === 'ko';
-const VOICE = KO ? 'ko-KR-SunHiNeural' : 'zh-CN-XiaoxiaoNeural';
-const hashFn = KO ? koHashOf : hashOf;
-const collect = KO ? collectKo : collectTexts;
-const MAN_PATH = KO ? KO_MAN : MANIFEST;
+const B = process.argv.includes('--b');
+const KO = !B && process.argv.includes('--lang') && process.argv[process.argv.indexOf('--lang') + 1] === 'ko';
+const VOICE = B ? 'zh-CN-YunxiNeural' : KO ? 'ko-KR-SunHiNeural' : 'zh-CN-XiaoxiaoNeural';
+const hashFn = B ? bHashOf : KO ? koHashOf : hashOf;
+const collect = B ? collectBTexts : KO ? collectKo : collectTexts;
+const MAN_PATH = B ? B_MANIFEST : KO ? KO_MAN : MANIFEST;
 const arg = process.argv.indexOf('--vol');
 const volArg = arg >= 0 ? process.argv[arg + 1] : '1';
 const vols = volArg === 'all' ? [1, 2, 3, 4, 5, 6, 7, 8] : [parseInt(volArg, 10)];
@@ -17,7 +18,7 @@ const limitIdx = process.argv.indexOf('--limit');
 const limit = limitIdx >= 0 ? parseInt(process.argv[limitIdx + 1], 10) : Infinity;
 
 mkdirSync(TTS_DIR, { recursive: true });
-const manifest = KO ? readKoManifest() : readManifest();
+const manifest = B ? readBManifest() : KO ? readKoManifest() : readManifest();
 
 async function synth(tts: MsEdgeTTS, text: string): Promise<Buffer> {
   const { audioStream } = tts.toStream(KO ? text : zhSpeech(text));

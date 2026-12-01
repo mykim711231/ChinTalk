@@ -3,7 +3,7 @@ import { onPlaybackExit, playbackDelay } from '../lib/playbackLifecycle';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadLesson, loadMeta } from '../lib/contentLoader';
 import { recommendLesson } from '../lib/recommend';
-import { speakAsync, speakKorean, stopSpeak } from '../lib/tts';
+import { speakLine, speakKorean, stopSpeak } from '../lib/tts';
 import { calcStreak, useProgressStore } from '../stores/useProgressStore';
 import { useHighlightStore } from '../stores/useHighlightStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
@@ -109,7 +109,7 @@ export default function DailyPage() {
           if (useOfflineStore.getState().playbackError) { setState('paused'); break; }
         }
         const startedAt = Date.now();
-        await speakAsync(verse.zh);
+        await speakLine(verse.zh, lines[i].speaker);
         const spent = Date.now() - startedAt; // 재생에 걸린 시간 = 문장 길이·재생 속도 반영
         if (signal.aborted) break;
         if (useOfflineStore.getState().playbackError) { setState('paused'); break; }

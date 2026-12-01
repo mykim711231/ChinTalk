@@ -114,7 +114,7 @@ export default function PassivePage() {
           await playPassive(koText, koRate, 'ko');
           if (signal.aborted) return;
         }
-        if (await playPassive(v.zh, rate)) played++;
+        if (await playPassive(v.zh, rate, 'zh', lines[index].speaker)) played++;
         if (signal.aborted) return;
         if (useOfflineStore.getState().playbackError) { stop(); return; }
         if (koText && !koFirst) {

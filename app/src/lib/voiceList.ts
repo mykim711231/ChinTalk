@@ -53,10 +53,52 @@ export function cleanVoices(voices: SpeechSynthesisVoice[], locale: string): Spe
     });
 }
 
-/** select 옵션 라벨. 음질 점수 없이 이름·언어·온라인 여부만 보여 준다. */
+const VENDOR_PREFIX = /^(microsoft|google|samsung|apple)\s+/i;
+
+const FEMALE_NAMES = new Set([
+  'huihui', 'yaoyao', 'xiaoxiao', 'xiaoyi', 'ayumi', 'haruka', 'nanami', 'mayumi', 'tingting',
+  'meijia', 'kyoko', 'o-ren', 'samantha', 'karen', 'ava', 'allison', 'susan', 'victoria',
+  'fiona', 'tessa', 'moira', 'serena', 'yuna', 'sunhi', 'heami', 'seohyeon', 'jimin', 'zira',
+  'hazel', 'aria', 'jenny', 'emma', 'michelle', 'ana', 'ashley', 'cora', 'elizabeth', 'monica',
+  'sara', 'nancy', 'amber', 'luna', 'olivia', 'irene', 'us english', '日本語', '普通话',
+]);
+
+const MALE_NAMES = new Set([
+  'kangkang', 'yunxi', 'yunjian', 'yunyang', 'yunze', 'yunhao', 'zhiwei', 'keita', 'daichi',
+  'naoki', 'ichiro', 'takumi', 'kenji', 'alex', 'daniel', 'fred', 'aaron', 'arthur', 'gordon',
+  'lee', 'oliver', 'thomas', 'david', 'mark', 'guy', 'eric', 'christopher', 'andrew', 'brian',
+  'roger', 'steffan', 'ryan', 'tony', 'jason', 'brandon', 'jacob', 'william', 'liam', 'connor',
+  'injoon', 'gookmin', 'bongjin', 'hyunwoo',
+]);
+
+function voiceCore(name: string): string {
+  return name
+    .replace(VENDOR_PREFIX, '')
+    .split(' - ')[0]
+    .replace(/[(（].*$/, '')
+    .trim()
+    .toLowerCase();
+}
+
+const hasCoreName = (names: Set<string>, core: string): boolean =>
+  names.has(core) || names.has(core.split(/\s+/)[0] ?? '');
+
+/** 음성 이름에서 성별을 추정한다. 확실하지 않으면 null을 돌려 표기를 생략한다. */
+export function voiceGender(voice: SpeechSynthesisVoice): '남성' | '여성' | null {
+  const name = voice.name.toLowerCase();
+  if (name.includes('female')) return '여성';
+  if (/\bmale\b/.test(name)) return '남성';
+  const core = voiceCore(voice.name);
+  if (hasCoreName(FEMALE_NAMES, core)) return '여성';
+  if (hasCoreName(MALE_NAMES, core)) return '남성';
+  return null;
+}
+
+/** select 옵션 라벨. 음질 점수 없이 이름·성별·언어·온라인 여부만 보여 준다. */
 export function voiceLabel(voice: SpeechSynthesisVoice): string {
+  const gender = voiceGender(voice);
   const service = voice.localService === false ? ' · 온라인' : ' · 오프라인';
-  return `${voice.name} · ${voice.lang}${service}`;
+  return `${voice.name}${gender ? ` · ${gender}` : ''} · ${voice.lang}${service}`;
 }
 
 /**
@@ -91,6 +133,22 @@ export function pickVoice(
     if (preferred) return preferred;
   }
   return usable[0] ?? null;
+}
+
+/**
+ * A 화자 음성과 다른 음성을 고른다. B 화자 자동 배정에 쓰며,
+ * 다른 음성이 없으면 null을 돌려 호출한 쪽이 A로 폴백하게 한다.
+ */
+export function pickAlternateVoice(
+  voices: SpeechSynthesisVoice[],
+  locale: string,
+  primaryUri?: string | null,
+): SpeechSynthesisVoice | null {
+  const pool = cleanVoices(voices, locale);
+  const online = typeof navigator === 'undefined' ? true : navigator.onLine;
+  const usable = online ? pool : pool.filter((voice) => voice.localService !== false);
+  const primary = pickVoice(voices, locale, primaryUri);
+  return usable.find((voice) => voice.voiceURI !== primary?.voiceURI) ?? null;
 }
 
 /** Android Chrome first getVoices() can be empty. Poll briefly and listen for changes. */

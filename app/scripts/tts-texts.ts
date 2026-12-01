@@ -10,12 +10,15 @@ export const APP = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const DATA = join(APP, 'public', 'data');
 export const TTS_DIR = join(APP, 'public', 'tts');
 export const MANIFEST = join(DATA, 'zh-tts-manifest.json');
+export const B_MANIFEST = join(DATA, 'zh-b-tts-manifest.json');
 
 /** 정규화: 재생 시 lib/tts.ts의 normalizeTts와 반드시 동일해야 한다 */
 export const normalizeTts = (s: string) => s.replace(/\s+/g, ' ').trim();
 /** 전화번호처럼 숫자 한자가 7개 이상 이어지면 1 은 yāo(幺)로 읽는다. 합성·기기 음성 모두 동일해야 한다 */
 export const zhSpeech = (s: string) => s.replace(/[一二三四五六七八九零〇]{7,}/g, (m) => m.replace(/一/g, '幺'));
 export const hashOf = (s: string) => createHash('sha1').update(normalizeTts(s)).digest('hex').slice(0, 12);
+/** A 음원과 같은 문장이 충돌하지 않도록 B 전용 접두어를 붙인다. */
+export const bHashOf = (s: string) => createHash('sha1').update('b:' + normalizeTts(s)).digest('hex').slice(0, 12);
 
 export function loadLessons(vol: number): Lesson[] {
   return JSON.parse(readFileSync(join(DATA, `lessons-vol${vol}.json`), 'utf8'));
@@ -37,6 +40,21 @@ export function collectTexts(lessons: Lesson[]): string[] {
   return [...set];
 }
 
+/** 회화에서 A가 아닌 화자(B, C)의 대사만 모은다. */
+export function collectBTexts(lessons: Lesson[]): string[] {
+  const set = new Set<string>();
+  for (const l of lessons) {
+    for (const d of l.dialogs) {
+      for (const t of d.turns) {
+        if (t.speaker === 'A') continue;
+        const text = normalizeTts(t.verse.zh);
+        if (text) set.add(text);
+      }
+    }
+  }
+  return [...set];
+}
+
 /** 한글 음성: 괄호 보충설명은 읽지 않는다. lib/tts.ts 의 koSpeech 와 동일해야 한다 */
 export const koSpeech = (s: string) => normalizeTts(s.replace(/\([^)]*\)/g, ''));
 export const koHashOf = (s: string) => createHash('sha1').update('ko:' + koSpeech(s)).digest('hex').slice(0, 12);
@@ -53,4 +71,8 @@ export function readKoManifest(): Record<string, string> {
 
 export function readManifest(): Record<string, string> {
   return existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {};
+}
+
+export function readBManifest(): Record<string, string> {
+  return existsSync(B_MANIFEST) ? JSON.parse(readFileSync(B_MANIFEST, 'utf8')) : {};
 }

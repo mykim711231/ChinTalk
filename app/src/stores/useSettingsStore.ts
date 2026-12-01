@@ -23,9 +23,13 @@ type S = {
   blueLight: BlueLight;
   ttsRate: number;
   voiceMode: 'device' | 'recorded';
+  deviceAB: boolean;
   ttsVoiceUri: string | null;
+  ttsVoiceUriB: string | null;
   setVoiceMode: (mode: 'device' | 'recorded') => void;
+  setDeviceAB: (v: boolean) => void;
   setTtsVoiceUri: (uri: string | null) => void;
+  setTtsVoiceUriB: (uri: string | null) => void;
   level: Level;
   onboarded: boolean;
   studySource: StudySource;
@@ -77,9 +81,13 @@ export const useSettingsStore = create<S>()(
       blueLight: 0,
       ttsRate: 1,
       voiceMode: 'device',
+      deviceAB: true,
       ttsVoiceUri: null,
+      ttsVoiceUriB: null,
       setVoiceMode: (voiceMode) => set({ voiceMode }),
+      setDeviceAB: (deviceAB) => set({ deviceAB }),
       setTtsVoiceUri: (ttsVoiceUri) => set({ ttsVoiceUri }),
+      setTtsVoiceUriB: (ttsVoiceUriB) => set({ ttsVoiceUriB }),
       level: 1,
       onboarded: false,
       studySource: 'text',
@@ -113,7 +121,7 @@ export const useSettingsStore = create<S>()(
     }),
     {
       name: 'chintalk-settings',
-      version: 4,
+      version: 5,
       // 이전 단어/구/절 선택은 표시 여부만 유지한다. 나머지 사용자 설정은 보존한다.
       migrate: (old) => {
         const o = (old ?? {}) as Record<string, unknown>;
@@ -123,6 +131,8 @@ export const useSettingsStore = create<S>()(
           fontSize: rest.fontSize ?? (large ? 'lg' : 'md'),
           showMeaningUnits: typeof rest.showMeaningUnits === 'boolean' ? rest.showMeaningUnits
             : typeof breakLevel === 'number' ? breakLevel > 0 : typeof showBreaks === 'boolean' ? showBreaks : false,
+          deviceAB: rest.deviceAB ?? true,
+          ttsVoiceUriB: rest.ttsVoiceUriB ?? null,
         } as unknown as S;
       },
     },

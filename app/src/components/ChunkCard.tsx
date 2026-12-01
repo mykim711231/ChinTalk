@@ -1,4 +1,4 @@
-import { speak } from '../lib/tts';
+import { speakLine } from '../lib/tts';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useHighlightStore, type Color } from '../stores/useHighlightStore';
 import type { Verse } from '../types/lesson';
@@ -24,7 +24,7 @@ export default function ChunkCard({ verse, speaker, onBeforeSpeak, display }: { 
       <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] grid-rows-[auto_1fr] items-start gap-x-2 gap-y-1">
         <button
           aria-label="듣기"
-          onClick={() => { onBeforeSpeak?.(); void speak(verse.zh); }}
+          onClick={() => { onBeforeSpeak?.(); void speakLine(verse.zh, speaker); }}
           className="shrink-0 w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center"
         >
           <Icon name="speaker" size={18} />

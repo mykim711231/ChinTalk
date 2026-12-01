@@ -44,9 +44,10 @@ export default function LessonPage() {
     : tab === 'vocab' ? [...(lesson?.vocab ?? []), ...(lesson?.related.flatMap((g) => g.rows) ?? [])]
       .map((w): Verse => ({ zh: w.zh, pinyin: w.pinyin, ko: w.ko, chunks: [] }))
     : readItems.map((r) => r.verse);
+  const playableSpeakers = tab === 'dialog' ? lesson?.dialogs.flatMap((d) => d.turns.map((t) => t.speaker)) : undefined;
   const passList = tab === 'vocab' ? VOCAB_PASSES : tab === 'dialog' ? DIALOG_PASSES : LISTENING_PASSES;
   const passCount = passList.length;
-  const playback = useLessonPlayback(playableVerses, `${id}:${tab}`, passList);
+  const playback = useLessonPlayback(playableVerses, `${id}:${tab}`, passList, playableSpeakers);
   const { playing, pass, display, stop: stopAll } = playback;
   const { showZh, showPinyin, showKo } = display ?? settings;
   const learning = pass !== null;

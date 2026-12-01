@@ -118,6 +118,7 @@ const GUIDES: Item[] = [
         <Box>
           <p>기본값은 <b>기기 음성</b>입니다. <L to="/settings">설정 → 음성 재생 방식</L>에서 <b>녹음 음성</b>으로 바꾸면 미리 합성된 mp3를 재생합니다.</p>
         </Box>
+        <p>녹음 음성은 A Xiaoxiao(여성) / B Yunxi(남성)로 화자가 고정돼요. 기기 음성은 <b>화자 분리</b> 또는 <b>단일 음성</b>을 고를 수 있고, 분리를 고르면 B 음성은 A와 다른 음성으로 자동 배정돼요(다른 음성이 없으면 A로 재생).</p>
         <AudioTest />
         <p className="font-bold pt-1">확인 순서</p>
         <ol className="list-decimal pl-5 space-y-1.5">

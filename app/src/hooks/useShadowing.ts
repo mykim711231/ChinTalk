@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { speakAsync, stopSpeak } from '../lib/tts';
+import { speakLine, stopSpeak } from '../lib/tts';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import type { StudyLine } from '../lib/studyContent';
 
@@ -217,7 +217,7 @@ export function useShadowing(lines: StudyLine[], beforeAction: () => void) {
     const token = playToken.current;
     setPlayback({ index, mode, part: mode === 'mine' ? 'mine' : 'original' });
     if (mode !== 'mine') {
-      await speakAsync(lines[index].verse.zh);
+      await speakLine(lines[index].verse.zh, lines[index].speaker);
       if (!mounted.current || token !== playToken.current) return;
       if (useOfflineStore.getState().playbackError) { setPlayback(null); return; }
     }
