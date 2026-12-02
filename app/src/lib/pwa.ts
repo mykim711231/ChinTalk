@@ -98,8 +98,9 @@ function prepareOffline(): Promise<void> {
       }
       await migrateAudioCache();
       useOfflineStore.setState({ core: 'ready' });
-      if (shouldDownloadAudio()) void resumeOfflineDownload();
-      else useOfflineStore.setState({ audio: 'paused' });
+      // 녹음 음원 자동 다운로드는 부팅에서 분리한다(첫 사용자 상호작용 후 시작).
+      useOfflineStore.setState({ audio: navigator.onLine ? 'paused' : 'offline' });
+      if (interacted && shouldDownloadAudio()) void resumeOfflineDownload();
     } catch { useOfflineStore.setState({ core: 'error' }); }
   })().finally(() => { preparing = undefined; });
   return preparing;
@@ -201,7 +202,11 @@ export function startOfflineFeatures(): void {
   }
   void Promise.resolve().then(() => navigator.storage?.persist?.()).catch(() => false);
   let previousController = navigator.serviceWorker.controller;
-  const markInteracted = () => { interacted = true; };
+  const markInteracted = () => {
+    interacted = true;
+    // 녹음 음원 자동 다운로드는 첫 사용자 상호작용 후에 시작한다(부팅 지연 방지).
+    if (useOfflineStore.getState().core === 'ready' && shouldDownloadAudio()) void resumeOfflineDownload();
+  };
   window.addEventListener('pointerdown', markInteracted, { capture: true, once: true, passive: true });
   window.addEventListener('touchstart', markInteracted, { capture: true, once: true, passive: true });
   window.addEventListener('keydown', markInteracted, { capture: true, once: true });
