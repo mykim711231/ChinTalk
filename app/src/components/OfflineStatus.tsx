@@ -1,6 +1,5 @@
 import { useOfflineStore } from '../stores/useOfflineStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
-import { resumeOfflineDownload, retryOfflineSetup } from '../lib/pwa';
 import AppUpdate from './AppUpdate';
 
 export default function OfflineStatus({ compact = false }: { compact?: boolean }) {
@@ -31,8 +30,8 @@ export default function OfflineStatus({ compact = false }: { compact?: boolean }
       </>}
       {compact && s.updateReady && <div className="mt-2"><AppUpdate compact /></div>}
       <div className="mt-2 flex flex-wrap gap-3 text-xs text-brand">
-        {s.core === 'error' && <button type="button" onClick={() => void retryOfflineSetup()}>교재 다시 저장</button>}
-        {recorded && s.core === 'ready' && s.audio === 'error' && <button type="button" onClick={() => { setAutoDownload(true); void resumeOfflineDownload(); }}>음원 다시 받기</button>}
+        {s.core === 'error' && <button type="button" onClick={() => void import('../lib/pwa').then((m) => m.retryOfflineSetup())}>교재 다시 저장</button>}
+        {recorded && s.core === 'ready' && s.audio === 'error' && <button type="button" onClick={() => { setAutoDownload(true); void import('../lib/pwa').then((m) => m.resumeOfflineDownload()); }}>음원 다시 받기</button>}
         {recorded && s.audio === 'downloading' && <button type="button" onClick={() => setAutoDownload(false)}>저장 일시 중지</button>}
       </div>
     </div>

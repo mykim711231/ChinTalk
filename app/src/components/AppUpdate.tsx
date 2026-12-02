@@ -1,4 +1,3 @@
-import { applyAppUpdate, checkForUpdate } from '../lib/pwa';
 import { useOfflineStore } from '../stores/useOfflineStore';
 
 export default function AppUpdate({ compact = false }: { compact?: boolean }) {
@@ -20,8 +19,8 @@ export default function AppUpdate({ compact = false }: { compact?: boolean }) {
       <p role="status" className="text-sm">{message}</p>
       {updateReady && <p className="text-xs text-slate-500">완료한 학습 기록·설정·저장한 음원은 유지돼요. 진행 중인 학습과 이번 녹음은 다시 시작해야 해요.</p>}
       <div className="flex flex-wrap gap-2">
-        {!compact && <button type="button" disabled={busy || !supported} onClick={() => void checkForUpdate(true)} className="rounded-full border border-brand px-3 py-2 text-sm font-semibold text-brand disabled:opacity-40">업데이트 확인</button>}
-        {updateReady && <button type="button" disabled={updateState === 'applying'} onClick={() => void applyAppUpdate()} className="rounded-full bg-brand px-3 py-2 text-sm font-semibold text-white disabled:opacity-40">새 버전 적용·다시 열기</button>}
+        {!compact && <button type="button" disabled={busy || !supported} onClick={() => void import('../lib/pwa').then((m) => m.checkForUpdate(true))} className="rounded-full border border-brand px-3 py-2 text-sm font-semibold text-brand disabled:opacity-40">업데이트 확인</button>}
+        {updateReady && <button type="button" disabled={updateState === 'applying'} onClick={() => void import('../lib/pwa').then((m) => m.applyAppUpdate())} className="rounded-full bg-brand px-3 py-2 text-sm font-semibold text-white disabled:opacity-40">새 버전 적용·다시 열기</button>}
       </div>
     </div>
   );
