@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 type OfflineState = {
-  core: 'preparing' | 'ready' | 'error' | 'unsupported';
+  core: 'idle' | 'preparing' | 'ready' | 'error' | 'unsupported';
   audio: 'idle' | 'downloading' | 'ready' | 'paused' | 'offline' | 'error';
   done: number;
   total: number;
@@ -12,5 +12,5 @@ type OfflineState = {
 };
 
 export const useOfflineStore = create<OfflineState>(() => ({
-  core: 'preparing', audio: 'idle', done: 0, total: 0, failed: 0, updateReady: false, updateState: 'idle', playbackError: null,
+  core: 'idle', audio: 'idle', done: 0, total: 0, failed: 0, updateReady: false, updateState: 'idle', playbackError: null,
 }));

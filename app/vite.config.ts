@@ -58,7 +58,7 @@ export default defineConfig({
         // 전권 교재·사전·음원 목록은 설치와 버전 업데이트에 포함한다.
         globPatterns: ['**/*.{js,css,html,svg,webmanifest}', 'data/lessons-meta.json'],
         cleanupOutdatedCaches: true,
-        skipWaiting: true,
+        skipWaiting: false,
         clientsClaim: true,
         runtimeCaching: [
           {

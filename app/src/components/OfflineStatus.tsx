@@ -6,9 +6,10 @@ export default function OfflineStatus({ compact = false }: { compact?: boolean }
   const s = useOfflineStore();
   const { voiceMode, autoDownload, setAutoDownload } = useSettingsStore();
   const recorded = voiceMode === 'recorded';
-  if (compact && s.core === 'unsupported' && !s.playbackError) return null;
+  if (compact && (s.core === 'unsupported' || s.core === 'idle') && !s.playbackError && !s.updateReady) return null;
   if (compact && s.core === 'ready' && (!recorded || s.audio === 'ready' || !autoDownload) && !s.updateReady && !s.playbackError) return null;
-  const message = s.core === 'preparing' ? '전권 교재·단어장을 자동 저장하고 있어요.'
+  const message = s.core === 'idle' ? '교재·단어장은 처음 사용할 때 자동 저장해요.'
+    : s.core === 'preparing' ? '전권 교재·단어장을 자동 저장하고 있어요.'
     : s.core === 'error' ? '교재 자동 저장을 마치지 못했어요. 연결 후 다시 시도해 주세요.'
       : s.core === 'unsupported' ? '이 브라우저에서는 오프라인 자동 저장을 사용할 수 없어요.'
         : !recorded ? '교재·단어장 저장 완료. 기기 음성을 사용하며 녹음 음원은 자동으로 받지 않아요.'
