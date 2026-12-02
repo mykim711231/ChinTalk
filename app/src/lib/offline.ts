@@ -1,6 +1,7 @@
 import { loadVol } from './contentLoader';
 import { bMp3Url, koMp3Url, mp3Url } from './tts';
 import type { Lesson } from '../types/lesson';
+import { audioStore, audioStoreSupported, audioKey } from './audioStore';
 
 export const TTS_CACHE = 'chintalk-tts-audio';
 const B = import.meta.env.BASE_URL;
@@ -43,33 +44,30 @@ export async function allAudioUrls(signal?: AbortSignal): Promise<string[]> {
   return [...new Set(manifests.flat())].map((file) => `${B}tts/${file}`);
 }
 
-/** 이전 버전의 공용 캐시에서 이 앱의 음원만 옮긴다. SMCB 자료는 건드리지 않는다. */
+/** 과거 Cache Storage 기반 음원을 IndexedDB로 옮기고 캐시를 비운다. */
 export async function migrateAudioCache(): Promise<void> {
-  if (!(await caches.has('tts-audio'))) return;
-  const legacy = await caches.open('tts-audio');
-  const current = await caches.open(TTS_CACHE);
+  if (!audioStoreSupported()) return;
+  const legacyNames = ['tts-audio', TTS_CACHE];
   const prefix = new URL(`${B}tts/`, location.origin).href;
-  for (const request of await legacy.keys()) {
-    if (!request.url.startsWith(prefix)) continue;
-    const response = await legacy.match(request);
-    if (!response || !isAudio(response)) continue;
-    if (!(await current.match(request))) await current.put(request, response);
-    await legacy.delete(request);
+  for (const name of legacyNames) {
+    if (!(await caches.has(name))) continue;
+    const legacy = await caches.open(name);
+    for (const request of await legacy.keys()) {
+      if (!request.url.startsWith(prefix)) continue;
+      const response = await legacy.match(request);
+      if (!response || !isAudio(response)) continue;
+      if (await audioStore.has(request.url)) continue;
+      try { await audioStore.put(request.url, await response.blob()); } catch { break; }
+    }
+    await caches.delete(name);
   }
 }
 
 export async function cachedCount(urls: string[]): Promise<number> {
-  if (typeof caches === 'undefined') return 0;
-  const cache = await caches.open(TTS_CACHE);
-  const queue = [...new Set(urls)];
+  if (!audioStoreSupported()) return 0;
+  const keys = new Set(await audioStore.keys());
   let count = 0;
-  const worker = async () => {
-    while (queue.length) {
-      const response = await cache.match(queue.shift()!);
-      if (response && isAudio(response)) count++;
-    }
-  };
-  await Promise.all(Array.from({ length: 4 }, worker));
+  for (const url of new Set(urls)) if (keys.has(audioKey(url))) count++;
   return count;
 }
 
@@ -85,7 +83,6 @@ export function downloadAudioUrls(urls: string[], onProgress: (p: DownloadProgre
   if (signal?.aborted) abort();
   signal?.addEventListener('abort', abort, { once: true });
   const job = (async () => {
-    const cache = await caches.open(TTS_CACHE);
     const queue = [...new Set(urls)];
     const progress = { done: 0, failed: 0, total: queue.length };
     onProgress({ ...progress });
@@ -93,10 +90,9 @@ export function downloadAudioUrls(urls: string[], onProgress: (p: DownloadProgre
       while (queue.length && !controller.signal.aborted) {
         const url = queue.shift()!;
         try {
-          const cached = await cache.match(url);
-          if (!cached || !isAudio(cached)) {
-            if (cached) await cache.delete(url);
-            let saved = false;
+          const cached = await audioStore.get(url);
+          if (!cached || cached.size === 0) {
+              let saved = false;
             for (let attempt = 0; attempt < 2 && !saved; attempt++) {
               if (controller.signal.aborted) break;
               const request = new AbortController();
@@ -110,7 +106,7 @@ export function downloadAudioUrls(urls: string[], onProgress: (p: DownloadProgre
                 const response = await fetch(download.href, { signal: request.signal, cache: 'no-store' });
                 if (!isAudio(response)) throw new Error('음원을 받을 수 없어요.');
                 if (controller.signal.aborted) break;
-                await cache.put(url, response);
+                await audioStore.put(url, await response.blob());
                 saved = true;
               } catch (error) {
                 if (controller.signal.aborted) break;
@@ -154,6 +150,5 @@ export async function downloadVol(urls: string[], onProgress: (done: number) => 
 }
 
 export async function deleteVol(urls: string[]): Promise<void> {
-  const c = await caches.open(TTS_CACHE);
-  await Promise.all(urls.map((u) => c.delete(u)));
+  await Promise.all(urls.map((u) => audioStore.delete(u)));
 }
