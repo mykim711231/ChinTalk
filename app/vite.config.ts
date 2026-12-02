@@ -27,7 +27,14 @@ export default defineConfig({
         if (!index || index.type !== 'asset') return;
         // 같은 앱 번들을 사용하지만 manifest를 연결하지 않아 Chrome 바로가기로 추가할 수 있다.
         const source = typeof index.source === 'string' ? index.source : Buffer.from(index.source).toString('utf8');
-        const html = source
+        // 앱 CSS는 렌더를 막지 않도록 비동기로 바꾼다. 스플래시는 index.html에 인라인돼 있어
+        // 첫 페인트가 CSS 다운로드를 기다리지 않는다.
+        const asyncCss = source.replace(
+          /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']+)["'][^>]*>/g,
+          (_, href) => `<link rel="stylesheet" href="${href}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${href}"></noscript>`,
+        );
+        index.source = asyncCss;
+        const html = asyncCss
           .replace(/<link\b[^>]*rel=["']manifest["'][^>]*>/gi, '')
           .replace('<title>ChinTalk</title>', '<title>ChinTalk · 브라우저</title>');
         this.emitFile({ type: 'asset', fileName: 'browser.html', source: html });
@@ -46,7 +53,7 @@ export default defineConfig({
         start_url: '/ChinTalk/',
         scope: '/ChinTalk/',
         display: 'standalone',
-        background_color: '#ffffff',
+        background_color: '#0f766e',
         theme_color: '#0f766e',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
