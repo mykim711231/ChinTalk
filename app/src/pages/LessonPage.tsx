@@ -30,7 +30,7 @@ export default function LessonPage() {
   const [lesson, setLesson] = useState<Lesson | null | undefined>(undefined);
   const [tab, setTab] = useState<Tab>('text');
   const settings = useSettingsStore();
-  const { showMeaningUnits, toggle } = settings;
+  const { toggle } = settings;
   const progress = useProgressStore();
   const { setLast } = progress;
   const [meta, setMeta] = useState<LessonMeta[]>([]);
@@ -158,9 +158,6 @@ export default function LessonPage() {
         </button>
         <button type="button" disabled={!canToggleCaptions || learning} aria-pressed={showKo} className={chip(showKo)} onClick={() => toggle('showKo')}>
           한글
-        </button>
-        <button type="button" disabled={!canDisplay} aria-pressed={showMeaningUnits} className={chip(showMeaningUnits)} onClick={() => toggle('showMeaningUnits')} aria-label="의미단위 표시">
-          의미단위 표시
         </button>
       </div>
 

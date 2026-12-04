@@ -1,9 +1,9 @@
 import { Fragment } from 'react';
-import { alignChars, breakPositions } from '../lib/pinyin';
+import { alignChars } from '../lib/pinyin';
 import { useWordSheet } from '../stores/useWordSheet';
 
 /** 한자 본문. 글자를 탭하면 단어장 시트가 열리고, pinyin=true 면 글자 위에 병음(ruby)을 단다. */
-export default function HanText({ zh, pinyin, ruby, phrases, showMeaningUnits, className, interactive = true }: { zh: string; pinyin: string; ruby: boolean; phrases?: number[]; showMeaningUnits?: boolean; className?: string; interactive?: boolean }) {
+export default function HanText({ zh, pinyin, ruby, className, interactive = true }: { zh: string; pinyin: string; ruby: boolean; className?: string; interactive?: boolean }) {
   const open = useWordSheet((s) => s.open);
   const aligned = alignChars(zh, pinyin);
   const chars = aligned ?? [...zh].map((ch) => ({ ch } as { ch: string; py?: string }));
@@ -16,14 +16,12 @@ export default function HanText({ zh, pinyin, ruby, phrases, showMeaningUnits, c
       previous.push({ ...c, idx });
     } else groups.push([{ ...c, idx }]);
   });
-  const breakSet = showMeaningUnits ? breakPositions(zh, phrases ?? []) : new Set<number>();
   return (
     <span lang="zh-Hans" className={`han-text ${ruby && aligned ? 'han-text--ruby' : ''} ${className ?? ''}`}>
       {groups.map((group) => (
         <span key={group[0].idx}>
           {group.map((c) => {
             const han = /[一-鿿㐀-䶿]/.test(c.ch);
-            const brk = breakSet.has(c.idx);
             return (
               <Fragment key={c.idx}>
                 {han ? (
@@ -41,7 +39,6 @@ export default function HanText({ zh, pinyin, ruby, phrases, showMeaningUnits, c
                 ) : (
                   <>{c.ch}</>
                 )}
-                {brk && <span aria-hidden className="mx-1 font-bold text-brand">/</span>}
               </Fragment>
             );
           })}

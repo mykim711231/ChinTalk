@@ -13,7 +13,6 @@ import type { Lesson, LessonMeta, MasterySource, Verse } from '../types/lesson';
 import { studyLines, studySourceLabel, studyTargetText, type StudyLine } from '../lib/studyContent';
 import HanText from '../components/HanText';
 import { alignChars } from '../lib/pinyin';
-import { Toggle } from '../components/ui';
 import RecallDeck from '../components/RecallDeck';
 import { buildQuiz, type QuizFace, type QuizItem } from '../lib/quiz';
 import { masteryScore, recallOrder } from '../lib/recall';
@@ -85,7 +84,6 @@ function MasteryContent({ id, source }: { id: string; source: MasterySource }) {
   const prog = useProgressStore();
   const { markMastered, setLast } = prog;
   const level = useSettingsStore((s) => s.level);
-  const { showMeaningUnits, toggle } = useSettingsStore();
   const lines = useMemo(() => lesson ? studyLines(lesson, source) : [], [lesson, source]);
   const all = usePlayAll(lines);
   const shadow = useShadowing(lines, all.stop);
@@ -156,10 +154,6 @@ function MasteryContent({ id, source }: { id: string; source: MasterySource }) {
         }}>
           <Icon name={all.playing >= 0 ? 'stop' : 'play'} size={16} /> {playLabel}
         </button>
-        <div className="flex items-center gap-2 text-sm">
-          <span>의미단위 표시</span>
-          <Toggle label="의미단위 표시" on={showMeaningUnits} onClick={() => toggle('showMeaningUnits')} />
-        </div>
         {all.playing >= 0 && <span role="status" className="text-xs text-slate-500">재생 중 {all.playing + 1}/{lines.length}문장</span>}
       </div>}
 
@@ -374,13 +368,13 @@ export function QuizRun({ face, lines, previous, onDone, max = 10, extra, redNot
 }
 
 function MasteryText({ verse }: { verse: Verse }) {
-  const { showPinyin, showMeaningUnits, showKo } = useSettingsStore();
+  const { showPinyin, showKo } = useSettingsStore();
   const aligned = !!alignChars(verse.zh, verse.pinyin);
   return (
     <div>
       {showPinyin && !aligned && <div lang="zh-Latn-pinyin" className="reading-pinyin mb-1">{verse.pinyin}</div>}
       <div className="reading-zh">
-        <HanText zh={verse.zh} pinyin={verse.pinyin} ruby={showPinyin} phrases={verse.phrases} showMeaningUnits={showMeaningUnits} interactive={false} />
+        <HanText zh={verse.zh} pinyin={verse.pinyin} ruby={showPinyin} interactive={false} />
       </div>
       {showKo && verse.ko && <div lang="ko-KR" className="mt-2 text-sm text-slate-600">{verse.ko}</div>}
     </div>

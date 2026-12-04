@@ -274,13 +274,13 @@ export default function DailyPage() {
 
 /** 표현 확인 버튼 안에서도 중첩 버튼 없이 글자별 병음을 위에 표시한다. */
 function DailyText({ verse, translation = false }: { verse: Pick<Verse, 'zh' | 'pinyin' | 'ko' | 'phrases'>; translation?: boolean }) {
-  const { showPinyin, showKo, showMeaningUnits } = useSettingsStore();
+  const { showPinyin, showKo } = useSettingsStore();
   const aligned = !!alignChars(verse.zh, verse.pinyin);
   return (
     <>
       {showPinyin && !aligned && <span lang="zh-Latn-pinyin" className="block reading-pinyin mb-1">{verse.pinyin}</span>}
       <span className="block reading-zh">
-        <HanText zh={verse.zh} pinyin={verse.pinyin} ruby={showPinyin} phrases={verse.phrases} showMeaningUnits={showMeaningUnits} interactive={false} />
+        <HanText zh={verse.zh} pinyin={verse.pinyin} ruby={showPinyin} interactive={false} />
       </span>
       {translation && showKo && <span className="block mt-1 text-base leading-snug">{verse.ko}</span>}
     </>

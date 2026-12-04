@@ -14,7 +14,6 @@ const LABEL: Record<Color, string> = { green: '바로 이해', yellow: '헷갈�
 export default function ChunkCard({ verse, speaker, onBeforeSpeak, display }: { verse: Verse; speaker?: string; onBeforeSpeak?: () => void; display?: CaptionDisplay }) {
   const settings = useSettingsStore();
   const { showZh, showPinyin, showKo } = display ?? settings;
-  const { showMeaningUnits } = settings;
   const { marks, cycle } = useHighlightStore();
   const key = verse.chunks[0]?.id ?? verse.zh;
   const aligned = !!alignChars(verse.zh, verse.pinyin);
@@ -34,7 +33,7 @@ export default function ChunkCard({ verse, speaker, onBeforeSpeak, display }: { 
           {showPinyin && (!showZh || !aligned) && <div lang="zh-Latn-pinyin" className="reading-pinyin mb-1">{verse.pinyin}</div>}
           {showZh && (
             <div className="reading-zh">
-              <HanText zh={verse.zh} pinyin={verse.pinyin} ruby={showPinyin} phrases={verse.phrases} showMeaningUnits={showMeaningUnits} />
+              <HanText zh={verse.zh} pinyin={verse.pinyin} ruby={showPinyin} />
             </div>
           )}
           {showKo && <div className="mt-1 text-base leading-snug text-slate-800">{verse.ko}</div>}
