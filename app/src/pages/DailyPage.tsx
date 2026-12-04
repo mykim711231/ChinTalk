@@ -100,20 +100,12 @@ export default function DailyPage() {
         setVIdx(i);
         const verse = lines[i].verse;
         const koText = useSettingsStore.getState().koVoice && stepRef.current !== 4 ? verse.ko : '';
-        const koFirst = !!koText && useSettingsStore.getState().koOrder === 'before';
-        if (koFirst) {
-          await speakKorean(koText);
-          if (signal.aborted) break;
-          await playbackDelay(250, signal);
-          if (signal.aborted) break;
-          if (useOfflineStore.getState().playbackError) { setState('paused'); break; }
-        }
         const startedAt = Date.now();
         await speakLine(verse.zh, lines[i].speaker);
         const spent = Date.now() - startedAt; // 재생에 걸린 시간 = 문장 길이·재생 속도 반영
         if (signal.aborted) break;
         if (useOfflineStore.getState().playbackError) { setState('paused'); break; }
-        if (koText && !koFirst) {
+        if (koText) {
           await playbackDelay(250, signal);
           if (signal.aborted) break;
           await speakKorean(koText);

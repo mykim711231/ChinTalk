@@ -3,7 +3,6 @@ import { onPlaybackExit, playbackDelay } from '../lib/playbackLifecycle';
 import { speakKorean, speakLine, stopSpeak } from '../lib/tts';
 import { LISTENING_PASSES, type ListeningPass } from '../lib/learningListening';
 import { useOfflineStore } from '../stores/useOfflineStore';
-import { useSettingsStore } from '../stores/useSettingsStore';
 import type { Verse } from '../types/lesson';
 
 /** 0..n-1 순서. shuffle 이면 섞되 원래 순서와 같아지지 않게 한다. */
@@ -70,18 +69,11 @@ export function useLessonPlayback(verses: Verse[], scope: string, passes: Listen
           if (lead) { await playbackDelay(lead, signal); if (signal.aborted) return; }
           // 한글 해설: 음원이 없으면 한국어 기기 음성으로 읽는다. 괄호 보충설명은 읽지 않는다.
           const koText = opts.withKo && mode === 'once' ? verses[index].ko : '';
-          const koFirst = !!koText && useSettingsStore.getState().koOrder === 'before';
-          if (koFirst) {
-            await speakKorean(koText);
-            if (signal.aborted) return;
-            await playbackDelay(300, signal);
-            if (signal.aborted) return;
-          }
           const startedAt = Date.now();
           await speakLine(verses[index].zh, speakers?.[index]);
           const spent = Date.now() - startedAt;
           if (signal.aborted || useOfflineStore.getState().playbackError) return;
-          if (koText && !koFirst) {
+          if (koText) {
             await playbackDelay(300, signal);
             if (signal.aborted) return;
             await speakKorean(koText);
