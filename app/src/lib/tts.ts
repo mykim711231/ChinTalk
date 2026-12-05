@@ -54,6 +54,12 @@ let settle: (() => void) | null = null; // 진행 중인 speakAsync 를 끝낸�
 let speechRequest = 0;
 export const ttsSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 
+/** 이 기기에 해당 언어 음성이 있는지. 없으면 기기 음성 모드여도 녹음 음성으로 대신 재생한다. */
+function hasDeviceVoice(voiceUri: string | null | undefined = null): boolean {
+  if (!ttsSupported()) return false;
+  return pickVoice(window.speechSynthesis.getVoices(), 'zh-CN', voiceUri ?? null) !== null;
+}
+
 export function stopSpeak() {
   speechRequest++;
   if (audio) { audio.pause(); audio = null; }
@@ -99,7 +105,8 @@ export async function speakAsync(
   stopSpeak();
   useOfflineStore.setState({ playbackError: null });
   const request = speechRequest;
-  const device = useSettingsStore.getState().voiceMode === 'device';
+  const settingsNow = useSettingsStore.getState();
+  const device = settingsNow.voiceMode === 'device' && (lang === 'ko' || hasDeviceVoice(voiceUriOverride ?? settingsNow.ttsVoiceUri));
   const url = device ? null : await (lang === 'ko'
     ? koMp3Url(text)
     : isSpeakerB(speaker)

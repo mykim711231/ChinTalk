@@ -107,7 +107,7 @@ export default function LessonPage() {
   return (
     <main ref={follow.readingRef} className="p-4 pb-24" onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }} onTouchEnd={onTouchEnd}>
       <Link to="/path" className="text-sm text-slate-500">
-        ← 학습 경로
+        ← 목차
       </Link>
       <h1 className="text-xl font-bold mt-1">
         {lesson.no}. <span lang="zh-Hans" className="font-hanzi">{lesson.titleZh}</span>

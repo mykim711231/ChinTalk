@@ -32,7 +32,7 @@ export default function PathPage() {
     <main className="p-4 pb-28 space-y-4">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h1 className="text-xl font-bold">학습 경로</h1>
+          <h1 className="text-xl font-bold">교재 목차</h1>
           <p className="text-xs text-slate-500">8권 · 160과</p>
         </div>
         <Link to="/" className="text-sm text-slate-500">홈</Link>
