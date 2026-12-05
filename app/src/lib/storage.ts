@@ -1,13 +1,18 @@
-export type StorageInfo = { usageMB: number; quotaMB: number; percent: number; supported: boolean };
+import { audioStore, audioStoreSupported } from './audioStore';
+
+export type StorageInfo = { usageMB: number; quotaMB: number; percent: number; audioMB: number; audioPercent: number; supported: boolean };
 
 export async function getStorageInfo(): Promise<StorageInfo> {
   if (typeof navigator === 'undefined' || !navigator.storage?.estimate)
-    return { usageMB: 0, quotaMB: 0, percent: 0, supported: false };
+    return { usageMB: 0, quotaMB: 0, percent: 0, audioMB: 0, audioPercent: 0, supported: false };
   const { usage = 0, quota = 0 } = await navigator.storage.estimate();
+  const audio = Math.min(usage, audioStoreSupported() ? await audioStore.bytes().catch(() => 0) : 0);
   return {
     usageMB: +(usage / 1048576).toFixed(2),
     quotaMB: +(quota / 1048576).toFixed(1),
     percent: quota > 0 ? +((usage / quota) * 100).toFixed(2) : 0,
+    audioMB: +(audio / 1048576).toFixed(2),
+    audioPercent: quota > 0 ? +((audio / quota) * 100).toFixed(2) : 0,
     supported: true,
   };
 }
