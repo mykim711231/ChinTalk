@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { speakLine } from '../lib/tts';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useHighlightStore, type Color } from '../stores/useHighlightStore';
@@ -11,9 +12,13 @@ const BG: Record<Color, string> = { green: 'bg-green-50', yellow: 'bg-yellow-50'
 const DOT: Record<Color, string> = { green: 'bg-green-600', yellow: 'bg-yellow-500', red: 'bg-red-600' };
 const LABEL: Record<Color, string> = { green: '바로 이해', yellow: '헷갈림', red: '완전 생소' };
 
-export default function ChunkCard({ verse, speaker, onBeforeSpeak, display }: { verse: Verse; speaker?: string; onBeforeSpeak?: () => void; display?: CaptionDisplay }) {
+export default function ChunkCard({ verse, speaker, onBeforeSpeak, display, readingMode = 'show' }: {
+  verse: Verse; speaker?: string; onBeforeSpeak?: () => void; display?: CaptionDisplay; readingMode?: 'show' | 'tap' | 'hide';
+}) {
   const settings = useSettingsStore();
-  const { showZh, showPinyin, showKo } = display ?? settings;
+  const { showZh, showPinyin: readingEnabled, showKo } = display ?? settings;
+  const [revealed, setRevealed] = useState(false);
+  const showPinyin = readingEnabled && (display !== undefined || readingMode === 'show' || (readingMode === 'tap' && revealed));
   const { marks, cycle } = useHighlightStore();
   const key = verse.chunks[0]?.id ?? verse.zh;
   const aligned = !!alignChars(verse.zh, verse.pinyin);
@@ -35,6 +40,11 @@ export default function ChunkCard({ verse, speaker, onBeforeSpeak, display }: { 
             <div className="reading-zh">
               <HanText zh={verse.zh} pinyin={verse.pinyin} ruby={showPinyin} />
             </div>
+          )}
+          {!display && readingEnabled && readingMode === 'tap' && verse.pinyin && (
+            <button type="button" aria-pressed={revealed} onClick={() => setRevealed((value) => !value)} className="mt-1 rounded-full border border-slate-300 px-2 py-0.5 text-xs text-slate-600">
+              {revealed ? '병음 숨기기' : '병음 보기'}
+            </button>
           )}
           {showKo && <div className="mt-1 text-base leading-snug text-slate-800">{verse.ko}</div>}
         </div>

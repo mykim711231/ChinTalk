@@ -4,11 +4,13 @@ import { Link } from 'react-router-dom';
 import { lookup, readingLang, senseViews, type Hit } from '../lib/dict';
 import { speakAsync, stopSpeak } from '../lib/tts';
 import { useWordSheet } from '../stores/useWordSheet';
+import { useSettingsStore } from '../stores/useSettingsStore';
 import Icon from './Icon';
 
 /** 글자 탭 → 단어장 바텀시트 */
 export default function WordSheet() {
   const { target, close } = useWordSheet();
+  const showWordPinyin = useSettingsStore((state) => state.showWordPinyin);
   const [hits, setHits] = useState<Hit[] | null>(null);
   const nativeDialog = typeof window.HTMLDialogElement?.prototype.showModal === 'function';
   const dialog = useRef<HTMLDialogElement>(null);
@@ -120,7 +122,7 @@ export default function WordSheet() {
         {!hits?.length && <div className="flex flex-wrap items-center gap-2">
           {ch && audioButton(ch)}
           <b lang="zh-Hans" className="font-hanzi break-words text-2xl font-semibold text-slate-900">{ch}</b>
-          {target.py && <span lang="zh-Latn-pinyin" className="text-sm text-slate-600">{target.py}</span>}
+          {showWordPinyin && target.py && <span lang="zh-Latn-pinyin" className="text-sm text-slate-600">{target.py}</span>}
         </div>}
         {hits === null && <p role="status" className="text-sm text-slate-500">찾는 중…</p>}
         {hits?.length === 0 && <p className="text-sm text-slate-500">이 글자가 들어간 단어가 단어장에 아직 없어요.</p>}
@@ -134,7 +136,7 @@ export default function WordSheet() {
             <div className="flex flex-wrap items-center gap-2">
               {audioButton(word)}
               <b lang="zh-Hans" className="font-hanzi text-2xl font-semibold text-slate-900">{word}</b>
-              {entry.p && <span lang={readingLang(entry)} className="text-sm text-slate-600">{entry.p}</span>}
+              {showWordPinyin && entry.p && <span lang={readingLang(entry)} className="text-sm text-slate-600">{entry.p}</span>}
             </div>
             {primary && <p className="mt-2 text-base font-medium text-slate-900">{primary.korean}</p>}
             {entry.h?.trim() && <p className="mt-1 text-xs text-slate-600">어원 · {entry.h}</p>}
@@ -161,7 +163,7 @@ export default function WordSheet() {
                   {related.map((r, i) => (
                     <li key={`${r.zh}-${r.pinyin}-${i}`}>
                       <span lang="zh-Hans" className="font-hanzi text-base font-medium text-slate-900">{r.zh}</span>
-                      {r.pinyin && <span lang="zh-Latn-pinyin" className="ml-1 text-xs text-slate-500">{r.pinyin}</span>}
+                      {showWordPinyin && r.pinyin && <span lang="zh-Latn-pinyin" className="ml-1 text-xs text-slate-500">{r.pinyin}</span>}
                       {r.ko && <span className="ml-1 text-xs text-slate-600">· {r.ko}</span>}
                     </li>
                   ))}

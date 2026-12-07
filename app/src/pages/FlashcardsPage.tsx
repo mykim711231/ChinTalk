@@ -75,6 +75,7 @@ export default function FlashcardsPage() {
   const [deck, setDeck] = useState<'due' | 'all'>('due');
   const [direction, setDirection] = useState<'native' | 'ko' | 'mixed'>('native');
   const autoPlay = useSettingsStore((state) => state.flashcardAutoPlay);
+  const showWordPinyin = useSettingsStore((state) => state.showWordPinyin);
   const setAutoPlay = useSettingsStore((state) => state.setFlashcardAutoPlay);
   const [session, setSession] = useState<Card[]>([]);
   const [cursor, setCursor] = useState(0);
@@ -135,7 +136,7 @@ export default function FlashcardsPage() {
           <Icon name="speaker" size={18} />
         </button>
       </div>
-      {current.reading && <p className="mt-1 text-sm text-slate-500">{current.reading}</p>}
+      {showWordPinyin && current.reading && <p lang="zh-Latn-pinyin" className="mt-1 text-sm text-slate-500">{current.reading}</p>}
     </div>
   );
 

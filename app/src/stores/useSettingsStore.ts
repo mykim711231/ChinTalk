@@ -7,11 +7,13 @@ export type BlueLight = 0 | 1 | 2 | 3;
 export const THEMES = ['light', 'sepia', 'dark', 'system'] as const;
 export type Theme = typeof THEMES[number];
 type Level = 1 | 2 | 3 | 4;
-type ToggleKey = 'showZh' | 'showPinyin' | 'showKo';
+type ToggleKey = 'showZh' | 'showPinyin' | 'showWordPinyin' | 'fadePinyin' | 'showKo';
 
 type S = {
   showZh: boolean;
   showPinyin: boolean;
+  showWordPinyin: boolean;
+  fadePinyin: boolean;
   showKo: boolean;
   fontSize: FontSize;
   theme: Theme;
@@ -64,51 +66,58 @@ type S = {
   setWifiOnlyDownloads: (v: boolean) => void;
   setBlueLight: (b: BlueLight) => void;
   setTtsRate: (r: number) => void;
+  resetSettings: () => void;
 };
+
+const defaults = {
+  showZh: true,
+  showPinyin: true,
+  showWordPinyin: true,
+  fadePinyin: false,
+  showKo: true,
+  fontSize: 'md',
+  theme: 'light',
+  ttsVolume: 1,
+  wifiOnlyDownloads: false,
+  blueLight: 0,
+  ttsRate: 1,
+  voiceMode: 'device',
+  deviceAB: true,
+  ttsVoiceUri: null,
+  ttsVoiceUriB: null,
+  level: 1,
+  onboarded: false,
+  studySource: 'text',
+  passiveLock: false,
+  passiveChunk: false,
+  autoLevelRate: true,
+  autoDownload: true,
+  lessonKoVoice: true,
+  koVoice: true,
+  koRate: 1,
+  koVoiceUri: null,
+  flashcardAutoPlay: true,
+  installDismissedAt: 0,
+} as const;
 
 export const useSettingsStore = create<S>()(
   persist(
     (set) => ({
-      showZh: true,
-      showPinyin: true,
-      showKo: true,
-      fontSize: 'md',
-      theme: 'light',
-      ttsVolume: 1,
-      wifiOnlyDownloads: false,
-      blueLight: 0,
-      ttsRate: 1,
-      voiceMode: 'device',
-      deviceAB: true,
-      ttsVoiceUri: null,
-      ttsVoiceUriB: null,
+      ...defaults,
       setVoiceMode: (voiceMode) => set({ voiceMode }),
       setDeviceAB: (deviceAB) => set({ deviceAB }),
       setTtsVoiceUri: (ttsVoiceUri) => set({ ttsVoiceUri }),
       setTtsVoiceUriB: (ttsVoiceUriB) => set({ ttsVoiceUriB }),
-      level: 1,
-      onboarded: false,
-      studySource: 'text',
       setStudySource: (studySource) => set({ studySource }),
-      passiveLock: false,
       setPassiveLock: (passiveLock) => set({ passiveLock }),
-      passiveChunk: false,
       setPassiveChunk: (passiveChunk) => set({ passiveChunk }),
-      autoLevelRate: false,
       setAutoLevelRate: (autoLevelRate) => set({ autoLevelRate }),
-      autoDownload: true,
       setAutoDownload: (autoDownload) => set({ autoDownload }),
-      lessonKoVoice: true,
       setLessonKoVoice: (lessonKoVoice) => set({ lessonKoVoice }),
-      koVoice: true,
-      koRate: 1,
-      koVoiceUri: null,
       setKoVoice: (koVoice) => set({ koVoice }),
       setKoRate: (koRate) => set({ koRate }),
       setKoVoiceUri: (koVoiceUri) => set({ koVoiceUri }),
-      flashcardAutoPlay: true,
       setFlashcardAutoPlay: (flashcardAutoPlay) => set({ flashcardAutoPlay }),
-      installDismissedAt: 0,
       setOnboarded: (onboarded) => set({ onboarded }),
       dismissInstall: () => set({ installDismissedAt: Date.now() }),
       toggle: (k) => set((s) => ({ [k]: !s[k] }) as Partial<S>),
@@ -119,10 +128,13 @@ export const useSettingsStore = create<S>()(
       setWifiOnlyDownloads: (wifiOnlyDownloads) => set({ wifiOnlyDownloads }),
       setBlueLight: (blueLight) => set({ blueLight }),
       setTtsRate: (ttsRate) => set({ ttsRate }),
+      resetSettings: () => set(({ onboarded, installDismissedAt, autoDownload }) => ({
+        ...defaults, onboarded, installDismissedAt, autoDownload,
+      })),
     }),
     {
       name: 'chintalk-settings',
-      version: 7,
+      version: 8,
       // 이전 단어/구/절 선택은 표시 여부만 유지한다. 나머지 사용자 설정은 보존한다.
       migrate: (old) => {
         const o = (old ?? {}) as Record<string, unknown>;
@@ -132,6 +144,7 @@ export const useSettingsStore = create<S>()(
           fontSize: rest.fontSize ?? (large ? 'lg' : 'md'),
           deviceAB: rest.deviceAB ?? true,
           ttsVoiceUriB: rest.ttsVoiceUriB ?? null,
+          showWordPinyin: rest.showWordPinyin ?? rest.showPinyin ?? true,
         } as unknown as S;
       },
     },

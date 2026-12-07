@@ -14,6 +14,7 @@ let started = false;
 let lastCheck = 0;
 let checking: Promise<void> | undefined;
 let interacted = false;
+let manualAudioHolds = 0;
 
 function updateAvailable(): void {
   useOfflineStore.setState((s) => ({ updateReady: true, updateState: s.updateState === 'applying' ? 'applying' : 'ready' }));
@@ -30,7 +31,7 @@ async function refreshCoreStatus(): Promise<void> {
 function shouldDownloadAudio(): boolean {
   const { voiceMode, autoDownload, wifiOnlyDownloads } = useSettingsStore.getState();
   const connection = (navigator as Navigator & { connection?: { type?: string } }).connection;
-  return voiceMode === 'recorded' && autoDownload && !(wifiOnlyDownloads && connection?.type === 'cellular');
+  return manualAudioHolds === 0 && voiceMode === 'recorded' && autoDownload && !(wifiOnlyDownloads && connection?.type === 'cellular');
 }
 
 export function resumeOfflineDownload(): Promise<void> {
@@ -77,6 +78,15 @@ export async function pauseOfflineDownload(): Promise<void> {
   controller?.abort();
   await running;
   if (!shouldDownloadAudio()) useOfflineStore.setState({ audio: navigator.onLine ? 'paused' : 'offline' });
+}
+
+export async function holdOfflineDownload(): Promise<() => void> {
+  manualAudioHolds++;
+  await pauseOfflineDownload();
+  return () => {
+    manualAudioHolds--;
+    if (shouldDownloadAudio()) void resumeOfflineDownload();
+  };
 }
 
 function prepareOffline(force = false): Promise<void> {

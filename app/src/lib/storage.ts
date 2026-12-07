@@ -1,4 +1,8 @@
 import { audioStore, audioStoreSupported } from './audioStore';
+import { useFlashcardStore } from '../stores/useFlashcardStore';
+import { useHighlightStore } from '../stores/useHighlightStore';
+import { useProgressStore } from '../stores/useProgressStore';
+import { useReviewStore } from '../stores/useReviewStore';
 
 export type StorageInfo = { usageMB: number; quotaMB: number; percent: number; audioMB: number; audioPercent: number; supported: boolean };
 
@@ -17,38 +21,20 @@ export async function getStorageInfo(): Promise<StorageInfo> {
   };
 }
 
-/** 같은 호스트의 다른 앱(SMCB 등)의 캐시와 기록은 삭제하지 않는다. */
-async function clearScopedCaches(includePrecache: boolean): Promise<number> {
-  if (typeof caches === 'undefined') return 0;
-  const prefix = new URL(import.meta.env.BASE_URL, location.origin).href;
+/** ChinTalk MP3만 지운다. */
+export async function clearDownloadedAudio(): Promise<void> {
+  if (audioStoreSupported()) await audioStore.clear();
+  if (typeof caches === 'undefined') return;
+  const prefix = new URL(`${import.meta.env.BASE_URL}tts/`, location.origin).href;
   const names = await caches.keys();
-  let count = 0;
   for (const name of names) {
-    if (!includePrecache && name.startsWith('workbox-precache')) continue;
     const cache = await caches.open(name);
     const requests = (await cache.keys()).filter((request) => request.url.startsWith(prefix));
-    if (!requests.length && !name.startsWith('chintalk-')) continue;
     await Promise.all(requests.map((request) => cache.delete(request)));
-    if (!(await cache.keys()).length) await caches.delete(name);
-    count++;
   }
-  return count;
 }
 
-/** 기본 교재·단어장 및 학습 기록은 유지하고 다운로드한 음원을 지운다. */
-export const clearContentCaches = () => clearScopedCaches(false);
-
-export async function clearAllCaches(): Promise<number> {
-  const count = await clearScopedCaches(true);
-  if ('serviceWorker' in navigator) {
-    const scope = new URL(import.meta.env.BASE_URL, location.origin).href;
-    const registration = await navigator.serviceWorker.getRegistration(scope);
-    if (registration?.scope === scope) await registration.unregister();
-  }
-  return count;
-}
-
-const KEYS = ['chintalk-settings', 'chintalk-progress', 'chintalk-highlight'];
+const KEYS = ['chintalk-settings', 'chintalk-progress', 'chintalk-highlight', 'chintalk-review', 'chintalk-flashcards'];
 export type Backup = { app: 'chintalk'; version: 1; exportedAt: string; data: Record<string, string> };
 
 export function exportBackup(): Backup {
@@ -72,6 +58,9 @@ export function importBackup(b: Backup): number {
   return n;
 }
 
-export function resetAllUserData() {
-  for (const k of KEYS) localStorage.removeItem(k);
+export function resetStudyRecords() {
+  useProgressStore.setState(useProgressStore.getInitialState(), true);
+  useHighlightStore.setState(useHighlightStore.getInitialState(), true);
+  useReviewStore.setState(useReviewStore.getInitialState(), true);
+  useFlashcardStore.setState(useFlashcardStore.getInitialState(), true);
 }

@@ -56,6 +56,10 @@ export const audioStore = {
     await request('readwrite', (s) => s.delete(audioKey(url)));
     notifyChanged();
   },
+  async clear(): Promise<void> {
+    await request('readwrite', (s) => s.clear());
+    notifyChanged();
+  },
   /** 저장한 녹음 음원의 총 바이트. */
   async bytes(): Promise<number> {
     const db = await openDb();

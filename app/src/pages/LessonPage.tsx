@@ -53,7 +53,9 @@ export default function LessonPage() {
   const passCount = passList.length;
   const playback = useLessonPlayback(playableVerses, `${id}:${tab}`, passList, playableSpeakers);
   const { playing, pass, display, stop: stopAll } = playback;
-  const { showZh, showPinyin, showKo } = display ?? settings;
+  const { showZh, showKo } = display ?? settings;
+  const readingSetting = isVocabulary ? 'showWordPinyin' : 'showPinyin';
+  const showPinyin = display?.showPinyin ?? settings[readingSetting];
   const learning = pass !== null;
   const ordinary = playing >= 0 && !learning;
   const follow = usePlaybackFollow(playing, `${lesson?.id ?? ''}:${tab}:${pass ?? ''}`);
@@ -119,7 +121,8 @@ export default function LessonPage() {
   const canDisplay = tab === 'text' || tab === 'dialog';
   const masterySource = 'all';
   const masteryResult = getMasteryResult(progress, lesson.id, masterySource);
-  const showWordDetails = showZh && showPinyin && showKo;
+  const readingMode = !settings.fadePinyin || lesson.level <= 2 ? 'show' : lesson.level === 3 ? 'tap' : 'hide';
+  const showWordDetails = learning ? showZh && showPinyin && showKo : showZh || showPinyin || showKo;
   const renderWords = (words: Word[], offset = 0) => (
     <ul className="space-y-2">
       {words.map((word, index) => {
@@ -139,14 +142,14 @@ export default function LessonPage() {
                   {showKo && word.pos && <span className="text-xs text-slate-500">{word.pos}</span>}
                 </p>
                 {showKo && <p className="text-sm text-slate-700">{word.ko}</p>}
-                {showWordDetails && word.hanjaNote && <p className="mt-1 text-xs text-slate-500">{word.hanjaNote}</p>}
+                {showWordDetails && showKo && word.hanjaNote && <p className="mt-1 text-xs text-slate-500">{word.hanjaNote}</p>}
                 {showWordDetails && word.exZh && (
                   <div className="mt-2 rounded-xl bg-brand-50 p-2">
-                    <HanText zh={word.exZh} pinyin={word.exPinyin ?? ''} ruby interactive={false} />
-                    {!alignChars(word.exZh, word.exPinyin ?? '') && word.exPinyin && (
+                    {showZh && <HanText zh={word.exZh} pinyin={word.exPinyin ?? ''} ruby={showPinyin} interactive={false} />}
+                    {showPinyin && word.exPinyin && (!showZh || !alignChars(word.exZh, word.exPinyin)) && (
                       <p lang="zh-Latn-pinyin" className="reading-pinyin text-sm">{word.exPinyin}</p>
                     )}
-                    {word.exKo && <p className="text-xs text-slate-600">{word.exKo}</p>}
+                    {showKo && word.exKo && <p className="text-xs text-slate-600">{word.exKo}</p>}
                     <button type="button" onClick={() => { stopAll(); void speak(word.exZh!); }}
                       className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-brand">
                       <Icon name="speaker" size={13} /> 예문 듣기
@@ -210,7 +213,7 @@ export default function LessonPage() {
       ))}
       <div role="group" className="flex flex-wrap items-center gap-2" aria-label="표시와 보충 학습">
         <button type="button" disabled={learning} aria-pressed={showZh} className={chip(showZh)} onClick={() => toggle('showZh')}>한자</button>
-        <button type="button" disabled={learning} aria-pressed={showPinyin} className={chip(showPinyin)} onClick={() => toggle('showPinyin')}>병음</button>
+        <button type="button" disabled={learning} aria-pressed={showPinyin} className={chip(showPinyin)} onClick={() => toggle(readingSetting)}>병음</button>
         <button type="button" disabled={learning} aria-pressed={showKo} className={chip(showKo)} onClick={() => toggle('showKo')}>한글</button>
         {lesson.grammar.length > 0 && (
           <button type="button" id="lesson-grammar-button" aria-controls="lesson-panel-grammar" aria-current={readOnly ? 'true' : undefined} className={`ml-auto ${chip(readOnly)}`}
@@ -221,7 +224,7 @@ export default function LessonPage() {
       {!learning && showZh && !readOnly && <p className="text-xs text-slate-600">한자를 누르면 단어의 뜻과 발음을 볼 수 있어요.</p>}
       <div id={'lesson-panel-' + tab} role={readOnly ? 'region' : 'tabpanel'} aria-labelledby={readOnly ? 'lesson-grammar-button' : 'lesson-tab-' + tab} className="space-y-3">
       {tab === 'text' && lesson.text.map((v, i) => (
-        <div key={i} data-playback-line={i} aria-current={i === playing ? 'true' : undefined} className={i === playing ? 'ring-2 ring-brand rounded-xl' : ''}><ChunkCard verse={v} onBeforeSpeak={stopAll} display={display} /></div>
+        <div key={i} data-playback-line={i} aria-current={i === playing ? 'true' : undefined} className={i === playing ? 'ring-2 ring-brand rounded-xl' : ''}><ChunkCard verse={v} onBeforeSpeak={stopAll} display={display} readingMode={readingMode} /></div>
       ))}
 
       {tab === 'vocab' && renderWords(lesson.vocab)}
@@ -273,7 +276,7 @@ export default function LessonPage() {
             <h3 className="font-semibold text-sm mb-1">{d.title}</h3>
             {d.turns.map((t, j) => (
               <div key={j} data-playback-line={lesson.dialogs.slice(0, i).reduce((n, section) => n + section.turns.length, 0) + j} aria-current={lesson.dialogs.slice(0, i).reduce((n, section) => n + section.turns.length, 0) + j === playing ? 'true' : undefined} className={lesson.dialogs.slice(0, i).reduce((n, section) => n + section.turns.length, 0) + j === playing ? 'ring-2 ring-brand rounded-xl' : ''}>
-                <ChunkCard verse={t.verse} speaker={t.speaker} onBeforeSpeak={stopAll} display={display} />
+                <ChunkCard verse={t.verse} speaker={t.speaker} onBeforeSpeak={stopAll} display={display} readingMode={readingMode} />
               </div>
             ))}
           </div>
