@@ -21,7 +21,8 @@ test('all 160 lessons publish their source teaching notes and retain examples', 
     const name = readdirSync(dir).find(name => name.startsWith(prefix) && name.endsWith('.md'));
     assert.ok(name, lesson.id);
     const source = readFileSync(join(dir, name), 'utf8').replace(/\r\n/g, '\n');
-    const section = source.split(/^## 语法点[^\n]*\n/m)[1]?.split(/^## /m)[0];
+    // Lessons may use either the legacy Chinese heading or the normalized Japanese-series heading.
+    const section = source.split(/^## (?:语法点[^\n]*|문장 구조와 바꿔 말하기)\n/m)[1]?.split(/^## /m)[0];
     assert.ok(section, `${lesson.id}: grammar source`);
     const blocks = section.split(/^### /m).slice(1);
     assert.equal(lesson.grammar.length, blocks.length, lesson.id);
