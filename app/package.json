@@ -20,6 +20,7 @@
     "test:pwa": "npm run build && tsx scripts/pwa-updates.browser.cts",
     "test:follow": "npm run build && tsx scripts/playback-follow.browser.cts",
     "test:basic": "npm run build && tsx scripts/basic-mode.browser.cts",
+    "test:passive": "npm run build && tsx scripts/passive-listening.browser.cts",
     "test:learning-listening": "npm run build && tsx scripts/learning-listening.browser.cts",
     "build": "npm run build:content && tsc --noEmit && vite build",
     "preview": "vite preview"

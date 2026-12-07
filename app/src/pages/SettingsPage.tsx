@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { cachedCount, cancelAudioDownloads, deleteVol, downloadVol, volUrls } from '../lib/offline';
 import { LEVEL_NAMES } from '../lib/contentLoader';
 import { useSettingsStore, type FontSize, type BlueLight } from '../stores/useSettingsStore';
@@ -77,6 +77,8 @@ function VolDownload({ vol }: { vol: number }) {
 export default function SettingsPage() {
   const basic = isBasicMode();
   const s = useSettingsStore();
+  const [params] = useSearchParams();
+  const voiceSetup = useRef<HTMLDetailsElement>(null);
   const [storage, setStorage] = useState<StorageInfo | null>(null);
   const [msg, setMsg] = useState<{ text: string; error?: boolean } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -92,6 +94,14 @@ export default function SettingsPage() {
   const savedKoMissing = !!s.koVoiceUri && !savedKoVoice;
   const refreshVoices = () => setDeviceVoices(window.speechSynthesis.getVoices());
   const externalUrl = openInChromeUrl(window.location.href);
+  useEffect(() => {
+    const details = voiceSetup.current;
+    if (params.get('voice') !== 'setup' || !details) return;
+    details.open = true;
+    details.scrollIntoView({ block: 'start' });
+    details.querySelector('summary')?.focus({ preventScroll: true });
+  }, [params]);
+
   useEffect(() => {
     if (!ttsSupported()) return;
     const update = () => setDeviceVoices(window.speechSynthesis.getVoices());
@@ -187,41 +197,24 @@ export default function SettingsPage() {
       <h1 className="text-xl font-bold">설정</h1>
 
       <section>
-        <SectionHeader title="소리" subtitle="중국어 음성 재생 방식을 선택해요." />
-        <Card>
+        <SectionHeader title="소리" subtitle="중국어 목소리, 속도와 음량을 조절해요." />
+        <Card className="divide-y divide-slate-200">
           <Row label="재생 방식" description="기기 음성을 오프라인에서 쓰려면 스마트폰에 중국어 음성팩이 설치되어 있어야 해요." stack>
             <Segmented<'device' | 'recorded'> value={s.voiceMode}
               options={[{ v: 'device', l: '기기 음성' }, { v: 'recorded', l: '녹음 음성' }]}
               onChange={(mode) => { stopSpeak(); if (mode === 'recorded' && !s.autoDownload) s.setAutoDownload(true); s.setVoiceMode(mode); showToast(mode === 'device' ? '기기 음성으로 재생해요.' : '녹음 음성으로 재생해요.'); }} />
           </Row>
-          {s.voiceMode === 'recorded' ? (
-            <Row label="화자 분리" description="녹음 음성은 A Xiaoxiao(여성) / B Yunxi(남성) 화자로 분리해 재생해요." stack>
-              <span className="text-sm text-slate-500">A Xiaoxiao · B Yunxi</span>
-            </Row>
-          ) : voices.length > 1 ? (
-            <Row label="화자 분리" description="B 대사를 A와 다른 목소리로 재생해요. 단일 음성을 고르면 B도 A 음성으로 재생해요." stack>
-              <Segmented<'split' | 'single'>
-                value={s.deviceAB ? 'split' : 'single'}
-                options={[{ v: 'split', l: '화자 분리(권장)' }, { v: 'single', l: '단일 음성' }]}
-                onChange={(v) => { stopSpeak(); s.setDeviceAB(v === 'split'); showToast(v === 'split' ? 'B 대사도 다른 음성으로 재생해요.' : 'B 대사도 A와 같은 음성으로 재생해요.'); }}
-              />
-            </Row>
-          ) : (
-            <Row label="화자 분리" description="이 기기에서는 중국어 음성이 1개뿐이라 B도 A와 같은 음성으로 재생해요.">
-              <span className="text-sm text-slate-500">A 음성으로 재생</span>
-            </Row>
-          )}
-        </Card>
-      </section>
-
-      <section>
-        <SectionHeader title="중국어 음성" subtitle={s.voiceMode === 'device' ? '기기·Google 온라인 음성 중 선택한 음성으로 읽어 줘요.' : '저장한 녹음 음성을 재생해요.'} />
-        <Card className="divide-y divide-slate-200">
           <Row label={`속도: ${s.ttsRate.toFixed(2)}×`} description="처음 배울 때는 0.80× 정도를 권해요.">
             <input
               type="range" min={0.6} max={1.4} step={0.05} value={s.ttsRate} className="w-40" aria-label="음성 속도"
               onChange={(e) => s.setTtsRate(Number(e.target.value))}
             />
+          </Row>
+          <Row label="편하게 듣기 문장 끊어 읽기" description="의미 단위가 나뉜 문장은 짧게 쉬었다가 이어 읽어요. 녹음 구절이 없으면 문장 전체를 읽어요.">
+            <Toggle label="편하게 듣기 문장 끊어 읽기" on={s.passiveChunk} onClick={() => s.setPassiveChunk(!s.passiveChunk)} />
+          </Row>
+          <Row label="편하게 듣기 레벨별 속도 자동" description="Lv.3·4에서는 선택한 속도보다 조금 느리게 읽어요.">
+            <Toggle label="편하게 듣기 레벨별 속도 자동" on={s.autoLevelRate} onClick={() => s.setAutoLevelRate(!s.autoLevelRate)} />
           </Row>
           <Row label={`TTS 음량: ${Math.round(s.ttsVolume * 100)}%`} description="기기 음성과 녹음 음성에 함께 적용돼요.">
             <input type="range" min={0.3} max={1} step={0.05} value={s.ttsVolume} aria-label="TTS 음량"
@@ -241,36 +234,50 @@ export default function SettingsPage() {
               {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{voiceLabel(v)}</option>)}
             </select>
           </Row>
-          {s.voiceMode === 'recorded' ? (
-            <Row label="대화 B 화자 음성" description="녹음 음성은 항상 B 대사를 준비된 B 음원으로 재생해요.">
-              <span className="text-sm text-slate-500">B 음원으로 재생</span>
-            </Row>
-          ) : (!s.deviceAB || voices.length <= 1 ? (
-            <Row label="대화 B 화자 음성" description={voices.length <= 1 ? '이 기기에서는 중국어 음성이 1개뿐이라 B도 A와 같은 음성으로 재생해요.' : '단일 음성 모드라 B 대사도 A와 같은 중국어 음성으로 재생해요.'}>
-              <span className="text-sm text-slate-500">A 음성으로 재생</span>
-            </Row>
-          ) : (
-            <Row label="대화 B 화자 음성" stack description="B 화자에게 A와 다른 중국어 기기 음성을 배정해요. 자동은 A와 다른 음성을 고르고, 없으면 A로 재생해요.">
-              <select aria-label="대화 B 화자 음성 선택" value={s.ttsVoiceUriB ?? ''}
-                onChange={(e) => { stopSpeak(); s.setTtsVoiceUriB(e.target.value || null); }}
-                className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-64">
-                <option value="">자동(다른 음성)</option>
-                {savedBZhMissing && <option value={s.ttsVoiceUriB ?? ''}>선택한 음성(기기에서 감지 안 됨)</option>}
-                {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{voiceLabel(v)}</option>)}
-              </select>
-            </Row>
-          ))}
         </Card>
-        <p className="mt-2 px-1 text-xs text-slate-500">기기 음성은 화자 분리를 고르면 A와 다른 중국어 음성을 B에 자동 배정하고, 다른 음성이 없으면 A로 재생해요. 단일 음성을 고르면 B도 A 음성으로 재생합니다. 녹음 음성은 항상 준비된 A/B 음원으로 화자를 분리해 재생합니다.</p>
-        <div className="mt-2"><VoiceSetupCard voices={voices} locale="zh-CN" languageLabel="중국어" externalUrl={externalUrl} onRefresh={refreshVoices} /></div>
+        <details ref={voiceSetup} className="mt-2 scroll-mt-20 rounded-xl border border-slate-200 bg-white p-3 text-sm">
+          <summary className="cursor-pointer font-semibold">고급 · 두 사람 목소리와 기기 음성 설치</summary>
+          <div className="mt-2 space-y-2">
+            <Card className="divide-y divide-slate-200">
+              {s.voiceMode === 'recorded' ? (
+                <Row label="화자 분리" description="녹음 음성은 A Xiaoxiao(여성) / B Yunxi(남성) 화자로 분리해 재생해요." stack>
+                  <span className="text-sm text-slate-500">A Xiaoxiao · B Yunxi</span>
+                </Row>
+              ) : voices.length > 1 ? (
+                <Row label="화자 분리" description="B 대사를 A와 다른 목소리로 재생해요. 단일 음성을 고르면 B도 A 음성으로 재생해요." stack>
+                  <Segmented<'split' | 'single'>
+                    value={s.deviceAB ? 'split' : 'single'}
+                    options={[{ v: 'split', l: '화자 분리(권장)' }, { v: 'single', l: '단일 음성' }]}
+                    onChange={(v) => { stopSpeak(); s.setDeviceAB(v === 'split'); showToast(v === 'split' ? 'B 대사도 다른 음성으로 재생해요.' : 'B 대사도 A와 같은 음성으로 재생해요.'); }}
+                  />
+                </Row>
+              ) : (
+                <Row label="화자 분리" description="다른 중국어 음성을 사용할 수 없으면 B도 A와 같은 음성으로 재생해요.">
+                  <span className="text-sm text-slate-500">A 음성으로 재생</span>
+                </Row>
+              )}
+              {s.voiceMode === 'device' && s.deviceAB && voices.length > 1 && (
+                <Row label="대화 B 화자 음성" stack description="B 화자에게 A와 다른 중국어 기기 음성을 배정해요. 자동은 A와 다른 음성을 고르고, 없으면 A로 재생해요.">
+                  <select aria-label="대화 B 화자 음성 선택" value={s.ttsVoiceUriB ?? ''}
+                    onChange={(e) => { stopSpeak(); s.setTtsVoiceUriB(e.target.value || null); }}
+                    className="w-full max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-64">
+                    <option value="">자동(다른 음성)</option>
+                    {savedBZhMissing && <option value={s.ttsVoiceUriB ?? ''}>선택한 음성(기기에서 감지 안 됨)</option>}
+                    {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{voiceLabel(v)}</option>)}
+                  </select>
+                </Row>
+              )}
+            </Card>
+            <VoiceSetupCard voices={voices} locale="zh-CN" languageLabel="중국어" externalUrl={externalUrl} onRefresh={refreshVoices} />
+            <VoiceHelp externalUrl={externalUrl} />
+          </div>
+        </details>
       </section>
-
-      <VoiceHelp externalUrl={externalUrl} />
 
       <section>
         <SectionHeader title="한국어 뜻 읽기" subtitle="교재 전체 듣기·10분 데일리는 원문 → 한국어, 편하게 듣기는 한국어 → 원문 순서로 읽어요." />
         <Card className="divide-y divide-slate-200">
-          <Row label="교재 전체 듣기" description="본문·회화·단어를 전체 듣기할 때 한국어 뜻을 읽어요.">
+          <Row label="교재 전체 듣기" description="대화와 단어를 전체 듣기할 때 한국어 뜻을 읽어요.">
             <Toggle label="교재 전체 듣기 한국어 뜻 읽기" on={s.lessonKoVoice} onClick={() => s.setLessonKoVoice(!s.lessonKoVoice)} />
           </Row>
           <Row label="10분 데일리·편하게 듣기" description="중국어와 한국어 번역을 읽어 줘요. 데일리의 따라 말하기 단계에서는 원문만 나와요.">
@@ -447,6 +454,10 @@ export default function SettingsPage() {
       <section>
         <SectionHeader title="정보" />
         <Card className="divide-y divide-slate-200">
+          <Link to="/series" className="flex items-center justify-between gap-3 px-4 py-3">
+            <span className="inline-flex items-center gap-2"><Icon name="apps" size={16} className="text-brand" /> Speak 앱 모음</span>
+            <Icon name="chevronRight" size={16} className="text-slate-400" />
+          </Link>
           <Link to="/settings/about" className="flex items-center justify-between gap-3 px-4 py-3">
             <span className="inline-flex items-center gap-2"><Icon name="info" size={16} className="text-brand" /> 앱 정보 · 라이선스</span>
             <Icon name="chevronRight" size={16} className="text-slate-400" />

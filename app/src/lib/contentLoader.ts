@@ -2,9 +2,23 @@ import type { Lesson, LessonMeta } from '../types/lesson';
 const B = import.meta.env.BASE_URL;
 let metaP: Promise<LessonMeta[]> | null = null;
 const volCache = new Map<number, Promise<Lesson[]>>();
-export const loadMeta = () => (metaP ??= fetch(`${B}data/lessons-meta.json`).then(r => r.json()));
+export const loadMeta = () => (metaP ??= fetch(`${B}data/lessons-meta.json`).then((response) => {
+  if (!response.ok) throw new Error('교재 목록을 불러오지 못했어요.');
+  return response.json() as Promise<LessonMeta[]>;
+}).catch(() => {
+  metaP = null;
+  return [];
+}));
 export const loadVol = (vol: number) => {
-  if (!volCache.has(vol)) volCache.set(vol, fetch(`${B}data/lessons-vol${vol}.json`).then(r => r.json()));
+  if (!volCache.has(vol)) {
+    volCache.set(vol, fetch(`${B}data/lessons-vol${vol}.json`).then((response) => {
+      if (!response.ok) throw new Error(`교재 ${vol}권을 불러오지 못했어요.`);
+      return response.json() as Promise<Lesson[]>;
+    }).catch((error: unknown) => {
+      volCache.delete(vol);
+      throw error;
+    }));
+  }
   return volCache.get(vol)!;
 };
 export const loadLesson = async (id: string) => {

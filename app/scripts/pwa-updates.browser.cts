@@ -8,8 +8,23 @@ const http = require('node:http');
 
 const root = path.resolve(__dirname, '../dist');
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-assert.ok(sw.includes('self.skipWaiting()'), '새 워커는 다른 탭 종료를 기다리지 않아야 한다.');
-const dictionary = JSON.parse(fs.readFileSync(path.join(root, 'data/word-dict.json'), 'utf8'));
+const indexRevision = /(url:"index.html",revision:")[^"]+/;
+assert.match(sw, indexRevision, '앱 시작 HTML은 버전별 설치 대상이어야 한다.');
+const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const migratedAudio = `(async () => {
+  if (!(await indexedDB.databases()).some(({ name }) => name === 'chintalk-audio')) return null;
+  return new Promise((resolve, reject) => {
+    const connection = indexedDB.open('chintalk-audio', 1);
+    connection.onerror = () => reject(connection.error);
+    connection.onsuccess = () => {
+      const db = connection.result;
+      const key = new URL('/ChinTalk/tts/abcdefabcdef.mp3', location.origin).href;
+      const file = db.transaction('files').objectStore('files').get(key);
+      file.onsuccess = () => { db.close(); resolve(file.result?.text() ?? null); };
+      file.onerror = () => { db.close(); reject(file.error); };
+    };
+  });
+})()`;
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
 assert.equal(manifest.start_url, '/ChinTalk/');
 assert.equal(manifest.id, '/ChinTalk/');
@@ -19,6 +34,7 @@ const mime = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'applicati
 let version = 0, failInstall = false, swRequests = 0, audioRequests = 0;
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  if (url.pathname === '/observer') return res.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>Update observer</title>');
   const relative = url.pathname.slice('/ChinTalk/'.length) || 'index.html';
   if (!url.pathname.startsWith('/ChinTalk/')) return res.writeHead(404).end();
   const absolute = path.resolve(root, relative);
@@ -27,13 +43,10 @@ const server = http.createServer((req, res) => {
   if (relative.startsWith('tts/')) { audioRequests++; return res.writeHead(503).end(); }
   if (relative === 'sw.js') {
     swRequests++;
-    content = sw.replace(/(url:"data\/word-dict.json",revision:")[^"]+/, `$1update-test-${version}`);
-    // 0: 기존 설치 방식. 2: 대기 중인 예전 워커의 수동 적용도 재현한다.
-    if (version === 0 || version === 2) content = content.replace('self.skipWaiting()',
-      'self.addEventListener("message",e=>{if(e.data?.type==="SKIP_WAITING")self.skipWaiting()})');
-  } else if (relative === 'data/word-dict.json') {
+    content = sw.replace(indexRevision, `$1update-test-${version}`);
+  } else if (relative === 'index.html') {
     if (failInstall) return res.writeHead(503).end();
-    content = JSON.stringify({ ...dictionary, __pwa_update_test: version });
+    content = index.replace('</head>', `<meta name="test-build" content="${version}" /></head>`);
   } else {
     try { content = fs.readFileSync(absolute); } catch { return res.writeHead(404).end(); }
   }
@@ -63,63 +76,64 @@ async function main() {
       await page.getByText('현재 최신 버전을 사용하고 있어요.', { exact: true }).waitFor();
       return page;
     };
-    const marker = page => page.evaluate(async () => (await (await fetch('/ChinTalk/data/word-dict.json')).json()).__pwa_update_test);
-    const apply = async page => {
-      await Promise.all([
-        page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
-        page.getByRole('button', { name: '새 버전 적용·다시 열기', exact: true }).first().click(),
-      ]);
-      assert.equal(page.url(), base, '업데이트 후 설정 화면이 아닌 설치 시작 주소에서 시작한다.');
-      await page.getByRole('link', { name: '설정', exact: true }).last().click();
-      await page.getByText('현재 최신 버전을 사용하고 있어요.', { exact: true }).waitFor();
+    const marker = page => page.locator('meta[name="test-build"]').getAttribute('content');
+    const updateNotice = '새 버전이 준비됐어요. 앱을 완전히 종료한 뒤 다시 열면 적용돼요.';
+    const waitForUpdate = page => page.getByText(updateNotice, { exact: true }).first().waitFor();
+    const check = page => page.getByRole('button', { name: '업데이트 확인', exact: true }).click();
+    // 같은 출처의 범위 밖 페이지에서 앱 창이 모두 종료된 동안의 활성화를 관찰한다.
+    const observer = await context.newPage();
+    await observer.goto(new URL('/observer', base).href);
+    assert.equal(await observer.evaluate(() => navigator.serviceWorker.controller), null);
+    const reopenAfterUpdate = async page => {
+      await observer.evaluate(async () => {
+        window.__incoming = (await navigator.serviceWorker.getRegistration('/ChinTalk/')).waiting;
+        if (!window.__incoming) throw new Error('설치된 새 워커가 대기 중이어야 합니다.');
+      });
+      await page.close();
+      await observer.waitForFunction(() => window.__incoming.state === 'activated');
+      return open();
     };
-    const page = await open();
+    let page = await open();
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     const other = await open();
-    assert.equal(await marker(page), 0);
+    assert.equal(await marker(page), '0');
     await page.evaluate(async () => {
       window.__session = 'active';
       localStorage.setItem('chintalk-progress', JSON.stringify({ version: 0, state: { done: { 'v1-01': true } } }));
-      await (await caches.open('chintalk-tts-audio')).put('/ChinTalk/tts/abcdefabcdef.mp3', new Response('saved-audio'));
-      await (await caches.open('tts-audio')).put('/SMCB/tts/keep.mp3', new Response('keep-smcb'));
+      const headers = { 'Content-Type': 'audio/mpeg' };
+      await (await caches.open('chintalk-tts-audio')).put('/ChinTalk/tts/abcdefabcdef.mp3', new Response('saved-audio', { headers }));
+      await (await caches.open('tts-audio')).put('/SMCB/tts/keep.mp3', new Response('keep-smcb', { headers }));
     });
+    await page.keyboard.press('Shift');
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await page.waitForFunction(migratedAudio);
+    await page.waitForFunction(async () => !(await (await caches.open('chintalk-tts-audio')).match('/ChinTalk/tts/abcdefabcdef.mp3')));
     await other.evaluate(() => { window.__session = 'other-active'; });
     const settings = await page.evaluate(() => localStorage.getItem('chintalk-settings'));
-    await page.evaluate(async () => { window.__previousWorker = (await navigator.serviceWorker.getRegistration()).active; });
+    await page.evaluate(() => { window.__previousWorker = navigator.serviceWorker.controller; });
     version = 1;
-    await page.getByRole('button', { name: '업데이트 확인', exact: true }).click();
-    await page.waitForFunction(async () => {
-      const registration = await navigator.serviceWorker.getRegistration();
-      return !registration.waiting && !registration.installing
-        && (await (await fetch('/ChinTalk/data/word-dict.json')).json()).__pwa_update_test === 1;
-    });
-    // 교체된 옛 워커의 종료 통지가 늦게 와도 성공한 업데이트를 실패로 바꾸면 안 된다.
-    await page.waitForFunction(() => window.__previousWorker.state === 'redundant', null, { timeout: 5000 });
-    await page.evaluate(() => {
-      if (window.__previousWorker.state !== 'redundant') throw new Error('이전 워커가 정상 교체되지 않았습니다.');
-      window.__previousWorker.dispatchEvent(new Event('statechange'));
-    });
-    await page.waitForTimeout(100);
-    assert.equal(await page.getByText('업데이트를 마치지 못했어요. 연결 후 다시 시도해 주세요.', { exact: true }).count(), 0, '옛 워커의 정상 종료는 업데이트 실패가 아니다.');
-    assert.equal(await page.evaluate(() => window.__session), 'active');
+    const before = swRequests;
+    await check(page);
+    await waitForUpdate(page);
+    assert.ok(swRequests > before, '수동 확인은 60초 제한 없이 실제 업데이트를 요청한다.');
+    assert.equal(await page.evaluate(() => window.__previousWorker === navigator.serviceWorker.controller), true);
+    assert.equal(await page.evaluate(() => window.__session), 'active', '업데이트가 대기 중이어도 열려 있는 학습 화면은 유지한다.');
     assert.equal(await other.evaluate(() => window.__session), 'other-active');
-    // 다른 탭을 그대로 둔 채 새 창을 열어도 최신 버전을 사용한다.
-    const next = await open();
-    assert.equal(await marker(next), 1);
-    await next.close();
-    await apply(page);
+    await other.close();
+    assert.equal(await page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration()).waiting), true);
+    assert.equal(await marker(page), '0');
+    page = await reopenAfterUpdate(page);
     assert.equal(await page.evaluate(() => window.__session), undefined);
-    assert.equal(await other.evaluate(() => window.__session), 'other-active');
-    assert.equal(await marker(page), 1);
+    assert.equal(await marker(page), '1');
     assert.equal(await page.evaluate(() => localStorage.getItem('chintalk-settings')), settings);
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('chintalk-progress')).state.done['v1-01']), true);
-    assert.equal(await page.evaluate(async () => (await (await caches.open('chintalk-tts-audio')).match('/ChinTalk/tts/abcdefabcdef.mp3')).text()), 'saved-audio');
+    assert.equal(await page.evaluate(migratedAudio), 'saved-audio');
     assert.equal(await page.evaluate(async () => (await (await caches.open('tts-audio')).match('/SMCB/tts/keep.mp3')).text()), 'keep-smcb');
     assert.match(await page.getByText(/현재 앱 버전/).textContent(), /현재 앱 버전 \S+ · \S+/);
-    console.log('PASS: existing installation updates with two tabs open; no forced reload; next launch and apply use new data; progress, settings and ChinTalk/SMCB audio survive');
+    console.log('PASS: staged update leaves both tabs intact; last scoped tab exit activates the next launch; progress, settings and ChinTalk/SMCB audio survive');
 
     const beforeCheckUrl = page.url();
-    await page.getByRole('button', { name: '업데이트 확인', exact: true }).click();
+    await check(page);
     await page.getByText('현재 최신 버전을 사용하고 있어요.', { exact: true }).waitFor();
     assert.equal(page.url(), beforeCheckUrl, '업데이트 확인만으로 다른 화면으로 이동하지 않는다.');
     await page.evaluate(() => {
@@ -130,34 +144,23 @@ async function main() {
     await page.getByText('현재 최신 버전을 사용하고 있어요.', { exact: true }).waitFor();
     assert.equal(page.url(), beforeCheckUrl, '연결 복구 시 자동 업데이트 확인도 설정 화면으로 이동시키지 않는다.');
 
-    version = 2;
-    const before = swRequests;
-    await page.getByRole('button', { name: '업데이트 확인', exact: true }).click();
-    await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration()).waiting);
-    assert.ok(swRequests > before, '수동 확인은 60초 제한 없이 실제 업데이트를 요청한다.');
-    assert.equal(await marker(page), 1);
-    await apply(page);
-    assert.equal(await marker(page), 2);
-    assert.equal(await other.evaluate(() => window.__session), 'other-active');
-    console.log('PASS: manual check bypasses automatic debounce and activates a legacy waiting worker without closing the other tab');
-
-    version = 3; failInstall = true;
-    await page.getByRole('button', { name: '업데이트 확인', exact: true }).click();
+    version = 2; failInstall = true;
+    await check(page);
     await page.getByText('업데이트를 마치지 못했어요. 연결 후 다시 시도해 주세요.', { exact: true }).waitFor();
-    assert.equal(await marker(page), 2);
+    assert.equal(await marker(page), '1');
     failInstall = false;
-    await page.getByRole('button', { name: '업데이트 확인', exact: true }).click();
-    await page.getByRole('button', { name: '새 버전 적용·다시 열기', exact: true }).first().waitFor();
-    await apply(page);
-    assert.equal(await marker(page), 3);
+    await check(page);
+    await waitForUpdate(page);
+    page = await reopenAfterUpdate(page);
+    assert.equal(await marker(page), '2');
     console.log('PASS: incomplete update retains usable old data, reports failure and succeeds on retry');
 
     await context.setOffline(true);
-    await page.getByRole('button', { name: '업데이트 확인', exact: true }).click();
+    await check(page);
     await page.getByText('인터넷 연결 후 업데이트를 확인해 주세요.', { exact: true }).waitFor();
     await page.reload();
     await page.getByRole('heading', { name: '설정', exact: true }).waitFor();
-    assert.equal(await marker(page), 3);
+    assert.equal(await marker(page), '2');
     assert.equal(audioRequests, 0, '기기 음성 모드는 업데이트 중에도 mp3를 자동으로 받지 않는다.');
     assert.deepEqual(errors, []);
     console.log('PASS: offline update message, offline restart and zero mp3 requests in device mode');
@@ -198,7 +201,9 @@ async function main() {
     await regular.locator('main h1').waitFor();
     const cdp = await tablet.newCDPSession(regular);
     assert.equal((await cdp.send('Page.getAppManifest')).errors.length, 0);
-    assert.deepEqual((await cdp.send('Page.getInstallabilityErrors')).installabilityErrors, []);
+    const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors');
+    // 임시 브라우저 컨텍스트는 설치가 제한되므로 매니페스트와 앱의 오류만 확인한다.
+    assert.deepEqual(installabilityErrors.filter(({ errorId }) => errorId !== 'in-incognito'), []);
     assert.equal(await regular.evaluate(() => JSON.parse(localStorage.getItem('chintalk-progress')).state.done['v1-01']), true);
     await tablet.setOffline(true);
     await compatibility.reload();

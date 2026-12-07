@@ -28,8 +28,12 @@ export default function HanText({ zh, pinyin, ruby, className, interactive = tru
                   <ruby
                     role={interactive ? 'button' : undefined}
                     tabIndex={interactive ? 0 : undefined}
+                    aria-haspopup={interactive ? 'dialog' : undefined}
                     aria-label={interactive ? `${c.ch} ${c.py ?? ''} 단어장` : undefined}
-                    onClick={interactive ? () => open({ zh, idx: c.idx, py: c.py }) : undefined}
+                    onClick={interactive ? (event) => {
+                      event.currentTarget.focus({ preventScroll: true });
+                      open({ zh, idx: c.idx, py: c.py });
+                    } : undefined}
                     onKeyDown={interactive ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open({ zh, idx: c.idx, py: c.py }); } } : undefined}
                     className={`han-ruby ${interactive ? 'cursor-pointer rounded hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand' : ''}`}
                   >

@@ -33,6 +33,10 @@ type S = {
   setStudySource: (source: StudySource) => void;
   passiveLock: boolean;
   setPassiveLock: (enabled: boolean) => void;
+  passiveChunk: boolean;
+  setPassiveChunk: (enabled: boolean) => void;
+  autoLevelRate: boolean;
+  setAutoLevelRate: (enabled: boolean) => void;
   /** 녹음 음성 모드에서 전체 음원을 자동 저장하고 중단된 다운로드를 이어받는다. */
   autoDownload: boolean;
   setAutoDownload: (v: boolean) => void;
@@ -88,6 +92,10 @@ export const useSettingsStore = create<S>()(
       setStudySource: (studySource) => set({ studySource }),
       passiveLock: false,
       setPassiveLock: (passiveLock) => set({ passiveLock }),
+      passiveChunk: false,
+      setPassiveChunk: (passiveChunk) => set({ passiveChunk }),
+      autoLevelRate: false,
+      setAutoLevelRate: (autoLevelRate) => set({ autoLevelRate }),
       autoDownload: true,
       setAutoDownload: (autoDownload) => set({ autoDownload }),
       lessonKoVoice: true,

@@ -16,6 +16,7 @@ export function useLessonRange(
     selected: ReadonlySet<string>;
     failed?: boolean;
   } | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -30,7 +31,7 @@ export function useLessonRange(
       if (active) setData({ request: requestedId, lessons: NO_LESSONS, selected: NO_IDS, failed: true });
     });
     return () => { active = false; };
-  }, [requestedId, initial, available]);
+  }, [requestedId, initial, available, attempt]);
 
   const current = data?.request === requestedId ? data : null;
   const lessons = current?.lessons ?? NO_LESSONS;
@@ -38,6 +39,10 @@ export function useLessonRange(
   const scope = useMemo(() => lessons.filter(({ id }) => selected.has(id)), [lessons, selected]);
   const setSelected = (next: ReadonlySet<string>) => setData((previous) =>
     previous?.request === requestedId ? { ...previous, selected: next } : previous);
+  const retry = () => {
+    setData(null);
+    setAttempt((value) => value + 1);
+  };
 
-  return { lessons, selected, scope, setSelected, loading: current === null, failed: !!current?.failed };
+  return { lessons, selected, scope, setSelected, retry, loading: current === null, failed: !!current?.failed };
 }

@@ -82,7 +82,7 @@ export default function SearchPage() {
               const lesson = meta.find((item) => item.id === entry.l);
               const content = <>
                 <div className="min-w-0 flex-1">
-                  <p lang="zh-CN" className="font-target text-xl font-semibold">{word}</p>
+                  <p lang="zh-CN" className="font-hanzi text-xl font-semibold">{word}</p>
                   <p className="text-sm text-slate-600">{entry.p}{entry.pos ? ` · ${entry.pos}` : ''}</p>
                   <p className="text-sm">{senseViews(entry).map((sense) => sense.korean).join(' / ')}</p>
                 </div>

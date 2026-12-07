@@ -33,8 +33,8 @@ function request<T>(mode: IDBTransactionMode, fn: (store: IDBObjectStore) => IDB
   return openDb().then((db) => new Promise<T>((resolve, reject) => {
     const tx = db.transaction(STORE, mode);
     const req = fn(tx.objectStore(STORE));
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
+    tx.oncomplete = () => resolve(req.result);
+    tx.onabort = () => reject(tx.error ?? req.error);
   }));
 }
 

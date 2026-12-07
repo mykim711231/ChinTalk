@@ -30,9 +30,9 @@ async function main() {
           body: relative === 'data/lessons-vol1.json' ? JSON.stringify(lessons) : fs.readFileSync(file) });
       } catch { await route.fulfill({ status: 404, body: '' }); }
     });
-    await context.addInitScript(() => {
+    await context.addInitScript(`
       localStorage.setItem('chintalk-settings', JSON.stringify({ version: 4, state: { onboarded: true, voiceMode: 'device', autoDownload: false, showPinyin: true, installDismissedAt: Date.now() } }));
-      window.__spoken = []; window.__scrolls = [];
+      window.__spoken = []; window.__scrolls = []; window.__cancels = 0;
       const timeout = window.setTimeout.bind(window), scroll = window.scrollTo.bind(window);
       window.setTimeout = (fn, ms, ...args) => timeout(fn, [400, 1000].includes(ms) ? 10 : ms, ...args);
       window.scrollTo = (...args) => { window.__scrolls.push(args); scroll(...args); };
@@ -41,9 +41,9 @@ async function main() {
       Object.defineProperty(window, 'speechSynthesis', { value: {
         getVoices: () => [{ name: '本机', lang: 'zh-CN', voiceURI: 'local', localService: true }],
         addEventListener: events.addEventListener.bind(events), removeEventListener: events.removeEventListener.bind(events),
-        cancel() {}, speak(u) { window.__utterance = u; window.__spoken.push(u.text); },
+        cancel() { window.__cancels += 1; }, speak(u) { window.__utterance = u; window.__spoken.push(u.text); u.onstart?.(); },
       } });
-    });
+    `);
     const page = await context.newPage(); page.setDefaultTimeout(15000); page.setDefaultNavigationTimeout(30000);
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     const current = () => page.locator('[data-playback-line][aria-current="true"]');
@@ -104,8 +104,8 @@ async function main() {
     console.log('PASS: quiz and recall cards replace the old blind/final stages without the play-all queue');
 
     await page.getByRole('link', { name: /과 참고/ }).click();
-    for (const tab of ['본문', '회화']) {
-      await page.getByRole('button', { name: tab, exact: true }).click();
+    for (const tab of ['기본 대화', '응용 대화']) {
+      await page.getByRole('tab', { name: tab, exact: true }).click();
       await page.getByRole('button', { name: `${tab} 전체 듣기`, exact: true }).click();
       await visible(0);
       // 한글 포함 재생: 중국어 다음 한글이 나오므로 문장마다 종료 콜백이 두 번 필요하다.
@@ -122,8 +122,40 @@ async function main() {
       assert.equal(await page.evaluate(() => window.__spoken.length), n);
     }
     assert.ok(await page.evaluate(() => window.__scrolls.some(args => args[0]?.behavior === 'instant')));
+
+    const basicTab = page.getByRole('tab', { name: '기본 대화' });
+    const appliedTab = page.getByRole('tab', { name: '응용 대화' });
+    await basicTab.click();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await appliedTab.getAttribute('aria-selected'), 'true');
+    const appliedPanel = page.getByRole('tabpanel', { name: '응용 대화' });
+    assert.equal(await appliedTab.getAttribute('aria-controls'), await appliedPanel.getAttribute('id'));
+    assert.ok(await appliedTab.evaluate(el => el === document.activeElement));
+    await page.keyboard.press('ArrowLeft');
+    await page.getByRole('button', { name: '기본 대화 전체 듣기', exact: true }).click();
+    await visible(0);
+    const trigger = page.getByRole('tabpanel', { name: '기본 대화' }).locator('[aria-haspopup="dialog"]').first();
+    const beforeOpen = await page.evaluate(() => window.__spoken.length);
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    const sheet = page.getByRole('dialog', { name: '단어장' });
+    await sheet.getByRole('heading', { name: '출처' }).first().waitFor();
+    assert.equal(await current().count(), 0, 'opening the word sheet stops active lesson playback');
+    await page.evaluate(() => window.__utterance.onend?.());
+    await page.waitForTimeout(350);
+    assert.equal(await page.evaluate(() => window.__spoken.length), beforeOpen);
+    assert.ok(await sheet.getByRole('button', { name: '닫기' }).evaluate(el => el === document.activeElement));
+    await sheet.getByRole('button', { name: '단어 발음 듣기' }).first().click();
+    await sheet.getByRole('button', { name: '단어 발음 멈추기' }).waitFor();
+    const beforeClose = await page.evaluate(() => window.__cancels);
+    await page.keyboard.press('Escape');
+    await page.locator('#word-sheet-title').waitFor({ state: 'detached' });
+    assert.ok(await trigger.evaluate(el => el === document.activeElement));
+    await page.waitForFunction(previous => window.__cancels > previous, beforeClose);
+    console.log('PASS: keyboard lesson tabs, word sheet source and focus, canceled lesson playback and pronunciation');
+
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.getByRole('button', { name: '본문', exact: true }).click();
+    await page.getByRole('tab', { name: '기본 대화', exact: true }).click();
     await page.getByRole('button', { name: /^심화 학습/ }).click();
     await page.getByRole('button', { name: '3. 따라 말하기', exact: true }).click();
     await page.evaluate(() => { window.__scrolls = []; });
@@ -131,6 +163,22 @@ async function main() {
     await page.waitForTimeout(700); await visible(0);
     assert.ok(await page.evaluate(() => window.__scrolls.some(args => args[0]?.behavior === 'instant')));
     await stop();
+
+    await page.addInitScript('HTMLDialogElement.prototype.showModal = undefined;');
+    await page.goto(`${base}#/lesson/v1-01`);
+    await page.reload({ waitUntil: 'commit' });
+    await trigger.click();
+    await sheet.waitFor();
+    await sheet.getByRole('heading', { name: '출처' }).first().waitFor();
+    assert.equal(await page.locator('#root').getAttribute('inert'), '');
+    assert.equal(await page.locator('#root').getAttribute('aria-hidden'), 'true');
+    await page.keyboard.press('Shift+Tab');
+    assert.ok(await sheet.evaluate(el => el.contains(document.activeElement)));
+    await page.keyboard.press('Escape');
+    await sheet.waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('#root').getAttribute('inert'), null);
+    assert.ok(await trigger.evaluate(el => el === document.activeElement));
+
     assert.deepEqual(errors, []);
     console.log('PASS: lesson body/dialogue auto-follow, individual playback cancels the queue, instant scrolling, no browser errors');
     await context.close();

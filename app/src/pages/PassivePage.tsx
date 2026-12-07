@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { onPlaybackExit, playbackDelay } from '../lib/playbackLifecycle';
 import { Link, useSearchParams } from 'react-router-dom';
 import { loadLesson } from '../lib/contentLoader';
-import { playPassive, stopPassive } from '../lib/tts';
+import { bMp3Url, isSpeakerB, mp3Url, playPassive, stopPassive } from '../lib/tts';
+import { useProgressStore } from '../stores/useProgressStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
@@ -12,6 +13,7 @@ import { useLessonRange } from '../hooks/useLessonRange';
 import { studyLines, studySourceLabel } from '../lib/studyContent';
 import { useStudySource } from '../hooks/useStudySource';
 import { isBasicMode } from '../lib/compatibility';
+import type { Verse } from '../types/lesson';
 
 type Mode = 'one' | 'all' | 'shuffle';
 const MODES: { v: Mode; l: string; icon: string }[] = [
@@ -21,16 +23,27 @@ const MODES: { v: Mode; l: string; icon: string }[] = [
 ];
 const btnBrand = 'inline-flex items-center gap-1.5 rounded-full bg-brand text-white text-sm font-semibold px-4 py-2 disabled:opacity-40';
 
-/** 선택한 범위의 본문·회화를 선택한 음성 방식으로 반복 재생한다. */
+const LEVEL_RATE: Record<number, number> = { 1: 1, 2: 1, 3: 0.85, 4: 0.8 };
+const gapFor = (text: string) => Math.min(1800, 600 + Math.max(0, [...text.replace(/\s+/g, '')].length - 12) * 40);
+const meaningUnits = ({ zh, phrases, chunks }: Verse): string[] => {
+  const chars = [...zh];
+  if (phrases?.length && phrases[phrases.length - 1] === chars.length) {
+    return phrases.map((end, index) => chars.slice(phrases[index - 1] ?? 0, end).join(''));
+  }
+  return chunks.map((chunk) => chunk.zh);
+};
+
+/** 선택한 범위의 기본·응용 대화를 반복 재생한다. */
 export default function PassivePage() {
   const basic = isBasicMode();
   const { source } = useStudySource();
   const [params] = useSearchParams();
   const requestedId = params.get('id');
   const range = useLessonRange(requestedId, 'all');
-  const rate = useSettingsStore((s) => s.ttsRate);
+  const passiveLast = useProgressStore((state) => state.passiveLast);
+  const setPassiveLast = useProgressStore((state) => state.setPassiveLast);
   const [mode, setMode] = useState<Mode>('all');
-  const [cur, setCur] = useState<string | null>(requestedId);
+  const [cur, setCur] = useState<string | null>(requestedId ?? passiveLast ?? null);
   const currentId = cur && range.selected.has(cur) ? cur : range.scope[0]?.id ?? '';
   const [playing, setPlaying] = useState(false);
   const passiveLock = useSettingsStore((s) => s.passiveLock);
@@ -51,13 +64,18 @@ export default function PassivePage() {
     setPlaying(false);
     if (!basic && 'mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
   }, [basic]);
+  const pause = useCallback(() => {
+    if (!session.current) return;
+    stop();
+    setPaused(true);
+  }, [stop]);
 
   useEffect(() => {
     stop();
     checkpoint.current = null;
     setPaused(false);
     setNote(null);
-    setCur(requestedId);
+    setCur(requestedId ?? useProgressStore.getState().passiveLast ?? null);
   }, [requestedId, stop]);
 
   const resetPlayback = () => {
@@ -72,11 +90,7 @@ export default function PassivePage() {
     range.setSelected(next);
   };
 
-  useEffect(() => onPlaybackExit(() => {
-    if (!session.current) return;
-    stop();
-    setPaused(true);
-  }), [stop]);
+  useEffect(() => onPlaybackExit(pause), [pause]);
 
   const playFrom = useCallback(async (startId: string, resume = false) => {
     if (document.hidden || !listRef.current.some(({ id }) => id === startId)) return;
@@ -85,6 +99,7 @@ export default function PassivePage() {
     session.current = controller;
     const { signal } = controller;
     stopPassive();
+    useOfflineStore.setState({ playbackError: null });
     setPaused(false);
     setUnlocked(false);
     if (!resume) checkpoint.current = null;
@@ -95,8 +110,14 @@ export default function PassivePage() {
     while (id && !signal.aborted) {
       const m = listRef.current.find((x) => x.id === id);
       const lesson = await loadLesson(id);
-      if (!lesson || !m || signal.aborted) break;
+      if (!m || signal.aborted) break;
+      if (!lesson) {
+        setNote('과 내용을 불러오지 못했어요. 연결을 확인한 뒤 다시 재생해 주세요.');
+        break;
+      }
+      setNote(null);
       setCur(id);
+      if (useProgressStore.getState().passiveLast !== id) setPassiveLast(id);
       if (!basic && 'mediaSession' in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({ title: `${lesson.no}. ${lesson.titleZh} · ${studySourceLabel(source)}`, artist: 'ChinTalk', album: `Vol.${lesson.vol}` });
         navigator.mediaSession.playbackState = 'playing';
@@ -106,10 +127,11 @@ export default function PassivePage() {
       const offset = position?.id === id && position.selection === source ? position.index : 0;
       let played = offset;
       for (let index = offset; index < lines.length; index++) {
-        const { verse: v } = lines[index];
+        const { verse: v, speaker } = lines[index];
         checkpoint.current = { id, selection: source, index };
         if (signal.aborted) return;
-        const { koVoice, koRate } = useSettingsStore.getState();
+        const { koVoice, koRate, ttsRate, passiveChunk, autoLevelRate, voiceMode } = useSettingsStore.getState();
+        const rate = Math.min(1.4, Math.max(0.6, autoLevelRate ? ttsRate * (LEVEL_RATE[lesson.level] ?? 1) : ttsRate));
         const koText = koVoice ? v.ko : '';
         if (koText) { // 편하게 듣기는 한국어 → 원문 순서로 고정
           await playbackDelay(300, signal);
@@ -117,10 +139,20 @@ export default function PassivePage() {
           await playPassive(koText, koRate, 'ko');
           if (signal.aborted) return;
         }
-        if (await playPassive(v.zh, rate, 'zh', lines[index].speaker)) played++;
+        const chunks = passiveChunk ? meaningUnits(v).filter((text) => text.trim()) : [];
+        const segmentAudio = isSpeakerB(speaker) ? bMp3Url : mp3Url;
+        const split = chunks.length > 1 && (voiceMode === 'device'
+          || (await Promise.all(chunks.map(segmentAudio))).every(Boolean));
         if (signal.aborted) return;
-        if (useOfflineStore.getState().playbackError) { stop(); return; }
-        await playbackDelay(700, signal);
+        let heard = false;
+        for (const text of split ? chunks : [v.zh]) {
+          heard = (await playPassive(text, rate, 'zh', speaker)) || heard;
+          if (signal.aborted) return;
+          if (useOfflineStore.getState().playbackError) { stop(); return; }
+          await playbackDelay(split ? 300 : gapFor(text), signal);
+          if (signal.aborted) return;
+        }
+        if (heard) played++;
       }
       if (signal.aborted) return;
       if (!played) setNote('이 과에서 선택한 대상을 재생하지 못했어요. 다른 과나 대상을 선택해 주세요.');
@@ -142,7 +174,7 @@ export default function PassivePage() {
       setPlaying(false);
       if (!basic && 'mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
     }
-  }, [rate, source, stop, basic]);
+  }, [source, stop, basic, setPassiveLast]);
 
   // 잠금화면/알림 컨트롤
   useEffect(() => {
@@ -154,27 +186,25 @@ export default function PassivePage() {
       const i = Math.max(0, list.findIndex((x) => x.id === cur));
       void playFrom(list[(i + d + list.length) % list.length].id);
     };
-    ms.setActionHandler('pause', stop);
+    ms.setActionHandler('pause', pause);
     ms.setActionHandler('play', () => { if (currentId) void playFrom(currentId, true); });
     ms.setActionHandler('nexttrack', () => step(1));
     ms.setActionHandler('previoustrack', () => step(-1));
     return () => { (['pause', 'play', 'nexttrack', 'previoustrack'] as const).forEach((a) => ms.setActionHandler(a, null)); };
-  }, [cur, currentId, playFrom, stop, basic]);
+  }, [cur, currentId, playFrom, pause, basic]);
 
   useEffect(() => () => { session.current?.abort(); session.current = null; stopPassive(); }, []);
 
-  const showEmpty = !range.loading && !range.failed && range.lessons.length === 0;
   return (
     <main className="p-4 pb-28 space-y-4">
       <h1 className="text-xl font-bold inline-flex items-center gap-2"><Icon name="headphones" size={22} className="text-brand" /> 편하게 듣기</h1>
-      <p className="text-sm text-slate-600">모든 과의 본문·회화를 바로 듣고 반복할 수 있어요. 화면을 켜 둔 상태에서 사용해 주세요.</p>
-      <p className="text-sm text-brand">전체 학습 대상: 본문+회화</p>
+      <p className="text-sm text-slate-600">기본·응용 대화를 차례로 들려줘요. 마지막으로 들은 과부터 이어서 재생해요. 화면을 켜 둔 상태에서 사용해 주세요.</p>
 
       {range.loading && <p role="status" className="text-sm text-slate-500">교재 목록을 불러오는 중이에요.</p>}
-      {range.failed && <p role="status" className="text-sm text-slate-600">교재 목록을 불러오지 못했어요.</p>}
-      {showEmpty && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center">
-          <p className="text-sm text-slate-600">과 목록이 비어 있어요. 잠시 후 다시 시도해 주세요.</p>
+      {range.failed && (
+        <div className="card space-y-2">
+          <p role="status" className="text-sm text-slate-600">교재 목록을 불러오지 못했어요.</p>
+          <button type="button" onClick={range.retry} className="min-h-11 rounded-full border border-brand px-3 text-sm font-semibold text-brand">교재 다시 불러오기</button>
         </div>
       )}
       {range.lessons.length > 0 && <LessonRange lessons={range.lessons} selected={range.selected} onChange={changeRange} />}
@@ -182,10 +212,10 @@ export default function PassivePage() {
         <>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="반복 모드">
             {MODES.map((entry) => (
-              <button key={entry.v} type="button" role="radio" aria-checked={mode === entry.v} onClick={() => setMode(entry.v)}
-                className={'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm ' + (mode === entry.v ? 'border-brand bg-brand text-white' : 'border-slate-300 bg-white')}>
+              <label key={entry.v} className={'inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand ' + (mode === entry.v ? 'border-brand bg-brand text-white' : 'border-slate-300 bg-white')}>
+                <input type="radio" name="passive-repeat-mode" checked={mode === entry.v} onChange={() => setMode(entry.v)} className="sr-only" />
                 <Icon name={entry.icon} size={14} /> {entry.l}
-              </button>
+              </label>
             ))}
           </div>
           {range.scope.length > 0 && (
@@ -201,7 +231,7 @@ export default function PassivePage() {
           )}
           <div className="flex items-center gap-2">
             {playing ? (
-              <button type="button" className={btnBrand} onClick={stop}><Icon name="pause" size={16} /> 멈춤</button>
+              <button type="button" className={btnBrand} onClick={pause}><Icon name="pause" size={16} /> 멈춤</button>
             ) : (
               <button type="button" className={btnBrand} disabled={!currentId} onClick={() => void playFrom(currentId, true)}>
                 <Icon name="play" size={16} /> {paused ? '이어서 듣기' : '재생'}
@@ -223,7 +253,7 @@ export default function PassivePage() {
           title={(() => { const lesson = range.lessons.find((item) => item.id === currentId); return lesson ? `${lesson.vol}권 ${lesson.no}과 · ${lesson.titleKo}` : ''; })()}
           onUnlock={() => setUnlocked(true)} />
       )}
-      {!showEmpty && <Link to="/study" className="block text-center text-sm text-slate-500 underline">학습 메뉴</Link>}
+      <Link to="/study" className="block text-center text-sm text-slate-500 underline">학습 메뉴</Link>
     </main>
   );
 }

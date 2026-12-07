@@ -53,8 +53,8 @@ export default defineConfig({
         start_url: '/ChinTalk/',
         scope: '/ChinTalk/',
         display: 'standalone',
-        background_color: '#0f766e',
-        theme_color: '#0f766e',
+        background_color: '#C2410C',
+        theme_color: '#C2410C',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -63,7 +63,7 @@ export default defineConfig({
       },
       workbox: {
         // 전권 교재·사전·음원 목록은 설치와 버전 업데이트에 포함한다.
-        globPatterns: ['**/*.{js,css,html,svg,webmanifest}', 'data/lessons-meta.json'],
+        globPatterns: ['**/*.{js,css,html,svg,webmanifest}', 'data/lessons-meta.json', 'series/*.png'],
         cleanupOutdatedCaches: true,
         skipWaiting: false,
         clientsClaim: true,

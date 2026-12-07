@@ -30,7 +30,7 @@ async function main() {
         try { await route.fulfill({ contentType: mime[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) }); }
         catch { await route.fulfill({ status: 404, body: '' }); }
       });
-      await context.addInitScript(() => {
+      await context.addInitScript(`
         if (!localStorage.getItem('chintalk-settings')) localStorage.setItem('chintalk-settings', JSON.stringify({ version: 4, state: {
           onboarded: true, voiceMode: 'device', autoDownload: false, showPinyin: true, installDismissedAt: Date.now(),
         } }));
@@ -43,7 +43,7 @@ async function main() {
           cancel() {}, speak(u) { window.__utterance = u; window.__spoken.push(u.text); },
         } });
         Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia() { window.__micRequests++; throw new Error('unexpected microphone request'); } } });
-      });
+      `);
       const page = await context.newPage(); page.setDefaultTimeout(15000);
       const errors = []; page.on('pageerror', e => errors.push(e.message));
       const go = async route => { await page.goto(`${base}${entry}#${route}`); await page.locator('main h1').waitFor(); };
@@ -53,27 +53,29 @@ async function main() {
       assert.equal(await page.getByRole('link', { name: /^심화 학습(?! 복습)/ }).count(), basic ? 0 : 1, name);
       if (basic) {
         await page.getByRole('link', { name: /^교재 학습/ }).waitFor();
-        await page.getByRole('combobox', { name: '학습할 과' }).selectOption('v8-20');
-        assert.equal(await page.getByRole('link', { name: /^교재 학습/ }).getAttribute('href'), '#/lesson/v8-20');
+        await page.getByRole('link', { name: '교재 목차', exact: true }).click();
+        await page.getByRole('button', { name: 'Lv.4', exact: true }).click();
+        await page.getByRole('button', { name: /^8권/ }).click();
+        await page.locator('a[href="#/lesson/v8-20"]').waitFor();
         await go('/lesson/v1-01');
-        await page.getByRole('button', { name: '본문', exact: true }).click();
-        await page.getByRole('button', { name: '본문 전체 듣기', exact: true }).waitFor();
+        await page.getByRole('tab', { name: '기본 대화', exact: true }).click();
+        await page.getByRole('button', { name: '기본 대화 전체 듣기', exact: true }).waitFor();
         assert.equal(await page.getByRole('button', { name: /심화 학습/ }).count(), 0);
         assert.ok(await page.locator('ruby rt').count());
-        await page.getByRole('button', { name: '본문 전체 듣기', exact: true }).click();
+        await page.getByRole('button', { name: '기본 대화 전체 듣기', exact: true }).click();
         assert.equal(await page.evaluate(() => window.__spoken[0]), lesson.text[0].zh);
         await page.getByRole('button', { name: '멈추기', exact: true }).click();
-        await page.getByRole('button', { name: '회화', exact: true }).click();
-        await page.getByRole('button', { name: '회화 전체 듣기', exact: true }).click();
+        await page.getByRole('tab', { name: '응용 대화', exact: true }).click();
+        await page.getByRole('button', { name: '응용 대화 전체 듣기', exact: true }).click();
         assert.equal(await page.evaluate(() => window.__spoken.at(-1)), lesson.dialogs[0].turns[0].verse.zh);
         await page.getByRole('button', { name: '멈추기', exact: true }).click();
         await go('/lesson/v1-01/mastery');
-        await page.getByRole('heading', { name: '심화 학습 이용 안내', exact: true }).waitFor();
+        await page.getByRole('heading', { name: '회화 학습 이용 안내', exact: true }).waitFor();
         assert.equal(await page.getByRole('button', { name: '3. 따라 말하기', exact: true }).count(), 0);
         await go('/daily?id=v1-01');
         await page.getByRole('heading', { name: '10분 데일리 이용 안내', exact: true }).waitFor();
         await go('/passive?source=all');
-        await page.getByText('바로 듣기 160/160과', { exact: true }).waitFor();
+        await page.getByRole('combobox', { name: '재생할 과' }).locator('option[value="v8-20"]').waitFor({ state: 'attached' });
         await page.getByRole('button', { name: '재생', exact: true }).click();
         await page.waitForFunction(() => window.__spoken.length > 0);
         await page.getByRole('button', { name: '멈춤', exact: true }).click();

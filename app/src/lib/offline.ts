@@ -44,7 +44,7 @@ export async function allAudioUrls(signal?: AbortSignal): Promise<string[]> {
   return [...new Set(manifests.flat())].map((file) => `${B}tts/${file}`);
 }
 
-/** 과거 Cache Storage 기반 음원을 IndexedDB로 옮기고 캐시를 비운다. */
+/** ChinTalk 음원을 IndexedDB로 옮긴 뒤 성공한 원본 항목을 지운다. */
 export async function migrateAudioCache(): Promise<void> {
   if (!audioStoreSupported()) return;
   const legacyNames = ['tts-audio', TTS_CACHE];
@@ -56,10 +56,11 @@ export async function migrateAudioCache(): Promise<void> {
       if (!request.url.startsWith(prefix)) continue;
       const response = await legacy.match(request);
       if (!response || !isAudio(response)) continue;
-      if (await audioStore.has(request.url)) continue;
-      try { await audioStore.put(request.url, await response.blob()); } catch { break; }
+      if (!(await audioStore.has(request.url))) {
+        try { await audioStore.put(request.url, await response.blob()); } catch { break; }
+      }
+      await legacy.delete(request);
     }
-    await caches.delete(name);
   }
 }
 

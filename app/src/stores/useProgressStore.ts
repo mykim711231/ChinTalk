@@ -9,6 +9,7 @@ type P = {
   /** 읽기 완료 (§6.5) — 해금과 무관 */
   done: Record<string, true>;
   last?: string;
+  passiveLast?: string;
   /** 마스터리 완료(Final Check 5점 자기평가) */
   mastered: Record<string, MasteryResult>;
   /** 본문·회화별 마스터리 평가. 기존 mastered 기록은 본문 평가로 유지한다. */
@@ -21,6 +22,7 @@ type P = {
   markDone: (id: string) => void;
   markUndone: (id: string) => void;
   setLast: (id: string) => void;
+  setPassiveLast: (id: string) => void;
   markMastered: (id: string, score: number, source?: MasterySource) => void;
   markDaily: (id: string, source?: MasterySource) => void;
 };
@@ -54,6 +56,7 @@ export const useProgressStore = create<P>()(persist((set) => ({
     return { done };
   }),
   setLast: (last) => set({ last }),
+  setPassiveLast: (passiveLast) => set({ passiveLast }),
   markMastered: (id, score, source = 'text') => set((s) => {
     const at = toLocalDateKey();
     const result = { score, at };

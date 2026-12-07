@@ -34,10 +34,11 @@ async function main() {
         const file = path.resolve(root, relative);
         if (relative.startsWith('tts/')) audioRequests++;
         if (!url.pathname.startsWith('/ChinTalk/') || !file.startsWith(root + path.sep)) return route.fulfill({ status: 404, body: '' });
+        if (relative === 'data/zh-tts-manifest.json' || relative === 'data/zh-b-tts-manifest.json') return route.fulfill({ json: {} });
         try { await route.fulfill({ contentType: mime[path.extname(file)] || 'application/octet-stream', body: relative === 'data/lessons-vol1.json' ? JSON.stringify(lessons) : fs.readFileSync(file) }); }
         catch { await route.fulfill({ status: 404, body: '' }); }
       });
-      await context.addInitScript(() => {
+      await context.addInitScript(`
         if (!localStorage.getItem('chintalk-settings')) localStorage.setItem('chintalk-settings', JSON.stringify({ version: 4, state: {
           onboarded: true, voiceMode: 'device', autoDownload: false, showZh: false, showPinyin: false, showKo: true, showMeaningUnits: true, installDismissedAt: Date.now(),
         } }));
@@ -50,14 +51,14 @@ async function main() {
         Object.defineProperty(window, 'speechSynthesis', { value: {
           getVoices: () => window.__voices,
           addEventListener: events.addEventListener.bind(events), removeEventListener: events.removeEventListener.bind(events),
-          cancel() {}, speak(u) { window.__utterance = u; window.__spoken.push(u.text); },
+          cancel() {}, speak(u) { window.__utterance = u; window.__spoken.push(u.text); u.onstart?.(); },
         } });
-      });
+      `);
       const page = await context.newPage(); page.setDefaultTimeout(15000);
       const errors = []; page.on('pageerror', e => errors.push(e.message));
       await page.goto(`${base}#/lesson/v1-02`);
-      await page.getByRole('button', { name: '본문', exact: true }).click();
-      await page.getByRole('button', { name: '본문 10회 학습 듣기', exact: true }).waitFor();
+      await page.getByRole('tab', { name: '기본 대화', exact: true }).click();
+      await page.getByRole('button', { name: '기본 대화 10회 학습 듣기', exact: true }).waitFor();
       const settings = await page.evaluate(() => localStorage.getItem('chintalk-settings'));
       const current = () => page.locator('[data-playback-line][aria-current=true]');
       const restored = async () => {
@@ -70,8 +71,8 @@ async function main() {
       };
       const delaysOf = (expected) => page.evaluate((exp) => exp.filter((ms) => window.__delays.includes(ms)).length, expected);
       const run = async (tab, verses) => {
-        const passes = tab === '회화' ? dialogPasses : fullPasses;
-        await page.getByRole('button', { name: tab, exact: true }).click();
+        const passes = tab === '응용 대화' ? dialogPasses : fullPasses;
+        await page.getByRole('tab', { name: tab, exact: true }).click();
         await page.evaluate(() => { window.__spoken = []; window.__delays = []; });
         await page.getByRole('button', { name: `${tab} 10회 학습 듣기`, exact: true }).click();
         const expected = [];
@@ -108,30 +109,29 @@ async function main() {
         await restored();
       };
       const runVocab = async () => {
-        await page.getByRole('button', { name: '단어', exact: true }).click();
+        await page.getByRole('tab', { name: '주요 단어', exact: true }).click();
         await page.evaluate(() => { window.__spoken = []; window.__delays = []; });
-        await page.getByRole('button', { name: '단어 5회 학습 듣기', exact: true }).click();
+        await page.getByRole('button', { name: '주요 단어 5회 학습 듣기', exact: true }).click();
         for (let pass = 0; pass < 5; pass++) for (let i = 0; i < vocab.length; i++) {
           await page.waitForFunction(n => window.__spoken.length === n, pass * vocab.length + i + 1);
           await page.getByRole('status').filter({ hasText: `${pass + 1}/5회 · ${vocabPasses[pass][0]} · ${i + 1}/${vocab.length}단어` }).waitFor();
           const card = current(); const [, zh, py, ko] = vocabPasses[pass];
           assert.equal(await card.getAttribute('data-playback-line'), String(i));
           assert.equal(await card.locator('.reading-zh').count(), zh ? 1 : 0);
-          assert.equal(await card.locator('.reading-pinyin').count() > 0, py);
+          assert.equal(await card.locator('.reading-pinyin, .reading-zh rt').count() > 0, py);
           assert.equal(await card.getByText(vocab[i].ko, { exact: true }).count(), ko ? 1 : 0);
-          assert.equal(await card.getByText(vocab[i].exZh, { exact: true }).count(), pass === 0 ? 1 : 0);
+          assert.equal(await card.getByRole('button', { name: '예문 듣기', exact: true }).count(), pass === 0 ? 1 : 0);
           await page.evaluate(() => window.__utterance.onend?.());
         }
         await page.getByText('5회 학습 듣기를 마쳤어요. 기존 표시 설정으로 돌아왔어요.', { exact: true }).waitFor();
         assert.deepEqual(await page.evaluate(() => window.__spoken), Array.from({ length: vocabPasses.length }, () => vocab.map(v => v.zh)).flat());
         assert.equal(await delaysOf(leadsOf(vocab, 1500, 200)) >= vocab.length, true); // 한글만 회차에만 재생 전 대기(길이 비례)
-        assert.equal(await current().count(), 0); // 단어 탭은 표시 칩이 비활성이라 설정 저장값만 확인
-        assert.equal(await page.evaluate(() => localStorage.getItem('chintalk-settings')), settings);
+        await restored();
       };
-      await run('본문', body);
+      await run('기본 대화', body);
       await runVocab();
-      // 문법: 가림 단계 없이 전체 듣기만 제공하고, 한글 해설은 줄마다 한 번 더 읽는다.
-      const runReadOnly = async (tab, once, withKo) => {
+      // 문법: 가림 단계 없이 중국어 예문 전체 듣기만 제공한다.
+      const runReadOnly = async (tab, once) => {
         await page.getByRole('button', { name: tab, exact: true }).click();
         assert.equal(await page.getByRole('button', { name: /회 학습 듣기/ }).count(), 0);
         const n = await page.locator('[data-playback-line]').count();
@@ -139,19 +139,18 @@ async function main() {
         await page.evaluate(() => { window.__spoken = []; });
         await page.getByRole('button', { name: once, exact: true }).click();
         for (let i = 0; i < n; i++) {
-          await page.waitForFunction(k => window.__spoken.length === k, withKo ? i * 2 + 1 : i + 1);
+          await page.waitForFunction(k => window.__spoken.length === k, i + 1);
           assert.equal(await current().getAttribute('data-playback-line'), String(i));
           await page.evaluate(() => window.__utterance.onend?.());
-          if (withKo) { await page.waitForFunction(k => window.__spoken.length === k, i * 2 + 2); await page.evaluate(() => window.__utterance.onend?.()); }
         }
         await page.waitForFunction(() => !document.querySelector('[data-playback-line][aria-current=true]'));
         const spoken = await page.evaluate(() => window.__spoken);
-        assert.equal(spoken.length, withKo ? n * 2 : n);
-        assert.ok(spoken.filter((_, i) => !withKo || i % 2 === 0).every(t => /[一-鿿]/.test(t)));
+        assert.equal(spoken.length, n);
+        assert.ok(spoken.every(t => /[一-鿿]/.test(t)));
       };
-      await runReadOnly('문법', '문법 전체 듣기', true);
-      for (const [tab, label] of [['본문', '본문 전체 듣기'], ['회화', '회화 전체 듣기']]) {
-        await page.getByRole('button', { name: tab, exact: true }).click();
+      await runReadOnly('문법', '문법 전체 듣기');
+      for (const [tab, label] of [['기본 대화', '기본 대화 전체 듣기'], ['응용 대화', '응용 대화 전체 듣기']]) {
+        await page.getByRole('tab', { name: tab, exact: true }).click();
         await page.evaluate(() => { window.__spoken = []; });
         await page.getByRole('button', { name: label, exact: true }).click();
         await page.waitForFunction(() => window.__spoken.length === 1);
@@ -162,42 +161,42 @@ async function main() {
         await page.getByRole('button', { name: '멈추기', exact: true }).click();
       }
       await context.setOffline(true);
-      await run('회화', dialog);
+      await run('응용 대화', dialog);
       await context.setOffline(false);
       console.log(`PASS: ${basic ? 'basic mode' : 'full mode'}: whole-body and multi-section dialogue repeat exactly ten times (five for vocab), captions match each pass, follow at 320px, offline device voice, original settings preserved`);
 
       // 새 재생으로 교체한 뒤 이전 음성의 종료 콜백이 와도 새 큐·표시를 지우면 안 된다.
-      await page.getByRole('button', { name: '본문', exact: true }).click();
-      await page.getByRole('button', { name: '본문 10회 학습 듣기', exact: true }).click();
+      await page.getByRole('tab', { name: '기본 대화', exact: true }).click();
+      await page.getByRole('button', { name: '기본 대화 10회 학습 듣기', exact: true }).click();
       await page.evaluate(() => { window.__old = window.__utterance; });
-      await page.getByRole('button', { name: '본문 전체 듣기', exact: true }).click();
+      await page.getByRole('button', { name: '기본 대화 전체 듣기', exact: true }).click();
       await page.evaluate(() => window.__old.onend?.());
       await page.waitForTimeout(50);
       assert.equal(await page.getByRole('button', { name: '학습 듣기 멈추기', exact: true }).count(), 0);
       assert.equal(await current().getAttribute('data-playback-line'), '0');
       await page.getByRole('button', { name: '멈추기', exact: true }).click(); await restored();
-      await page.getByRole('button', { name: '본문 10회 학습 듣기', exact: true }).click();
+      await page.getByRole('button', { name: '기본 대화 10회 학습 듣기', exact: true }).click();
       await page.getByRole('button', { name: '학습 듣기 멈추기', exact: true }).click(); await restored();
       let count = await page.evaluate(() => window.__spoken.length);
       await page.evaluate(() => window.__utterance.onend?.()); await page.waitForTimeout(50);
       assert.equal(await page.evaluate(() => window.__spoken.length), count);
-      await page.getByRole('button', { name: '본문 10회 학습 듣기', exact: true }).click();
+      await page.getByRole('button', { name: '기본 대화 10회 학습 듣기', exact: true }).click();
       await current().getByRole('button', { name: '듣기', exact: true }).click(); await restored();
-      await page.getByRole('button', { name: '본문 10회 학습 듣기', exact: true }).click();
-      await page.getByRole('button', { name: '회화', exact: true }).click(); await restored();
+      await page.getByRole('button', { name: '기본 대화 10회 학습 듣기', exact: true }).click();
+      await page.getByRole('tab', { name: '응용 대화', exact: true }).click(); await restored();
       count = await page.evaluate(() => window.__spoken.length);
       await page.evaluate(() => window.__utterance.onend?.()); await page.waitForTimeout(50);
       assert.equal(await page.evaluate(() => window.__spoken.length), count);
       // 오프라인 음성팩이 없는 경우에도 표시 전환을 남기지 않는다.
       await context.setOffline(true); await page.evaluate(() => { window.__voices = []; });
-      await page.getByRole('button', { name: '회화 10회 학습 듣기', exact: true }).click();
-      await page.getByRole('alert').filter({ hasText: '오프라인 기기 음성이 없어요.' }).waitFor(); await restored();
+      await page.getByRole('button', { name: '응용 대화 10회 학습 듣기', exact: true }).click();
+      await page.getByRole('alert').filter({ hasText: '저장된 녹음 음원을 재생하지 못했어요.' }).waitFor(); await restored();
       await context.setOffline(false);
       await page.getByRole('link', { name: '다음 과', exact: true }).click();
-      await page.getByRole('button', { name: '회화 10회 학습 듣기', exact: true }).waitFor();
-      await page.getByRole('button', { name: '본문', exact: true }).click();
-      await page.getByRole('button', { name: '본문 10회 학습 듣기', exact: true }).waitFor();
-      assert.equal(await page.getByRole('button', { name: '본문 10회 학습 듣기', exact: true }).isDisabled(), true);
+      await page.getByRole('button', { name: '응용 대화 10회 학습 듣기', exact: true }).waitFor();
+      await page.getByRole('tab', { name: '기본 대화', exact: true }).click();
+      await page.getByRole('button', { name: '기본 대화 10회 학습 듣기', exact: true }).waitFor();
+      assert.equal(await page.getByRole('button', { name: '기본 대화 10회 학습 듣기', exact: true }).isDisabled(), true);
       await restored();
       assert.equal(audioRequests, 0); assert.deepEqual(errors, []);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
