@@ -22,6 +22,7 @@ const PassivePage = lazy(() => import('./pages/PassivePage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const HelpPage = lazy(() => import('./pages/HelpPage'));
+const SearchPage = lazy(() => import('./pages/SearchPage'));
 
 const routeFallback = <div className="p-6 text-sm text-slate-500">불러오는 중…</div>;
 
@@ -59,6 +60,7 @@ export default function App() {
           <Route path="/lesson/:id/mastery" element={basic ? <BasicModeUnavailable feature="회화 학습" /> : <MasteryPage />} />
           <Route path="/review" element={basic ? <BasicModeUnavailable feature="회화 학습 복습" /> : <ReviewPage />} />
           <Route path="/study" element={<StudyPage />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/flashcards" element={<FlashcardsPage />} />
           <Route path="/daily" element={basic ? <BasicModeUnavailable feature="10분 데일리" /> : <DailyPage />} />
           <Route path="/passive" element={<PassivePage />} />

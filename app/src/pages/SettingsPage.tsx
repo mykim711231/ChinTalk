@@ -322,6 +322,12 @@ export default function SettingsPage() {
               onChange={(v) => { s.setFontSize(v); showToast(v === 'md' ? '글자 크기를 보통으로 맞췄어요.' : v === 'lg' ? '글자를 크게 키웠어요.' : '글자를 아주 크게 키웠어요.'); }}
             />
           </Row>
+        </Card>
+      </section>
+
+      <section>
+        <SectionHeader title="글자 표시" subtitle="교재 화면에 무엇을 보여 줄지 골라요." />
+        <Card className="divide-y divide-slate-200">
           <Row label="한자 표시" description="중국어 문장(中文)을 보여줍니다.">
             <Toggle label="한자 표시" on={s.showZh} onClick={() => { s.toggle('showZh'); showToast(s.showZh ? '한자를 숨겼어요.' : '한자를 다시 표시해요.'); }} />
           </Row>
@@ -349,7 +355,7 @@ export default function SettingsPage() {
       </section>
 
       <section>
-        <SectionHeader title="녹음 음원·오프라인 저장" subtitle="녹음 음성을 쓸 때 음원을 저장해 두면 오프라인에서도 들어요." />
+        <SectionHeader title="인터넷 없이 듣기" subtitle="녹음 음성을 쓸 때 음원을 저장해 두면 오프라인에서도 들어요." />
         <Card className="divide-y divide-slate-200 mb-3">
           <div className="p-4"><OfflineStatus /></div>
           {s.voiceMode === 'recorded' ? <Row label="녹음 음원 자동 저장" description="녹음 음성을 사용할 때 전체 녹음 음원을 받아 두고, 중단되면 이어받아요. Wi-Fi 사용을 권장해요.">
@@ -367,8 +373,7 @@ export default function SettingsPage() {
       </section>
 
       <section>
-        <SectionHeader title="앱 관리" subtitle="업데이트·백업·저장 공간을 한곳에서 관리해요." />
-        <h3 className="mb-1 mt-4 text-sm font-semibold text-slate-700">앱 업데이트</h3>
+        <SectionHeader title="앱 업데이트" />
         <Card className="p-4 space-y-3">
           <AppUpdate />
           <div className="border-t border-slate-200 pt-3 text-sm space-y-2">
@@ -380,7 +385,10 @@ export default function SettingsPage() {
             <p className="text-xs text-slate-500">호환 화면을 Chrome에서 연 뒤 ⋮ → 홈 화면에 추가 → 바로가기 만들기로 추가하세요. 앱 설치 대신 Chrome으로 여는 바로가기를 사용해요. 같은 Chrome의 학습 기록과 저장 자료를 사용해요.</p>
           </div>
         </Card>
-        <h3 className="mb-1 mt-4 text-sm font-semibold text-slate-700">학습 진행상황 백업</h3>
+      </section>
+
+      <section>
+        <SectionHeader title="기록 백업" subtitle="기기를 바꾸기 전에 학습 기록을 저장해 두세요." />
         <Card className="p-4 space-y-3">
           <p className="text-sm text-slate-500 leading-snug">
             이 앱은 서버가 없어 기록이 이 기기 안에만 저장됩니다. 기기를 바꾸거나 앱을 다시 설치하기 전에 백업해 두세요.
@@ -396,7 +404,10 @@ export default function SettingsPage() {
           </div>
           {msg && <p className={`text-sm ${msg.error ? 'text-red-600' : 'text-green-700'}`}>{msg.text}</p>}
         </Card>
-        <div className="mb-1 mt-4 flex items-center justify-between"><h3 className="text-sm font-semibold text-slate-700">저장 공간</h3><button type="button" onClick={refresh} className="inline-flex items-center gap-1 text-sm text-brand"><Icon name="refresh" size={14} /> 새로고침</button></div>
+      </section>
+
+      <section>
+        <SectionHeader title="저장 공간" right={<button type="button" onClick={refresh} className="inline-flex items-center gap-1 text-sm text-brand"><Icon name="refresh" size={14} /> 새로고침</button>} />
         <Card className="p-4 space-y-3">
           {storage?.supported ? (
             <>
@@ -420,10 +431,16 @@ export default function SettingsPage() {
             <button type="button" onClick={() => void onClearContent()} className={pill}>
               <Icon name="trash" size={14} /> 다운로드한 음원 비우기
             </button>
-            <button type="button" onClick={() => void onClearAll()} className="inline-flex items-center gap-1.5 rounded-full border border-red-600 bg-red-50 text-red-700 text-sm font-semibold px-3 py-2">
-              <Icon name="trash" size={14} /> 전체 초기화
-            </button>
           </div>
+        </Card>
+      </section>
+
+      <section>
+        <SectionHeader title="초기화" subtitle="되돌릴 수 없어요. 필요하면 먼저 백업하세요." />
+        <Card className="p-4">
+          <button type="button" onClick={() => void onClearAll()} className="inline-flex items-center gap-1.5 rounded-full border border-red-600 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">
+            <Icon name="trash" size={14} /> 전체 초기화
+          </button>
         </Card>
       </section>
 
