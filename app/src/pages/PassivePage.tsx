@@ -163,9 +163,9 @@ export default function PassivePage() {
   return (
     <main className="p-4 pb-28 space-y-4">
       <h1 className="text-xl font-bold inline-flex items-center gap-2"><Icon name="headphones" size={22} className="text-brand" /> 편하게 듣기</h1>
-      <StudySourceSelector value={source} onChange={(value) => { resetPlayback(); setSource(value); }} />
-      <p className="text-sm text-brand">재생 대상: {studyTargetText(source)}</p>
       <p className="text-sm text-slate-600">모든 과의 본문·회화를 바로 듣고 반복할 수 있어요. 화면을 켜 둔 상태에서 사용해 주세요.</p>
+      <StudySourceSelector value={source} onChange={(value) => { resetPlayback(); setSource(value); }} />
+      <p className="text-sm text-brand">선택한 재생 대상: {studyTargetText(source)}</p>
 
       {range.loading && <p role="status" className="text-sm text-slate-500">교재 목록을 불러오는 중이에요.</p>}
       {range.failed && <p role="status" className="text-sm text-slate-600">교재 목록을 불러오지 못했어요.</p>}

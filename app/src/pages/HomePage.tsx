@@ -53,138 +53,126 @@ export default function HomePage() {
   };
 
   return (
-    <main className="p-4 space-y-4">
-      <VoiceSetupBanner locale="zh-CN" languageLabel="중국어" settingsTo="/settings" />      {inApp.kind && (
-        <div role="alert" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm space-y-2">
-          <p className="font-bold inline-flex items-center gap-1.5"><Icon name="alert" size={16} /> {inApp.label} 안의 브라우저로 열렸어요</p>
+    <main className="space-y-4 p-4 pb-28">
+      <VoiceSetupBanner locale="zh-CN" languageLabel="중국어" settingsTo="/settings" />
+      {inApp.kind && (
+        <div role="alert" className="space-y-2 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm">
+          <p className="inline-flex items-center gap-1.5 font-bold"><Icon name="alert" size={16} /> {inApp.label} 안의 브라우저로 열렸어요</p>
           <p className="text-slate-700">음성 재생과 설치가 제한될 수 있어요. 주소를 복사해 Chrome 또는 Safari에서 열어 주세요.</p>
-          <button type="button" onClick={() => void copyUrl()} className="rounded-full bg-brand text-white text-sm font-semibold px-3 py-1.5">
+          <button type="button" onClick={() => void copyUrl()} className="rounded-full bg-brand px-3 py-1.5 text-sm font-semibold text-white">
             {copied ? '복사했어요' : '주소 복사'}
           </button>
         </div>
       )}
 
+      <section className="rounded-2xl bg-brand p-5 text-white shadow-sm">
+        <div className="flex items-start gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="text-sm opacity-80">중국어 구조화 듣기</p>
+            <h1 className="mt-1 break-keep text-3xl font-extrabold leading-tight">소리로 배우는 중국어</h1>
+          </div>
+          <button type="button" aria-haspopup="dialog" aria-label="QR 코드로 앱 공유" onClick={() => setQr(true)} className="flex min-h-14 min-w-14 flex-none flex-col items-center justify-center rounded-xl bg-white/20 px-2 text-xs font-semibold">
+            <Icon name="qr" size={26} /> QR
+          </button>
+        </div>
+        <p className="mt-2 break-keep text-base leading-snug opacity-95">한자·병음·한글을 함께 보며 문장을 듣고, 의미 단위에 맞춰 따라 말해 보세요.</p>
+      </section>
+
+      <nav aria-label="주요 학습" className="space-y-2.5">
+        <Link to={next ? `/lesson/${next.id}` : '/path'} className="flex min-h-14 items-center gap-4 rounded-2xl border-2 border-brand bg-white px-5 py-2 text-brand shadow-sm">
+          <Icon name="play" size={30} className="flex-none" />
+          <span className="min-w-0 flex-1">
+            <b className="block text-xl font-extrabold">{last ? '이어서 학습하기' : '처음부터 배우기'}</b>
+            {next && <span className="block truncate text-sm text-slate-600">{next.vol}권 {next.no}과 · {next.titleKo}</span>}
+          </span>
+          <Icon name="chevronRight" size={24} className="flex-none opacity-80" />
+        </Link>
+        <Link to="/path" className="flex min-h-14 items-center gap-4 rounded-2xl border-2 border-brand bg-white px-5 py-2 text-brand shadow-sm">
+          <Icon name="book" size={30} className="flex-none" />
+          <span className="min-w-0 flex-1">
+            <b className="block text-xl font-extrabold">교재 목차</b>
+            <span className="block text-sm text-slate-600">8권 · 160과에서 골라 배우기</span>
+          </span>
+          <Icon name="chevronRight" size={24} className="flex-none opacity-80" />
+        </Link>
+        <Link to="/passive" className="flex min-h-14 items-center gap-4 rounded-2xl border-2 border-brand bg-white px-5 py-2 text-brand shadow-sm">
+          <Icon name="headphones" size={30} className="flex-none" />
+          <span className="min-w-0 flex-1">
+            <b className="block text-xl font-extrabold">편하게 듣기</b>
+            <span className="block truncate text-sm text-slate-600">{basic ? '전체 과 바로 듣기' : `해금된 음원 ${unlockedCount}과`}</span>
+          </span>
+          <Icon name="chevronRight" size={24} className="flex-none opacity-80" />
+        </Link>
+      </nav>
+
       {!isStandalone() && !inApp.kind && (
         <button type="button" aria-haspopup="dialog" onClick={() => window.dispatchEvent(new Event('open-install-guide'))} className={`${card} flex w-full items-center gap-3 p-3 text-left text-sm`}>
-          <Icon name="download" size={20} className="text-brand flex-none" />
-          <span className="flex-1">
-            <b>앱으로 설치하세요.</b>{' '}
-            <span className="text-slate-500">{isIOS() ? 'Safari 공유 → 홈 화면에 추가' : '브라우저 메뉴 → 홈 화면에 추가'}</span>
-          </span>
+          <Icon name="download" size={20} className="flex-none text-brand" />
+          <span className="flex-1"><b>앱으로 설치하세요.</b>{' '}<span className="text-slate-500">{isIOS() ? 'Safari 공유 → 홈 화면에 추가' : '브라우저 메뉴 → 홈 화면에 추가'}</span></span>
           <Icon name="chevronRight" size={16} className="text-slate-400" />
         </button>
       )}
 
-      <div className="flex items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 text-brand text-sm font-semibold px-3 py-1" aria-label={`연속 학습 ${streak}일`}>
-          <Icon name="flame" size={16} /> 연속 학습 {streak}일
-        </span>
-      </div>
+      <span aria-label={`연속 학습 ${streak}일`} className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-sm font-semibold text-brand">
+        <Icon name="flame" size={16} /> 연속 학습 {streak}일
+      </span>
 
-      <section className="rounded-2xl bg-brand text-white p-5 shadow-sm">
-        <p className="text-xs opacity-80">중국어 구조화 듣기</p>
-        <h1 className="text-2xl font-extrabold mt-0.5">소리로 배우는 중국어</h1>
-        <p className="text-sm opacity-90 mt-1">문장의 의미 단위를 확인하고, 한자·병음·한글을 켜고 끄며 듣고 따라 말하세요.</p>
-        <div className="flex flex-wrap gap-2 mt-4">
-          <Link to={next ? `/lesson/${next.id}` : '/path'} className="inline-flex items-center gap-1.5 rounded-full bg-white text-brand font-semibold text-sm px-4 py-2">
-            <Icon name="speaker" size={16} /> 이어서 학습 <Icon name="arrowRight" size={14} />
-          </Link>
-          <Link to="/path" className="inline-flex items-center gap-1.5 rounded-full border border-white/60 text-white font-semibold text-sm px-4 py-2">
-            <Icon name="map" size={16} /> 교재 목차
-          </Link>
-          <button type="button" onClick={() => setQr(true)} className="inline-flex items-center gap-1.5 rounded-full bg-white/20 text-white font-semibold text-sm px-4 py-2 sm:ml-auto">
-            <Icon name="qr" size={16} /> QR 코드
-          </button>
-        </div>
-      </section>
-
-      <Link to={basic ? (rec ? `/lesson/${rec.id}` : '/path') : (rec ? `/daily?id=${rec.id}` : '/daily')} className={`${card} flex items-center gap-3 p-4`}>
-        <Icon name="timer" size={24} className="text-brand flex-none" />
-        <span className="flex-1 min-w-0">
-          <b className="block">{basic ? '오늘의 기본 학습' : '오늘의 10분 데일리'}</b>
-          <span className="block text-sm text-slate-500 truncate">{rec ? `추천: Vol.${rec.vol} · ${rec.no}과 · ${rec.titleZh}` : '불러오는 중…'}</span>
-        </span>
-        <Icon name="chevronRight" size={16} className="text-slate-400" />
-      </Link>
-
-      {lastLesson && (
-        <Link to={`/lesson/${lastLesson.id}${basic ? '' : '/mastery'}`} className={`${card} flex items-center gap-3 p-4`}>
-          <Icon name="target" size={24} className="text-brand flex-none" />
-          <span className="flex-1 min-w-0">
-            <b className="block">{basic ? '이어서 학습하기 (교재)' : '이어서 학습하기 (심화 학습)'}</b>
-            <span className="block text-sm text-slate-500 truncate">{lastLesson.no}. {lastLesson.titleZh} · {lastLesson.titleKo}</span>
-          </span>
-          <Icon name="chevronRight" size={16} className="text-slate-400" />
-        </Link>
-      )}
-
-      {!basic && dueCount > 0 && (
-        <Link to="/review" className={`${card} flex items-center gap-3 p-4`}>
-          <Icon name="repeat" size={24} className="text-brand flex-none" />
-          <span className="flex-1 min-w-0">
-            <b className="block">심화 학습 복습 {dueCount}장</b>
-            <span className="block text-sm text-slate-500">심화 학습에서 못한 문장을 다시 확인해요.</span>
-          </span>
-          <Icon name="chevronRight" size={16} className="text-slate-400" />
-        </Link>
-      )}
-
-      <section className={`${card} p-4`} aria-label="이해도 달성률">
-        <h2 className="font-bold">이해도 달성률</h2>
-        {sum === 0 ? (
-          <p className="text-sm text-slate-500 mt-1">본문 카드의 동그라미를 눌러 이해도를 표시해 보세요. 초록 → 노랑 → 빨강 순서로 바뀝니다.</p>
-        ) : (
-          <>
-            <div className="flex h-2.5 rounded-full overflow-hidden mt-2 bg-slate-200" role="img" aria-label={`초록 ${rate(cnt.green)}%, 노랑 ${rate(cnt.yellow)}%, 빨강 ${rate(cnt.red)}%`}>
-              <div className="bg-green-600" style={{ width: `${rate(cnt.green)}%` }} />
-              <div className="bg-yellow-500" style={{ width: `${rate(cnt.yellow)}%` }} />
-              <div className="bg-red-600" style={{ width: `${rate(cnt.red)}%` }} />
-            </div>
-            <div className="flex gap-4 text-sm mt-2">
-              <span><span className="inline-block w-2.5 h-2.5 rounded-full bg-green-600 mr-1" />바로 이해 {rate(cnt.green)}%</span>
-              <span><span className="inline-block w-2.5 h-2.5 rounded-full bg-yellow-500 mr-1" />헷갈림 {rate(cnt.yellow)}%</span>
-              <span><span className="inline-block w-2.5 h-2.5 rounded-full bg-red-600 mr-1" />생소 {rate(cnt.red)}%</span>
-            </div>
-          </>
-        )}
-      </section>
-
-      <section className={`${card} p-4`}>
-        <div className="flex items-baseline justify-between gap-2">
-          <h2 className="font-bold">학습 진도</h2>
-          <span className="text-sm text-slate-500">{doneCount}/{lv.length} 과 ({pct}%)</span>
-        </div>
-        <div className="h-2 rounded-full bg-slate-200 mt-2 overflow-hidden">
-          <div className="h-full bg-brand" style={{ width: `${pct}%` }} />
-        </div>
-        <p className="text-sm text-slate-500 mt-2">
-          {LEVEL_NAMES[level]}
-          {lastLesson && (
-            <> · 최근: <Link to={`/lesson/${lastLesson.id}`} className="text-brand underline">{lastLesson.titleZh} · {lastLesson.titleKo}</Link></>
-          )}
-        </p>
-      </section>
-
-      <div className="grid grid-cols-2 gap-3">
-        {[1, 2, 3, 4].map((n) => {
-          const all = meta.filter((m) => m.level === n);
-          const d = all.filter((m) => done[m.id]).length;
-          const [no, ...rest] = LEVEL_NAMES[n].split(' ');
-          return (
-            <Link key={n} to={`/path?lv=${n}`} className={`${card} py-4 px-3 text-center`}>
-              <Icon name={LEVEL_ICONS[n - 1]} size={24} className="mx-auto mb-1 text-brand" />
-              <div className="font-bold">{no}</div>
-              <div className="text-xs text-slate-500 leading-snug">{rest.join(' ')}</div>
-              <div className="text-xs text-slate-400 mt-0.5">{d}/{all.length || 40}과</div>
+      <details className={`${card} group`}>
+        <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 text-base font-semibold text-slate-700">
+          <Icon name="apps" size={22} className="flex-none text-brand" />
+          <span className="flex-1">다른 학습·기록</span>
+          <Icon name="chevronRight" size={18} className="text-slate-400 transition-transform group-open:rotate-90" />
+        </summary>
+        <div className="space-y-5 border-t border-slate-200 p-3">
+          <section aria-labelledby="home-today" className="space-y-3">
+            <h2 id="home-today" className="px-1 text-sm font-bold text-slate-500">오늘 할 일</h2>
+            <Link to={basic ? (rec ? `/lesson/${rec.id}` : '/path') : (rec ? `/daily?id=${rec.id}` : '/daily')} className={`${card} flex items-center gap-3 p-4`}>
+              <Icon name="timer" size={24} className="flex-none text-brand" />
+              <span className="min-w-0 flex-1"><b className="block">{basic ? '오늘의 기본 학습' : '오늘의 10분 데일리'}</b><span className="block truncate text-sm text-slate-500">{rec ? `추천: ${rec.vol}권 ${rec.no}과 · ${rec.titleZh}` : '불러오는 중…'}</span></span>
+              <Icon name="chevronRight" size={16} className="text-slate-400" />
             </Link>
-          );
-        })}
-      </div>
-      <Link to="/passive" className={`${card} flex items-center gap-3 p-4`}>
-        <Icon name="headphones" size={24} className="text-brand flex-none" />
-        <span className="flex-1"><b className="block">편하게 듣기</b><span className="text-sm text-slate-500">{basic ? '바로 듣기' : '해금된 음원'} {unlockedCount}과</span></span>
-        <Icon name="chevronRight" size={16} className="text-slate-400" />
-      </Link>
+            {lastLesson && <Link to={`/lesson/${lastLesson.id}${basic ? '' : '/mastery'}`} className={`${card} flex items-center gap-3 p-4`}>
+              <Icon name="target" size={24} className="flex-none text-brand" />
+              <span className="min-w-0 flex-1"><b className="block">{basic ? '최근 학습' : '심화 학습 이어하기'}</b><span className="block truncate text-sm text-slate-500">{lastLesson.vol}권 {lastLesson.no}과 · {lastLesson.titleKo}</span></span>
+              <Icon name="chevronRight" size={16} className="text-slate-400" />
+            </Link>}
+            {!basic && dueCount > 0 && <Link to="/review" className={`${card} flex items-center gap-3 p-4`}>
+              <Icon name="repeat" size={24} className="flex-none text-brand" />
+              <span className="min-w-0 flex-1"><b className="block">심화 학습 복습 {dueCount}장</b><span className="block text-sm text-slate-500">다시 확인할 문장을 복습해요.</span></span>
+              <Icon name="chevronRight" size={16} className="text-slate-400" />
+            </Link>}
+          </section>
+
+          <section aria-labelledby="home-progress" className="space-y-3">
+            <h2 id="home-progress" className="px-1 text-sm font-bold text-slate-500">학습 기록</h2>
+            <div className={`${card} p-4`}>
+              <div className="flex items-baseline justify-between gap-2"><h3 className="font-bold">{LEVEL_NAMES[level]} 진도</h3><span className="text-sm text-slate-500">{doneCount}/{lv.length || 40}과 ({pct}%)</span></div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full bg-brand" style={{ width: `${pct}%` }} /></div>
+              {lastLesson && <p className="mt-2 text-xs text-slate-500">최근 학습: <Link to={`/lesson/${lastLesson.id}`} className="text-brand underline">{lastLesson.titleZh} · {lastLesson.titleKo}</Link></p>}
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {[1, 2, 3, 4].map((n) => {
+                const all = meta.filter((m) => m.level === n);
+                const d = all.filter((m) => done[m.id]).length;
+                const [no, ...rest] = LEVEL_NAMES[n].split(' ');
+                return <Link key={n} to={`/path?lv=${n}`} className={`${card} flex items-center gap-2 p-3`}>
+                  <Icon name={LEVEL_ICONS[n - 1]} size={20} className="flex-none text-brand" />
+                  <span className="min-w-0"><b className="block text-sm">{no} {rest.join(' ')}</b><span className="text-xs text-slate-500">{d}/{all.length || 40}과</span></span>
+                </Link>;
+              })}
+            </div>
+            <div className={`${card} p-4`} aria-label="이해도 달성률">
+              <h3 className="font-bold">이해도 달성률</h3>
+              {sum === 0 ? <p className="mt-1 text-sm text-slate-500">본문 문장의 동그라미를 눌러 이해도를 표시해 보세요.</p> : <>
+                <div className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-slate-200" role="img" aria-label={`초록 ${rate(cnt.green)}%, 노랑 ${rate(cnt.yellow)}%, 빨강 ${rate(cnt.red)}%`}>
+                  <div className="bg-green-600" style={{ width: `${rate(cnt.green)}%` }} /><div className="bg-yellow-500" style={{ width: `${rate(cnt.yellow)}%` }} /><div className="bg-red-600" style={{ width: `${rate(cnt.red)}%` }} />
+                </div>
+                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm"><li>이해 {rate(cnt.green)}%</li><li>헷갈림 {rate(cnt.yellow)}%</li><li>다시 보기 {rate(cnt.red)}%</li></ul>
+              </>}
+            </div>
+          </section>
+        </div>
+      </details>
       {qr && <InviteQrModal url={appUrl} onClose={() => setQr(false)} />}
     </main>
   );

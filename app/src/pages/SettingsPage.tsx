@@ -187,56 +187,6 @@ export default function SettingsPage() {
       <h1 className="text-xl font-bold">설정</h1>
 
       <section>
-        <SectionHeader title="화면" />
-        <Card className="divide-y divide-slate-200">
-          <Row label="화면 테마" stack description="라이트·세피아·다크·시스템 중에서 고릅니다.">
-            <Segmented<string>
-              value={s.theme}
-              options={THEMES.map((value) => ({ v: value, l: value === 'light' ? '라이트' : value === 'sepia' ? '세피아' : value === 'dark' ? '다크' : '시스템' }))}
-              onChange={(value) => s.setTheme(value as typeof s.theme)}
-            />
-          </Row>
-          <Row label="청색광 차단" description="화면 전체에 따뜻한 색을 덧입혀 파란빛을 줄여요. 단계가 높을수록 더 따뜻해져요." stack>
-            <Segmented<string>
-              value={String(s.blueLight)}
-              options={[{ v: '0', l: '끄기' }, { v: '1', l: '약하게' }, { v: '2', l: '보통' }, { v: '3', l: '강하게' }]}
-              onChange={(v) => { s.setBlueLight(Number(v) as BlueLight); showToast(v === '0' ? '청색광 차단을 껐어요.' : '청색광 차단을 켰어요.'); }}
-            />
-          </Row>
-          <Row label="글자 크기" description="본문 전체의 글자 크기예요." stack>
-            <Segmented<FontSize>
-              value={s.fontSize}
-              options={[{ v: 'md', l: '보통' }, { v: 'lg', l: '크게' }, { v: 'xl', l: '아주 크게' }]}
-              onChange={(v) => { s.setFontSize(v); showToast(v === 'md' ? '글자 크기를 보통으로 맞췄어요.' : v === 'lg' ? '글자를 크게 키웠어요.' : '글자를 아주 크게 키웠어요.'); }}
-            />
-          </Row>
-          <Row label="한자 표시" description="중국어 문장(中文)을 보여줍니다.">
-            <Toggle label="한자 표시" on={s.showZh} onClick={() => { s.toggle('showZh'); showToast(s.showZh ? '한자를 숨겼어요.' : '한자를 다시 표시해요.'); }} />
-          </Row>
-          <Row label="병음 표시" description="한자 발음(pīnyīn)을 보여줍니다.">
-            <Toggle label="병음 표시" on={s.showPinyin} onClick={() => { s.toggle('showPinyin'); showToast(s.showPinyin ? '병음을 숨겼어요.' : '병음을 다시 표시해요.'); }} />
-          </Row>
-          <Row label="한글 표시" description="한국어 뜻을 함께 보여줍니다.">
-            <Toggle label="한글 표시" on={s.showKo} onClick={() => { s.toggle('showKo'); showToast(s.showKo ? '한글 뜻을 숨겼어요.' : '한글 뜻을 다시 표시해요.'); }} />
-          </Row>
-        </Card>
-      </section>
-
-      <section>
-        <SectionHeader title="학습" subtitle="홈에 표시되는 진도의 기준 레벨이에요." />
-        <Card className="divide-y divide-slate-200">
-          <Row label="내 레벨" stack>
-            <Segmented<string>
-              grid
-              value={String(s.level)}
-              options={[1, 2, 3, 4].map((l) => ({ v: String(l), l: LEVEL_NAMES[l] }))}
-              onChange={(v) => { s.setLevel(Number(v) as 1 | 2 | 3 | 4); showToast('내 레벨을 바꿨어요.'); }}
-            />
-          </Row>
-        </Card>
-      </section>
-
-      <section>
         <SectionHeader title="음성 재생 방식" subtitle="기기 음성을 기본으로 사용해요. 녹음 음성은 저장한 mp3를 재생해요." />
         <Card>
           <Row label="재생 방식" description="기기 음성을 오프라인에서 쓰려면 스마트폰에 중국어 음성팩이 설치되어 있어야 해요." stack>
@@ -261,24 +211,6 @@ export default function SettingsPage() {
               <span className="text-sm text-slate-500">A 음성으로 재생</span>
             </Row>
           )}
-        </Card>
-      </section>
-
-      <section>
-        <SectionHeader title="녹음 음원·오프라인 저장" subtitle="녹음 음성을 쓸 때 음원을 저장해 두면 오프라인에서도 들어요." />
-        <Card className="divide-y divide-slate-200 mb-3">
-          <div className="p-4"><OfflineStatus /></div>
-          {s.voiceMode === 'recorded' ? <Row label="녹음 음원 자동 저장" description="녹음 음성을 사용할 때 전체 녹음 음원을 받아 두고, 중단되면 이어받아요. Wi-Fi 사용을 권장해요.">
-            <Toggle label="녹음 음원 자동 저장" on={s.autoDownload} onClick={() => s.setAutoDownload(!s.autoDownload)} />
-          </Row> : <Row label="녹음 음원 자동 저장" description="기기 음성 사용 중에는 받지 않아요. 녹음 음성을 선택하면 자동 저장을 설정할 수 있어요."><span className="text-sm text-slate-500">사용 안 함</span></Row>}
-          <Row label="Wi-Fi에서만 음원 받기" description="모바일 데이터 사용을 줄이고 Wi-Fi에서만 오프라인 음원을 받아요.">
-            <Toggle label="Wi-Fi에서만 음원 받기" on={s.wifiOnlyDownloads} onClick={() => s.setWifiOnlyDownloads(!s.wifiOnlyDownloads)} />
-          </Row>
-
-        </Card>
-        <SectionHeader title="권별 녹음 음원" subtitle="녹음 음성이 필요하면 받기를 눌러 원하는 권만 직접 저장할 수 있어요." />
-        <Card className="divide-y divide-slate-200">
-          {[1, 2, 3, 4, 5, 6, 7, 8].map((v) => <VolDownload key={v} vol={v} />)}
         </Card>
       </section>
 
@@ -364,6 +296,74 @@ export default function SettingsPage() {
           </Row>
         </Card>
         <div className="mt-2"><VoiceSetupCard voices={koVoices} locale="ko-KR" languageLabel="한국어" externalUrl={externalUrl} onRefresh={refreshVoices} /></div>
+      </section>
+
+      <section>
+        <SectionHeader title="화면" />
+        <Card className="divide-y divide-slate-200">
+          <Row label="화면 테마" stack description="라이트·세피아·다크·시스템 중에서 고릅니다.">
+            <Segmented<string>
+              value={s.theme}
+              options={THEMES.map((value) => ({ v: value, l: value === 'light' ? '라이트' : value === 'sepia' ? '세피아' : value === 'dark' ? '다크' : '시스템' }))}
+              onChange={(value) => s.setTheme(value as typeof s.theme)}
+            />
+          </Row>
+          <Row label="청색광 차단" description="화면 전체에 따뜻한 색을 덧입혀 파란빛을 줄여요. 단계가 높을수록 더 따뜻해져요." stack>
+            <Segmented<string>
+              value={String(s.blueLight)}
+              options={[{ v: '0', l: '끄기' }, { v: '1', l: '약하게' }, { v: '2', l: '보통' }, { v: '3', l: '강하게' }]}
+              onChange={(v) => { s.setBlueLight(Number(v) as BlueLight); showToast(v === '0' ? '청색광 차단을 껐어요.' : '청색광 차단을 켰어요.'); }}
+            />
+          </Row>
+          <Row label="글자 크기" description="본문 전체의 글자 크기예요." stack>
+            <Segmented<FontSize>
+              value={s.fontSize}
+              options={[{ v: 'md', l: '보통' }, { v: 'lg', l: '크게' }, { v: 'xl', l: '아주 크게' }]}
+              onChange={(v) => { s.setFontSize(v); showToast(v === 'md' ? '글자 크기를 보통으로 맞췄어요.' : v === 'lg' ? '글자를 크게 키웠어요.' : '글자를 아주 크게 키웠어요.'); }}
+            />
+          </Row>
+          <Row label="한자 표시" description="중국어 문장(中文)을 보여줍니다.">
+            <Toggle label="한자 표시" on={s.showZh} onClick={() => { s.toggle('showZh'); showToast(s.showZh ? '한자를 숨겼어요.' : '한자를 다시 표시해요.'); }} />
+          </Row>
+          <Row label="병음 표시" description="한자 발음(pīnyīn)을 보여줍니다.">
+            <Toggle label="병음 표시" on={s.showPinyin} onClick={() => { s.toggle('showPinyin'); showToast(s.showPinyin ? '병음을 숨겼어요.' : '병음을 다시 표시해요.'); }} />
+          </Row>
+          <Row label="한글 표시" description="한국어 뜻을 함께 보여줍니다.">
+            <Toggle label="한글 표시" on={s.showKo} onClick={() => { s.toggle('showKo'); showToast(s.showKo ? '한글 뜻을 숨겼어요.' : '한글 뜻을 다시 표시해요.'); }} />
+          </Row>
+        </Card>
+      </section>
+
+      <section>
+        <SectionHeader title="학습" subtitle="홈에 표시되는 진도의 기준 레벨이에요." />
+        <Card className="divide-y divide-slate-200">
+          <Row label="내 레벨" stack>
+            <Segmented<string>
+              grid
+              value={String(s.level)}
+              options={[1, 2, 3, 4].map((l) => ({ v: String(l), l: LEVEL_NAMES[l] }))}
+              onChange={(v) => { s.setLevel(Number(v) as 1 | 2 | 3 | 4); showToast('내 레벨을 바꿨어요.'); }}
+            />
+          </Row>
+        </Card>
+      </section>
+
+      <section>
+        <SectionHeader title="녹음 음원·오프라인 저장" subtitle="녹음 음성을 쓸 때 음원을 저장해 두면 오프라인에서도 들어요." />
+        <Card className="divide-y divide-slate-200 mb-3">
+          <div className="p-4"><OfflineStatus /></div>
+          {s.voiceMode === 'recorded' ? <Row label="녹음 음원 자동 저장" description="녹음 음성을 사용할 때 전체 녹음 음원을 받아 두고, 중단되면 이어받아요. Wi-Fi 사용을 권장해요.">
+            <Toggle label="녹음 음원 자동 저장" on={s.autoDownload} onClick={() => s.setAutoDownload(!s.autoDownload)} />
+          </Row> : <Row label="녹음 음원 자동 저장" description="기기 음성 사용 중에는 받지 않아요. 녹음 음성을 선택하면 자동 저장을 설정할 수 있어요."><span className="text-sm text-slate-500">사용 안 함</span></Row>}
+          <Row label="Wi-Fi에서만 음원 받기" description="모바일 데이터 사용을 줄이고 Wi-Fi에서만 오프라인 음원을 받아요.">
+            <Toggle label="Wi-Fi에서만 음원 받기" on={s.wifiOnlyDownloads} onClick={() => s.setWifiOnlyDownloads(!s.wifiOnlyDownloads)} />
+          </Row>
+
+        </Card>
+        <SectionHeader title="권별 녹음 음원" subtitle="녹음 음성이 필요하면 받기를 눌러 원하는 권만 직접 저장할 수 있어요." />
+        <Card className="divide-y divide-slate-200">
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((v) => <VolDownload key={v} vol={v} />)}
+        </Card>
       </section>
 
       <section>

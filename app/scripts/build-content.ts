@@ -55,18 +55,32 @@ const SRC = join(ROOT, 'Doc', 'Markdown');
 const OUT = join(ROOT, 'app', 'public', 'data');
 mkdirSync(OUT, { recursive: true });
 
-// 교재 주요 단어(### N. 한자 / 병음 …)를 jieba 사용자 사전에 넣어 교재의 단어 단위를 유지한다
+// 교재 주요 단어를 jieba 사용자 사전에 넣어 교재의 단어 단위를 유지한다.
 {
   const ws = new Map<string, string>();
+  const tags: [RegExp, string][] = [[/대명사|代词|pron\./i, 'r'], [/동사|动词|\bv\./i, 'v'],
+    [/형용사|形容词|adj\./i, 'a'], [/부사|副词|adv\./i, 'd'], [/개사|전치사|介词|prep\./i, 'p'],
+    [/접속사|连词|conj\./i, 'c'], [/양사|量词/, 'q'], [/수사|数词|num\./i, 'm'], [/명사|名词|\bn\./i, 'n']];
+  const addWord = (word: string, pos: string) => {
+    if (!/^[一-鿿]{2,12}$/.test(word)) return;
+    ws.set(word, tags.find(([pattern]) => pattern.test(pos))?.[1] ?? wordTag(word));
+  };
   for (let v = 1; v <= 8; v++) {
     const d = join(SRC, `vol${v}`);
     for (const f of readdirSync(d).filter(x => x.endsWith('.md'))) {
-      for (const m of readFileSync(join(d, f), 'utf8').matchAll(/^###\s*\d+\.\s*([一-鿿]{2,12})\s*\/[^\n]+/gm)) {
-        const pos = m[0].split(/\s+\/\s+/)[2] ?? '';
-        const tags: [RegExp, string][] = [[/대명사|代词|pron\./i, 'r'], [/동사|动词|\bv\./i, 'v'],
-          [/형용사|形容词|adj\./i, 'a'], [/부사|副词|adv\./i, 'd'], [/개사|전치사|介词|prep\./i, 'p'],
-          [/접속사|连词|conj\./i, 'c'], [/양사|量词/, 'q'], [/수사|数词|num\./i, 'm'], [/명사|名词|\bn\./i, 'n']];
-        ws.set(m[1], tags.find(([pattern]) => pattern.test(pos))?.[1] ?? wordTag(m[1]));
+      const source = readFileSync(join(d, f), 'utf8');
+      const vocab = source.split(/^## /m).find(section => /^(?:主要词汇|주요 단어)/.test(section));
+      if (!vocab) continue;
+      const tableLines = vocab.split('\n').filter(line => line.trim().startsWith('|') && !/^\|\s*-/.test(line.trim()));
+      if (tableLines.length > 1 && tableLines[0].includes('단어')) {
+        for (const line of tableLines.slice(1)) {
+          const cells = line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(cell => cell.trim().replace(/\\\|/g, '|'));
+          addWord(cells[0] ?? '', cells[2] ?? '');
+        }
+      } else {
+        for (const m of vocab.matchAll(/^###\s*\d+\.\s*([一-鿿]{2,12})\s*\/[^\n]+/gm)) {
+          addWord(m[1], m[0].split(/\s+\/\s+/)[2] ?? '');
+        }
       }
     }
   }
@@ -150,40 +164,56 @@ function splitSections(body: string) {
 
 const rows = (tbl: string) =>
   tbl.split('\n').filter(l => l.trim().startsWith('|') && !/^\|\s*-/.test(l.trim()))
-    .slice(1).map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+    .slice(1).map(l => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|')));
 
 function parseLesson(vol: number, file: string, text: string): Lesson {
   const lines = text.replace(/\r\n/g, '\n').split('\n');
-  const m = lines[0].match(/第.*?课\s*:\s*(\d+)\.\s*(\S+)\s+(.+?)\s*\((.+)\)\s*$/);
-  if (!m) throw new Error(`title parse failed: ${file}: ${lines[0]}`);
-  const no = parseInt(m[1], 10);
+  const modernTitle = lines[0].match(/^#\s*(.+?)\s*\|\s*(\S+?)\s*\((.+)\)\s*$/);
+  const legacyTitle = lines[0].match(/第.*?课\s*:\s*(\d+)\.\s*(\S+)\s+(.+?)\s*\((.+)\)\s*$/);
+  const m = legacyTitle;
+  if (!modernTitle && !m) throw new Error(`title parse failed: ${file}: ${lines[0]}`);
+  const filenameNo = file.match(/_(\d{2})_/)?.[1];
+  const no = Number(m?.[1] ?? filenameNo);
+  if (!Number.isFinite(no) || no < 1) throw new Error(`lesson number parse failed: ${file}: ${lines[0]}`);
   const id = `v${vol}-${String(no).padStart(2, '0')}`;
   const lesson: Lesson = {
-    id, vol, no, level: levelOf(vol), titleZh: m[2], titlePinyin: m[3].trim(), titleKo: m[4],
+    id, vol, no, level: levelOf(vol),
+    titleZh: modernTitle?.[2] ?? m![2],
+    titlePinyin: modernTitle?.[3].trim() ?? m![3].trim(),
+    titleKo: modernTitle?.[1] ?? m![4],
     text: [], vocab: [], related: [], traps: [], grammar: [], dialogs: [],
   };
   for (const s of splitSections(lines.slice(1).join('\n'))) {
-    if (s.head.startsWith('本文')) {
+    if (s.head.startsWith('本文') || s.head.startsWith('기본 대화')) {
       for (const g of s.body.split(/\n\s*\n/)) {
         const l = g.split('\n').map(x => x.trim()).filter(Boolean);
         if (l.length >= 3) lesson.text.push(makeVerse(id, l[0], l[1], l[2]));
       }
-    } else if (s.head.startsWith('主要词汇')) {
-      for (const blk of s.body.split(/^### /m).slice(1)) {
-        const bl = blk.split('\n');
-        const h = bl[0].replace(/^\d+\.\s*/, '').split(/\s+\/\s+/);
-        const v = { zh: h[0]?.trim(), pinyin: h[1]?.trim(), pos: (h[2] ?? '').replace(/^\[|\]$/g, ''), ko: h.slice(3).join(' / ').trim() } as Lesson['vocab'][number];
-        for (const l of bl.slice(1)) {
-          const kv = l.match(/^-\s*(.+?):\s*(.*)$/);
-          if (!kv) continue;
-          if (kv[1].startsWith('한자')) v.hanjaNote = kv[2];
-          else if (kv[1].startsWith('例句')) v.exZh = kv[2];
-          else if (kv[1] === 'Pinyin') v.exPinyin = kv[2];
-          else if (kv[1].startsWith('번역')) v.exKo = kv[2];
+    } else if (s.head.startsWith('主要词汇') || s.head.startsWith('주요 단어')) {
+      const tableRows = rows(s.body);
+      if (tableRows.length && tableRows[0].length >= 8) {
+        for (const r of tableRows) lesson.vocab.push({
+          zh: r[0], pinyin: r[1], pos: r[2], ko: r[3],
+          hanjaNote: r[4] || undefined, exZh: r[5] || undefined,
+          exPinyin: r[6] || undefined, exKo: r[7] || undefined,
+        });
+      } else {
+        for (const blk of s.body.split(/^### /m).slice(1)) {
+          const bl = blk.split('\n');
+          const h = bl[0].replace(/^\d+\.\s*/, '').split(/\s+\/\s+/);
+          const v = { zh: h[0]?.trim(), pinyin: h[1]?.trim(), pos: (h[2] ?? '').replace(/^\[|\]$/g, ''), ko: h.slice(3).join(' / ').trim() } as Lesson['vocab'][number];
+          for (const l of bl.slice(1)) {
+            const kv = l.match(/^-\s*(.+?):\s*(.*)$/);
+            if (!kv) continue;
+            if (kv[1].startsWith('한자')) v.hanjaNote = kv[2];
+            else if (kv[1].startsWith('例句')) v.exZh = kv[2];
+            else if (kv[1] === 'Pinyin') v.exPinyin = kv[2];
+            else if (kv[1].startsWith('번역')) v.exKo = kv[2];
+          }
+          lesson.vocab.push(v);
         }
-        lesson.vocab.push(v);
       }
-    } else if (s.head.startsWith('相关词汇')) {
+    } else if (s.head.startsWith('相关词汇') || s.head.startsWith('묶음 단어')) {
       for (const blk of s.body.split(/^### /m).slice(1)) {
         const nl = blk.indexOf('\n');
         lesson.related.push({
@@ -191,22 +221,35 @@ function parseLesson(vol: number, file: string, text: string): Lesson {
           rows: rows(blk.slice(nl + 1)).map(r => ({ zh: r[0], pinyin: r[1], ko: r[2] })),
         });
       }
-    } else if (s.head.startsWith('发音陷阱')) {
+    } else if (s.head.startsWith('发音陷阱') || s.head.startsWith('발음 포인트')) {
       lesson.traps = rows(s.body).filter(r => r.length >= 4)
         .map(r => ({ target: r[0], pinyin: r[1], mistake: r[2], correct: r[3] }));
-    } else if (s.head.startsWith('语法点')) {
+    } else if (s.head.startsWith('语法点') || s.head.startsWith('문장 구조와 바꿔 말하기')) {
       for (const blk of s.body.split(/^### /m).slice(1)) {
         const bl = blk.split('\n');
         lesson.grammar.push({ title: bl[0].replace(/^\d+\.\s*/, '').trim(), lines: bl.slice(1).map(x => x.replace(/^-\s*/, '').trim()).filter(Boolean) });
       }
-    } else if (s.head.startsWith('应用会话')) {
-      const d: DialogSection = { title: (s.head.match(/\((.*)\)/)?.[1] ?? '응용 회화'), turns: [] };
+    } else if (s.head.startsWith('应用会话') || s.head.startsWith('응용 대화')) {
+      const subTitle = s.body.match(/^###\s*(?:\d+\.\s*)?(.+)$/m)?.[1]?.trim();
+      const oldTitle = s.head.match(/\((.*)\)/)?.[1];
+      const dialogTitle = subTitle === '응용 연습' ? '응용 회화'
+        : subTitle ? `응용 회화 - ${subTitle}` : oldTitle ?? '응용 회화';
+      const d: DialogSection = { title: dialogTitle, turns: [] };
       const bl = s.body.split('\n');
       for (let i = 0; i < bl.length; i++) {
-        const sp = bl[i].match(/^([A-Z]):\s*(.+)$/);
+        const modernSpeaker = bl[i].match(/^\s*-\s+\*\*([A-Z])\*\*\s+(.+)$/);
+        const legacySpeaker = bl[i].match(/^([A-Z]):\s*(.+)$/);
+        const sp = modernSpeaker ?? legacySpeaker;
         if (!sp) continue;
-        d.turns.push({ speaker: sp[1], verse: makeVerse(id, sp[2].trim(), (bl[i + 1] ?? '').trim(), (bl[i + 2] ?? '').trim()) });
-        i += 2;
+        if (modernSpeaker) {
+          const pinyin = bl[i + 1]?.match(/^\s*-\s*발음\s*:\s*(.*)$/)?.[1] ?? '';
+          const ko = bl[i + 2]?.match(/^\s*-\s*한국어\s*:\s*(.*)$/)?.[1] ?? '';
+          d.turns.push({ speaker: sp[1], verse: makeVerse(id, sp[2].trim(), pinyin.trim(), ko.trim()) });
+          i += 2;
+        } else {
+          d.turns.push({ speaker: sp[1], verse: makeVerse(id, sp[2].trim(), (bl[i + 1] ?? '').trim(), (bl[i + 2] ?? '').trim()) });
+          i += 2;
+        }
       }
       lesson.dialogs.push(d);
     }

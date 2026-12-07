@@ -1,6 +1,6 @@
 # 문법 설명 편집 기준
 
-문법의 원본은 `Doc/Markdown/vol1`부터 `vol8`까지의 각 과 `语法点` 절이다.
+문법의 원본은 `Doc/Markdown/vol1`부터 `vol8`까지의 각 과 `문장 구조와 바꿔 말하기` 절이다. 과별 마크다운 제목을 바꿔도 문법 ID와 원문 설명은 유지한다.
 `app/scripts/build-content.ts`로 앱의 `public/data/lessons-vol*.json`을 다시 생성한다.
 생성된 JSON만 직접 수정하지 않는다.
 
