@@ -10,6 +10,7 @@
     "build:icons": "tsx scripts/build-icons.cts",
     "build:tts": "tsx scripts/build-tts.ts",
     "verify:tts": "tsx scripts/verify-tts-coverage.ts",
+    "verify:dict": "tsx scripts/check-dict-coverage.ts",
     "test:meaning": "tsx --test scripts/meaning-units.test.ts",
     "test:study": "tsx --test scripts/study-content.test.ts",
     "test:recall": "tsx --test scripts/recall.test.ts",
@@ -22,7 +23,7 @@
     "test:basic": "npm run build && tsx scripts/basic-mode.browser.cts",
     "test:passive": "npm run build && tsx scripts/passive-listening.browser.cts",
     "test:learning-listening": "npm run build && tsx scripts/learning-listening.browser.cts",
-    "build": "npm run build:content && tsc --noEmit && vite build",
+    "build": "npm run build:content && npm run verify:dict && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
