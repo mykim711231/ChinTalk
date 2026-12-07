@@ -4,7 +4,7 @@ import { loadMeta, LEVEL_NAMES } from '../lib/contentLoader';
 import { recommendLesson } from '../lib/recommend';
 import { useHighlightStore } from '../stores/useHighlightStore';
 import { isInAppBrowser, isIOS, isStandalone } from '../lib/inapp';
-import { calcStreak, isUnlocked, useProgressStore } from '../stores/useProgressStore';
+import { calcStreak, useProgressStore } from '../stores/useProgressStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import type { LessonMeta } from '../types/lesson';
 import Icon from '../components/Icon';
@@ -32,7 +32,6 @@ export default function HomePage() {
   }, []);
   const streak = calcStreak(prog.days);
   const rec = recommendLesson(meta, prog, level);
-  const unlockedCount = basic ? meta.length : meta.filter((m) => isUnlocked(prog, m.id)).length;
   const mv = Object.values(marks);
   const cnt = { green: mv.filter((c) => c === 'green').length, yellow: mv.filter((c) => c === 'yellow').length, red: mv.filter((c) => c === 'red').length };
   const sum = cnt.green + cnt.yellow + cnt.red;
@@ -69,20 +68,20 @@ export default function HomePage() {
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-sm opacity-80">중국어 구조화 듣기</p>
-            <h1 className="mt-1 break-keep text-3xl font-extrabold leading-tight">소리로 배우는 중국어</h1>
+            <h1 className="mt-1 break-keep text-3xl font-extrabold leading-tight">대화로 배우는 중국어</h1>
           </div>
           <button type="button" aria-haspopup="dialog" aria-label="QR 코드로 앱 공유" onClick={() => setQr(true)} className="flex min-h-14 min-w-14 flex-none flex-col items-center justify-center rounded-xl bg-white/20 px-2 text-xs font-semibold">
             <Icon name="qr" size={26} /> QR
           </button>
         </div>
-        <p className="mt-2 break-keep text-base leading-snug opacity-95">한자·병음·한글을 함께 보며 문장을 듣고, 의미 단위에 맞춰 따라 말해 보세요.</p>
+        <p className="mt-2 break-keep text-base leading-snug opacity-95">실제 대화를 듣고, 한자와 병음·뜻을 익힌 뒤 소리 내어 따라 말해 보세요.</p>
       </section>
 
       <nav aria-label="주요 학습" className="space-y-2.5">
         <Link to={next ? `/lesson/${next.id}` : '/path'} className="flex min-h-14 items-center gap-4 rounded-2xl border-2 border-brand bg-white px-5 py-2 text-brand shadow-sm">
           <Icon name="play" size={30} className="flex-none" />
           <span className="min-w-0 flex-1">
-            <b className="block text-xl font-extrabold">{last ? '이어서 학습하기' : '처음부터 배우기'}</b>
+            <b className="block text-xl font-extrabold">{last ? '이어서 배우기' : '처음부터 배우기'}</b>
             {next && <span className="block truncate text-sm text-slate-600">{next.vol}권 {next.no}과 · {next.titleKo}</span>}
           </span>
           <Icon name="chevronRight" size={24} className="flex-none opacity-80" />
@@ -99,7 +98,7 @@ export default function HomePage() {
           <Icon name="headphones" size={30} className="flex-none" />
           <span className="min-w-0 flex-1">
             <b className="block text-xl font-extrabold">편하게 듣기</b>
-            <span className="block truncate text-sm text-slate-600">{basic ? '전체 과 바로 듣기' : `해금된 음원 ${unlockedCount}과`}</span>
+            <span className="block truncate text-sm text-slate-600">본문과 회화를 차례로 들려줘요.</span>
           </span>
           <Icon name="chevronRight" size={24} className="flex-none opacity-80" />
         </Link>

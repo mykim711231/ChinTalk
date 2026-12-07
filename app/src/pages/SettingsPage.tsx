@@ -187,7 +187,7 @@ export default function SettingsPage() {
       <h1 className="text-xl font-bold">설정</h1>
 
       <section>
-        <SectionHeader title="음성 재생 방식" subtitle="기기 음성을 기본으로 사용해요. 녹음 음성은 저장한 mp3를 재생해요." />
+        <SectionHeader title="소리" subtitle="중국어 음성 재생 방식을 선택해요." />
         <Card>
           <Row label="재생 방식" description="기기 음성을 오프라인에서 쓰려면 스마트폰에 중국어 음성팩이 설치되어 있어야 해요." stack>
             <Segmented<'device' | 'recorded'> value={s.voiceMode}
@@ -215,7 +215,7 @@ export default function SettingsPage() {
       </section>
 
       <section>
-        <SectionHeader title="음성 (TTS)" subtitle={s.voiceMode === 'device' ? '기기·Google 온라인 음성 중 선택한 음성으로 읽어 줘요.' : '녹음된 mp3를 우선 재생해요.'} />
+        <SectionHeader title="중국어 음성" subtitle={s.voiceMode === 'device' ? '기기·Google 온라인 음성 중 선택한 음성으로 읽어 줘요.' : '저장한 녹음 음성을 재생해요.'} />
         <Card className="divide-y divide-slate-200">
           <Row label={`속도: ${s.ttsRate.toFixed(2)}×`} description="처음 배울 때는 0.80× 정도를 권해요.">
             <input

@@ -31,6 +31,8 @@ type S = {
   onboarded: boolean;
   studySource: StudySource;
   setStudySource: (source: StudySource) => void;
+  passiveLock: boolean;
+  setPassiveLock: (enabled: boolean) => void;
   /** 녹음 음성 모드에서 전체 음원을 자동 저장하고 중단된 다운로드를 이어받는다. */
   autoDownload: boolean;
   setAutoDownload: (v: boolean) => void;
@@ -84,6 +86,8 @@ export const useSettingsStore = create<S>()(
       onboarded: false,
       studySource: 'text',
       setStudySource: (studySource) => set({ studySource }),
+      passiveLock: false,
+      setPassiveLock: (passiveLock) => set({ passiveLock }),
       autoDownload: true,
       setAutoDownload: (autoDownload) => set({ autoDownload }),
       lessonKoVoice: true,

@@ -6,11 +6,11 @@ import { playPassive, stopPassive } from '../lib/tts';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useOfflineStore } from '../stores/useOfflineStore';
 import Icon from '../components/Icon';
+import ScreenLock from '../components/ScreenLock';
 import LessonRange from '../components/LessonRange';
 import { useLessonRange } from '../hooks/useLessonRange';
-import { studyLines, studySourceLabel, studyTargetText } from '../lib/studyContent';
+import { studyLines, studySourceLabel } from '../lib/studyContent';
 import { useStudySource } from '../hooks/useStudySource';
-import StudySourceSelector from '../components/StudySourceSelector';
 import { isBasicMode } from '../lib/compatibility';
 
 type Mode = 'one' | 'all' | 'shuffle';
@@ -24,7 +24,7 @@ const btnBrand = 'inline-flex items-center gap-1.5 rounded-full bg-brand text-wh
 /** 선택한 범위의 본문·회화를 선택한 음성 방식으로 반복 재생한다. */
 export default function PassivePage() {
   const basic = isBasicMode();
-  const { source, setSource } = useStudySource();
+  const { source } = useStudySource();
   const [params] = useSearchParams();
   const requestedId = params.get('id');
   const range = useLessonRange(requestedId, 'all');
@@ -33,6 +33,9 @@ export default function PassivePage() {
   const [cur, setCur] = useState<string | null>(requestedId);
   const currentId = cur && range.selected.has(cur) ? cur : range.scope[0]?.id ?? '';
   const [playing, setPlaying] = useState(false);
+  const passiveLock = useSettingsStore((s) => s.passiveLock);
+  const setPassiveLock = useSettingsStore((s) => s.setPassiveLock);
+  const [unlocked, setUnlocked] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const session = useRef<AbortController | null>(null);
   const checkpoint = useRef<{ id: string; selection: string; index: number } | null>(null);
@@ -83,6 +86,7 @@ export default function PassivePage() {
     const { signal } = controller;
     stopPassive();
     setPaused(false);
+    setUnlocked(false);
     if (!resume) checkpoint.current = null;
     let id: string | null = startId;
     setPlaying(true);
@@ -164,8 +168,7 @@ export default function PassivePage() {
     <main className="p-4 pb-28 space-y-4">
       <h1 className="text-xl font-bold inline-flex items-center gap-2"><Icon name="headphones" size={22} className="text-brand" /> 편하게 듣기</h1>
       <p className="text-sm text-slate-600">모든 과의 본문·회화를 바로 듣고 반복할 수 있어요. 화면을 켜 둔 상태에서 사용해 주세요.</p>
-      <StudySourceSelector value={source} onChange={(value) => { resetPlayback(); setSource(value); }} />
-      <p className="text-sm text-brand">선택한 재생 대상: {studyTargetText(source)}</p>
+      <p className="text-sm text-brand">전체 학습 대상: 본문+회화</p>
 
       {range.loading && <p role="status" className="text-sm text-slate-500">교재 목록을 불러오는 중이에요.</p>}
       {range.failed && <p role="status" className="text-sm text-slate-600">교재 목록을 불러오지 못했어요.</p>}
@@ -204,10 +207,21 @@ export default function PassivePage() {
                 <Icon name="play" size={16} /> {paused ? '이어서 듣기' : '재생'}
               </button>
             )}
+            <label className="inline-flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={passiveLock} className="accent-brand"
+                onChange={(event) => { setPassiveLock(event.target.checked); setUnlocked(false); }} />
+              화면 이동 방지
+            </label>
             {!currentId && <span role="status" className="text-xs text-slate-500">재생할 과를 선택해 주세요.</span>}
           </div>
+          <p className="text-xs text-slate-500">켜고 재생하면 재생 중 터치를 막아요. 주머니에 넣어도 화면이 바뀌지 않아요.</p>
           {note && <p role="status" className="text-xs text-amber-800">{note}</p>}
         </>
+      )}
+      {playing && passiveLock && !unlocked && (
+        <ScreenLock
+          title={(() => { const lesson = range.lessons.find((item) => item.id === currentId); return lesson ? `${lesson.vol}권 ${lesson.no}과 · ${lesson.titleKo}` : ''; })()}
+          onUnlock={() => setUnlocked(true)} />
       )}
       {!showEmpty && <Link to="/study" className="block text-center text-sm text-slate-500 underline">학습 메뉴</Link>}
     </main>
